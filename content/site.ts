@@ -39,9 +39,9 @@ export const site = {
   seo: {
     // DRAFT: page title.
     title: "Shubh Vashisht · AI features, dashboards and MVPs",
-    // LOCKED (reuses the approved subline).
+    // Matches the hero subline.
     description:
-      "I'm Shubh Vashisht, a software engineer with 5 years of production experience, including fleet and inventory systems at Outrider. I build AI features, operations dashboards and MVPs for businesses and startups.",
+      "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
   },
 
   // DRAFT
