@@ -1,0 +1,144 @@
+.flow {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.stage {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--card-dark);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.stage b {
+  font-weight: 600;
+  display: block;
+}
+.arrow {
+  align-self: center;
+  color: var(--muted-2);
+  font-size: 16px;
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--dark);
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  padding: 10px;
+}
+.fileIcon {
+  flex: none;
+  width: 22px;
+  height: 28px;
+  border-radius: 3px;
+  background: linear-gradient(#3a3a44 0 0) 4px 7px / 12px 2px no-repeat, linear-gradient(#3a3a44 0 0) 4px 12px / 14px 2px no-repeat,
+    linear-gradient(#3a3a44 0 0) 4px 17px / 10px 2px no-repeat, #24242b;
+  border: 1px solid #3a3a44;
+}
+.jobIcon {
+  border-color: #6b5a3a;
+}
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.track {
+  height: 10px;
+  border-radius: 99px;
+  background: #24242b;
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+.low {
+  width: 32%;
+  background: var(--amber);
+}
+.high {
+  width: 88%;
+  background: var(--glow);
+}
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.kwOn,
+.kwOff {
+  font-family: var(--mono);
+  font-size: 10px;
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+.kwOn {
+  border: 1px solid #1f4d33;
+  color: var(--green);
+}
+.kwOff {
+  border: 1px dashed #4a4a55;
+  color: var(--muted-dark-2);
+}
+.ai {
+  border-color: var(--glow);
+  box-shadow: 0 0 40px rgba(31, 175, 122, 0.25);
+  align-items: flex-start;
+}
+.spark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(31, 175, 122, 0.15);
+  color: var(--light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.spark svg {
+  width: 18px;
+  height: 18px;
+}
+.truth {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--light);
+  border: 1px solid #1f4d33;
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.exports {
+  display: flex;
+  gap: 6px;
+}
+.exports span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  background: var(--ink-on-dark);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+@container (max-width: 680px) {
+  .flow {
+    flex-direction: column;
+  }
+  .arrow {
+    transform: rotate(90deg);
+  }
+}

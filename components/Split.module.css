@@ -1,0 +1,98 @@
+/*
+ * Sticky split: a pinned left panel and a right track whose items are each
+ * one screen tall. Desktop only; on smaller screens the panels simply stack.
+ */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pin {
+  flex: 1 1 420px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.pinTop,
+.pinBody {
+  position: relative;
+  z-index: 1;
+}
+
+.pinTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pinBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.track {
+  flex: 999 1 620px;
+  min-width: 0;
+  border-radius: var(--r-panel);
+  padding: 0 48px;
+}
+
+.item {
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+/* Natural-height items (still scroll past the pinned panel) */
+.itemCompact {
+  padding: 44px 0;
+}
+.item + .item {
+  border-top: 1px solid var(--split-line, var(--line-light));
+}
+
+.counter {
+  display: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .pin {
+    position: sticky;
+    top: 12px;
+    align-self: flex-start;
+    height: calc(100svh - 24px);
+  }
+  .item:not(.itemCompact) {
+    min-height: calc(100svh - 24px);
+  }
+  .counter {
+    display: inline;
+  }
+}
+
+@media (max-width: 720px) {
+  .pin {
+    padding: 32px 22px;
+  }
+  .track {
+    padding: 0 22px;
+  }
+  .item {
+    padding: 32px 0;
+  }
+}

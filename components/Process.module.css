@@ -1,0 +1,46 @@
+.pin {
+  background: var(--dark);
+  color: var(--ink-on-dark);
+}
+.counter {
+  color: var(--muted-dark-2);
+}
+.counter b {
+  color: var(--light);
+  font-weight: 500;
+}
+.heading {
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.intro {
+  font-size: 17px;
+  color: var(--muted-dark-1);
+  max-width: 420px;
+}
+.track {
+  background: var(--card-dark);
+  border: 1px solid var(--line-dark);
+  color: var(--ink-on-dark);
+  --split-line: var(--line-dark);
+}
+.n {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--light);
+}
+.title {
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.text {
+  font-size: 17px;
+  color: var(--muted-dark-1);
+  max-width: 560px;
+}

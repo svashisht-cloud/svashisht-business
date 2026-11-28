@@ -1,0 +1,147 @@
+.console {
+  flex: 1 1 460px;
+  min-width: 0;
+  background: var(--card-dark);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-console);
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-1);
+}
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+}
+.title {
+  margin-left: 10px;
+}
+.live {
+  color: var(--green);
+  border: 1px solid #1f4d33;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.metrics {
+  display: flex;
+  gap: 10px;
+}
+.metric {
+  flex: 1;
+  min-width: 0;
+  background: var(--dark);
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  padding: 14px;
+}
+.value {
+  font-size: 22px;
+  font-weight: 600;
+}
+.key {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-2);
+}
+.ink {
+  color: var(--ink-on-dark);
+}
+.amber {
+  color: var(--amber);
+}
+.green {
+  color: var(--green);
+}
+.chart {
+  background: var(--dark);
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  padding: 16px;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.col {
+  flex: 1;
+  background: #2a2a33;
+  border-radius: 3px 3px 0 0;
+}
+.hot {
+  background: var(--glow);
+}
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted-dark-4);
+}
+.pipeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dash {
+  color: var(--muted-2);
+}
+.step {
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.active {
+  border-color: var(--glow);
+}
+
+.fig {
+  border-top: 1px solid var(--line-dark);
+  padding: 10px 18px;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-2);
+}
+
+@media (max-width: 720px) {
+  .body {
+    padding: 14px;
+  }
+  .metric {
+    padding: 10px;
+  }
+  .value {
+    font-size: 18px;
+  }
+  .chart {
+    gap: 4px;
+    padding: 12px;
+  }
+}

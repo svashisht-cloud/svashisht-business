@@ -1,0 +1,181 @@
+.wrap {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+}
+.map {
+  flex: 1.6 1 0;
+  min-width: 0;
+  position: relative;
+  background: var(--darker);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.mapLabel {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+}
+.live {
+  color: var(--green);
+}
+.doors {
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+}
+.door,
+.doorTarget {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted-dark-2);
+  border: 1px solid var(--line-dark-2);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  padding: 10px 6px 4px;
+  background: #15151a;
+}
+.doorTarget {
+  color: var(--light);
+  border-color: var(--glow);
+}
+.lane {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  border-top: 1px dashed #34343d;
+}
+.truck {
+  position: absolute;
+  width: 46px;
+  height: 18px;
+  margin: -9px 0 0 -23px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.cab {
+  width: 10px;
+  height: 14px;
+  margin-right: 2px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.truckId {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted-dark-4);
+}
+.auto {
+  background: var(--glow);
+}
+.paused {
+  background: var(--amber);
+}
+.assist {
+  background: #f87171;
+}
+.selected {
+  box-shadow: 0 0 0 2px var(--dark), 0 0 0 4px var(--light);
+}
+.moving {
+  animation: fleetDrive 9s ease-in-out infinite alternate;
+}
+@keyframes fleetDrive {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(150%);
+  }
+}
+.panel {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--card-dark);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.row,
+.rowSelected {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.rowSelected {
+  border-color: var(--glow);
+}
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rowText b {
+  font-weight: 600;
+}
+.rowText span {
+  color: var(--muted-dark-1);
+  font-size: 11px;
+}
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+}
+.controls {
+  display: flex;
+  gap: 6px;
+}
+.controls span {
+  flex: 1;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--line-dark-2);
+  border-radius: 8px;
+  padding: 7px 4px;
+}
+.controls .stop {
+  border-color: #7a2e2e;
+  color: #fca5a5;
+}
+@container (max-width: 600px) {
+  .wrap {
+    flex-direction: column;
+  }
+  .map {
+    flex: none;
+    height: 210px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moving {
+    animation: none;
+  }
+}

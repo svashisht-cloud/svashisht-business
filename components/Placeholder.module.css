@@ -1,0 +1,16 @@
+.slot {
+  border: 1.5px dashed #b45309;
+  background: #fff7ed;
+  color: #7c2d12;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+}
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  margin-right: 6px;
+}

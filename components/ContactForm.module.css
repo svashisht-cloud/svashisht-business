@@ -1,0 +1,95 @@
+.form {
+  flex: 1 1 460px;
+  min-width: 0;
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--r-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  --focus: var(--deep);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+}
+.field input,
+.field textarea,
+.field select {
+  font: 400 16px var(--sans);
+  color: var(--ink);
+  padding: 12px 14px;
+  border: 1px solid var(--input-line);
+  border-radius: var(--r-input);
+  min-height: 48px;
+  background: #fff;
+  width: 100%;
+}
+.field textarea {
+  resize: vertical;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted-3);
+}
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
+  outline-offset: 1px;
+  border-color: var(--deep);
+}
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+.error {
+  color: var(--error);
+  font-size: 14px;
+}
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.submit {
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--ink);
+  color: var(--panel);
+  border: 0;
+  border-radius: var(--r-btn);
+  min-height: 56px;
+  cursor: pointer;
+}
+.submit:hover {
+  background: #000;
+}
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.status {
+  font-size: 15px;
+  color: var(--deep);
+  min-height: 1.5em;
+}
+.status:empty {
+  min-height: 0;
+}
+@media (max-width: 720px) {
+  .form {
+    padding: 20px;
+  }
+}

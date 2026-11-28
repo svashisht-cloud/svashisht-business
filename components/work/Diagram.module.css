@@ -1,0 +1,69 @@
+/* Shared shell for the Selected work diagrams (illustrative mockups). */
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--dark);
+  color: var(--ink-on-dark);
+  border-radius: var(--r-card);
+  padding: 56px 22px 22px;
+  min-height: clamp(300px, 50svh, 480px);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+}
+.dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+.tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-4);
+  border: 1px solid var(--line-dark-2);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: var(--dark);
+}
+.caption {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-2);
+}
+.body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+/* Small mono label used inside diagrams */
+.k {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-2);
+}
+@media (max-width: 720px) {
+  .frame {
+    min-height: 0;
+    padding: 52px 14px 14px;
+  }
+  .caption {
+    display: none;
+  }
+}

@@ -1,0 +1,119 @@
+.wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted-dark-1);
+}
+.keyOk,
+.keyMiss {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+}
+.keyOk {
+  border: 1.5px solid var(--glow);
+}
+.keyMiss {
+  border: 1.5px dashed var(--amber);
+}
+.row {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  padding: 18px 12px 0;
+  background: var(--darker);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  min-height: 220px;
+}
+.spot {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+/* Painted bay lines, top-down */
+.bay {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 120px;
+  border-left: 2px solid #3a3a44;
+  border-right: 2px solid #3a3a44;
+}
+.trailer {
+  position: absolute;
+  inset: 8% 16%;
+  border-radius: 4px;
+  background: linear-gradient(#2f2f38 0 0) center 14% / 70% 2px no-repeat, #26262e;
+}
+.box {
+  position: absolute;
+  inset: 5% 10%;
+  border: 1.5px solid var(--glow);
+  border-radius: 5px;
+  box-shadow: 0 0 14px rgba(31, 175, 122, 0.35);
+}
+/* Axis-aligned box a naive detector would draw on a slanted spot */
+.naive {
+  position: absolute;
+  top: -2%;
+  bottom: 44px;
+  left: -8%;
+  right: -8%;
+  border: 1.5px dashed var(--amber);
+  border-radius: 5px;
+  pointer-events: none;
+}
+.id {
+  color: var(--muted-dark-4);
+}
+.status,
+.statusSlant {
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--muted-dark-2);
+  padding-bottom: 10px;
+}
+.statusSlant {
+  color: var(--light);
+}
+@container (max-width: 600px) {
+  .row {
+    gap: 4px;
+    padding: 14px 6px 0;
+  }
+  .status {
+    visibility: hidden;
+  }
+  .statusSlant {
+    font-size: 0;
+  }
+  .statusSlant::after {
+    content: "Slanted";
+    font-size: 10px;
+  }
+}

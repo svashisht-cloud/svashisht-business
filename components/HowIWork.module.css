@@ -1,0 +1,45 @@
+.section {
+  background: var(--dark);
+  color: var(--ink-on-dark);
+  border-radius: var(--r-panel);
+  padding: var(--pad-y) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.grid {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+}
+.copy {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.mark {
+  font-size: 72px;
+  line-height: 0.6;
+  font-weight: 700;
+  color: var(--light);
+}
+.quote {
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.support {
+  font-size: 17px;
+  color: var(--muted-dark-1);
+  max-width: 560px;
+}
+@media (max-width: 720px) {
+  .grid {
+    gap: 40px;
+  }
+}
