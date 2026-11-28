@@ -9,15 +9,12 @@
 export type Tone = "amber" | "green" | "light" | "ink";
 
 export const links = {
-  // Decision 4: Cal.com. PENDING: your Cal.com URL. Falls back to the contact section.
-  booking: "#contact",
-  // PENDING (decision 6): real email / LinkedIn / GitHub.
-  email: "#contact",
-  linkedin: "#about",
-  github: "#about",
-  // PENDING: WhatsApp number in international format, digits only (e.g. "15551234567").
-  // The WhatsApp button stays hidden until this is set.
-  whatsappNumber: "",
+  booking: "https://calendly.com/shubhv2/30min",
+  email: "mailto:nucaluregaming@gmail.com",
+  linkedin: "https://www.linkedin.com/in/shubh-vashisht/",
+  github: "https://github.com/svashisht-cloud",
+  // International format, digits only.
+  whatsappNumber: "14134099810",
   whatsappMessage: "Hi Shubh, I'd like to talk about a project.", // DRAFT
 };
 
@@ -136,14 +133,15 @@ export const site = {
     heading: "Tools I build with.",
     intro:
       "Well-supported, widely used tools, picked to fit your project and easy for your team to keep running after handoff.",
+    // Expanded from your resume.
     groups: [
-      { name: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS", "Three.js"] },
-      { name: "Backend", items: ["Node.js", "Python", "C++", "Kafka", "Docker"] },
-      { name: "Databases", items: ["PostgreSQL", "Supabase", "Redis"] },
-      { name: "Cloud", items: ["AWS", "Vercel"] },
-      { name: "AI & LLMs", items: ["OpenAI", "Claude", "RAG pipelines", "AI agents"] },
-      { name: "Robotics / Ops", items: ["ROS", "Grafana"] },
-      { name: "Testing & tooling", items: ["Vitest", "Zod"] },
+      { name: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "HTML", "CSS", "Three.js"] },
+      { name: "Backend", items: ["Node.js", "Python", "Go", "C++", "REST APIs", "gRPC", "WebSockets", "Kafka"] },
+      { name: "Databases", items: ["PostgreSQL", "pgvector", "Supabase", "Redis"] },
+      { name: "Cloud & infra", items: ["AWS", "Azure", "Vercel", "Docker", "Kubernetes", "Terraform"] },
+      { name: "AI & LLMs", items: ["OpenAI", "Claude", "RAG pipelines", "AI agents", "YOLO", "OCR"] },
+      { name: "Robotics / Ops", items: ["ROS", "Foxglove", "RViz", "LiDAR point clouds", "Grafana", "Linux"] },
+      { name: "Testing & tooling", items: ["Vitest", "Jest", "pytest", "Playwright", "Zod", "Bazel", "CI/CD"] },
     ],
   },
 
@@ -161,11 +159,11 @@ export const site = {
         line: "Built solo from idea to launch, with paying customers.", // LOCKED
         slug: "forte",
         diagram: "forte",
-        // DRAFT, drawn from the Forte codebase.
+        // DRAFT, from your resume.
         bullets: [
-          "Upload a resume (PDF, DOCX or TXT) and paste a job post.",
-          "AI scores the match, then tailors the resume without inventing experience.",
-          "Re-scores before and after, and exports to PDF or DOCX.",
+          "Built and run solo: 15 paying customers and about 100 active users.",
+          "Cut AI cost per resume by 80% by consolidating the pipeline and routing simpler steps to cheaper models.",
+          "Built job matching over ingested Greenhouse and Lever postings that feeds straight into tailoring.",
         ],
       },
       {
@@ -175,7 +173,12 @@ export const site = {
         line: "Used by dispatchers at live customer sites to monitor and control autonomous trucks.", // LOCKED
         slug: "fleet-dashboard",
         diagram: "fleet",
-        bullets: [] as string[], // PENDING: your 2–3 facts
+        // DRAFT, from your resume.
+        bullets: [
+          "Built the full-stack dashboard dispatchers and engineers use for truck control, telemetry, live video and logs.",
+          "Added an in-browser 3D yard view that loads in seconds, replacing a 5–10 minute RViz startup.",
+          "Streamed live truck logs into the dashboard: seconds instead of 5–10 minute SSH log hunts.",
+        ],
       },
       {
         n: "003 — Outrider",
@@ -184,7 +187,12 @@ export const site = {
         line: "Improved trailer-spot accuracy, including tricky slanted spots, in production at customer sites.", // LOCKED
         slug: "yard-inventory",
         diagram: "yard",
-        bullets: [] as string[], // PENDING: your 2–3 facts
+        // DRAFT, from your resume.
+        bullets: [
+          "Raised slanted-spot accuracy from about 70% to 95–97% at a production customer yard.",
+          "Traced the misreads to capture geometry and introduced offset-based capture.",
+          "Isolated the remaining errors to the computer-vision model.",
+        ],
       },
     ],
   },
@@ -236,8 +244,7 @@ export const site = {
       "I spent nearly four years at Outrider building software for autonomous trucks: dashboards, data pipelines and inventory systems. I was on site at customer yards for rollouts, working with dispatchers and fixing issues in person.",
       "I also built and launched Forte, an AI SaaS product, on my own, from the first line of code to paying customers.",
     ],
-    // PENDING (decision 5): photo. Placeholder label from the design.
-    photo: null as null | { src: string; alt: string },
+    photo: { src: "/shubh.jpg", alt: "Portrait of Shubh Vashisht" } as null | { src: string; alt: string }, // alt DRAFT
   },
 
   // Giant closing footer. LOCKED (your choice).

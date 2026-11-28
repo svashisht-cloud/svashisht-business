@@ -19,17 +19,17 @@ export function YardDiagram({ tag, fig }: { tag: string; fig?: string }) {
     <DiagramFrame
       tag={tag}
       fig={fig}
-      label="Illustrative mockup of yard inventory: a row of trailer parking spots seen from above, each detected trailer outlined. Two slanted spots show a straight box that misreads them next to an angled box that matches the trailer correctly."
+      label="Illustrative mockup of yard inventory: a row of trailer parking spots seen from above, each detected trailer outlined. Two slanted spots show the old capture misreading them next to the offset capture matching the trailer correctly."
     >
       <div className={s.wrap}>
         <div className={s.legend}>
           <span className={d.k}>Spot inventory · Row B</span>
           <span className={s.keys}>
             <span className={s.key}>
-              <i className={s.keyOk} /> Detected trailer
+              <i className={s.keyOk} /> Offset capture (matched)
             </span>
             <span className={s.key}>
-              <i className={s.keyMiss} /> Straight box (misread)
+              <i className={s.keyMiss} /> Old capture (misread)
             </span>
           </span>
         </div>
