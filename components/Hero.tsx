@@ -1,11 +1,15 @@
-import { linkProps, links, site } from "@/content/site";
+import { siWhatsapp } from "simple-icons";
+import { linkProps, links, site, whatsappHref } from "@/content/site";
 import { Label } from "./Label";
+import { HeroPointer } from "./HeroPointer";
+import { ThemeToggle } from "./ThemeToggle";
 import s from "./Hero.module.css";
 
 const toneClass = { amber: s.amber, green: s.green, light: s.light, ink: "" } as const;
 
 export function Hero() {
   const h = site.hero;
+  const wa = whatsappHref();
   return (
     <div className={s.row} data-hero>
       <section className={`${s.intro} spec`} aria-labelledby="hero-title">
@@ -27,6 +31,7 @@ export function Hero() {
               ))}
             </ul>
           </nav>
+          <ThemeToggle className={s.toggleHeader} />
         </header>
 
         <div className={s.body}>
@@ -35,34 +40,59 @@ export function Hero() {
           {h.headline}
         </h1>
         <p className={s.sub}>
-          <b>{h.sublineLead}</b>
-          {h.sublineRest}
+          {h.subline}
         </p>
 
         <div className={s.ctas}>
           <a {...linkProps(links.booking)} className={s.primary}>
             {h.cta} <span className={s.cursor} aria-hidden="true" /> <span aria-hidden="true">↗</span>
           </a>
-          <span className={s.note}>{h.ctaNote}</span>
+          <a href={h.secondaryCta.href} className={s.secondary}>
+            {h.secondaryCta.label} <span aria-hidden="true">↓</span>
+          </a>
         </div>
         </div>
       </section>
 
       <div className={`${s.visual} on-dark spec`}>
         <div className="dots" aria-hidden="true" />
+        <HeroPointer glowClass={s.cursorGlow} spotClass={s.spot} />
         <div className={`${s.glow} ${s.glowA}`} aria-hidden="true" />
         <div className={`${s.glow} ${s.glowB}`} aria-hidden="true" />
         <div className={s.visualInner}>
-          <span className={s.fig} aria-hidden="true">
-            <span className={`${s.pulse} ${s.light}`}>●</span> {h.figLabel}
-          </span>
-          <div className={s.chips} aria-hidden="true">
-            {h.chips.map((c, i) => (
-              <span key={c.text} className={s.chip} style={{ ...c.pos, animationDelay: `${i * 2.4}s` }}>
-                <span className={toneClass[c.tone]}>●</span> {c.text}
-              </span>
-            ))}
+          <div className={s.visualTop}>
+            <span className={s.fig} aria-hidden="true">
+              <span className={`${s.pulse} ${s.light}`}>●</span> {h.figLabel}
+            </span>
+            <ThemeToggle className={s.toggleVisual} />
           </div>
+          <ul className={s.chips} aria-label="What I build">
+            {h.chips.map((c, i) => (
+              <li key={c.text} className={s.chipSlot} style={{ ...c.pos, animationDelay: `${i * 2.4}s` }}>
+                <a href={c.href} className={s.chip}>
+                  <span className={s.chipTop}>
+                    <span className={toneClass[c.tone]} aria-hidden="true">
+                      ●
+                    </span>{" "}
+                    {c.text}
+                    <span className={s.chipArrow} aria-hidden="true">
+                      ↗
+                    </span>
+                  </span>
+                  <span className={s.chipDetail}>{c.detail}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {wa && (
+            <a {...linkProps(wa)} className={s.whatsapp}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={s.waIcon}>
+                <path d={siWhatsapp.path} />
+              </svg>
+              {site.work.whatsappLabel}
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

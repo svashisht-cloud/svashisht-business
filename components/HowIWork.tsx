@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import { ConsoleMockup } from "./ConsoleMockup";
+import { LiveDemo } from "./demo/LiveDemo";
 import { Label } from "./Label";
 import s from "./HowIWork.module.css";
 
@@ -9,7 +9,7 @@ export function HowIWork() {
     <section className={`${s.section} screen on-dark spec`} aria-labelledby="how-title">
       <Label n="02" title={h.label} tone="dark" as="h2" id="how-title" />
       <div className={s.grid}>
-        <ConsoleMockup />
+        <LiveDemo />
         <div className={s.copy}>
           <span className={s.mark} aria-hidden="true">
             “

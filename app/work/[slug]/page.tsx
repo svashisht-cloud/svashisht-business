@@ -5,6 +5,7 @@ import { caseStudies, getCaseStudy } from "@/content/caseStudies";
 import { bookingHref, linkProps, site } from "@/content/site";
 import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Placeholder } from "@/components/Placeholder";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
 import s from "./page.module.css";
@@ -60,8 +61,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </Link>
             <nav aria-label="Case study" className={s.barLinks}>
               <Link href="/#work">← All work</Link>
+              <ThemeToggle />
               <a {...linkProps(bookingHref())} className={s.barCta}>
-                {site.hero.cta} <span aria-hidden="true">↗</span>
+                {site.hero.cta} <span className={s.cursor} aria-hidden="true" /> <span aria-hidden="true">↗</span>
               </a>
             </nav>
           </div>
@@ -155,7 +157,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             {c.heading}
           </h2>
           <a {...linkProps(bookingHref())} className={s.ctaButton}>
-            {site.hero.cta} <span className={s.cursor} aria-hidden="true" /> <span aria-hidden="true">↗</span>
+            {site.hero.cta} <span aria-hidden="true">↗</span>
           </a>
         </section>
 

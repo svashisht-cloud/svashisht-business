@@ -39,7 +39,7 @@
 .waIcon {
   width: 18px;
   height: 18px;
-  color: #1a9e4f; /* WhatsApp green, darkened for contrast on light */
+  color: var(--wa); /* WhatsApp green, per theme */
 }
 .whatsapp:hover .waIcon {
   color: #25d366;

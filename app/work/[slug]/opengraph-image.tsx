@@ -15,7 +15,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const item = site.work.items.find((w) => w.slug === slug);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#DFDFE3", padding: 24 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#08080A", padding: 24 }}>
         <div
           style={{
             flex: 1,

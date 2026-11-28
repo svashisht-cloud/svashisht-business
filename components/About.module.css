@@ -15,8 +15,8 @@
   object-fit: cover;
 }
 .placeholder {
-  background: #ececef;
-  border: 1px dashed #b4b4bc;
+  background: var(--card-dark);
+  border: 1px dashed #3a3a44;
   display: flex;
   align-items: center;
   justify-content: center;
