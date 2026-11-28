@@ -55,23 +55,21 @@ export const site = {
 
   hero: {
     eyebrow: "AI features · Dashboards · MVPs", // DRAFT
-    // LOCKED
-    headline: "The AI tools and dashboards you keep putting off, built in weeks.",
-    // LOCKED (lead is bolded in the design)
-    sublineLead: "I'm Shubh Vashisht",
-    sublineRest:
-      ", a software engineer with 5 years of production experience, including fleet and inventory systems at Outrider. I build AI features, operations dashboards and MVPs for businesses and startups.",
+    headline: "Software that moves your business forward.",
+    subline:
+      "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
-    ctaNote: "Reply within 24 hours", // LOCKED
+    secondaryCta: { label: "Explore services", href: "#services" }, // DRAFT
     figLabel: "Fig. 01 — Operations, live", // DRAFT
-    // DRAFT: illustrative, made-up status chips.
+    // DRAFT: illustrative, made-up status chips. Each links to the matching
+    // service or case study; `detail` shows when the chip is hovered.
     chips: [
-      { text: "Low stock · Location B", tone: "amber", pos: { top: "4%", right: "8%" } },
-      { text: "Dashboard synced · 2s ago", tone: "green", pos: { top: "24%", left: "6%" } },
-      { text: "AI summary ready", tone: "light", pos: { top: "44%", right: "14%" } },
-      { text: "New order · #1042", tone: "green", pos: { top: "64%", left: "10%" } },
-      { text: "Weekly report sent", tone: "light", pos: { top: "84%", right: "4%" } },
-    ] as { text: string; tone: Tone; pos: Record<string, string> }[],
+      { text: "Low stock · Location B", tone: "amber", pos: { top: "4%", right: "8%" }, detail: "Alerts before you run out", href: "/services/dashboards" },
+      { text: "Dashboard synced · 2s ago", tone: "green", pos: { top: "24%", left: "6%" }, detail: "Live data from the tools you already use", href: "/work/yard-inventory" },
+      { text: "AI summary ready", tone: "light", pos: { top: "44%", right: "14%" }, detail: "Daily AI briefs on your operations", href: "/services/ai" },
+      { text: "New order · #1042", tone: "green", pos: { top: "64%", left: "10%" }, detail: "Orders routed with no manual steps", href: "/services/automation" },
+      { text: "Weekly report sent", tone: "light", pos: { top: "84%", right: "4%" }, detail: "Reports that send themselves", href: "/services/automation" },
+    ] as { text: string; tone: Tone; pos: Record<string, string>; detail: string; href: string }[],
   },
 
   howIWork: {
@@ -81,48 +79,165 @@ export const site = {
     // DRAFT
     support:
       "At Outrider I shipped tools that dispatchers relied on at live customer yards. That's the bar for everything I build for you.",
-    // DRAFT: illustrative console mockup, made-up data.
-    console: {
-      title: "Inventory console",
-      metrics: [
-        { v: "3", k: "Locations", tone: "ink" },
-        { v: "4", k: "Low stock", tone: "amber" },
-        { v: "Live", k: "Sync", tone: "green" },
-      ] as { v: string; k: string; tone: Tone }[],
-      bars: [34, 46, 40, 58, 52, 64, 60, 72, 68, 80, 74, 86, 82, 90, 88, 96],
-      highlightFrom: 12,
-      pipeline: ["Spreadsheet", "Dashboard", "Alert", "AI summary"],
-      pipelineActive: 1,
+    // DRAFT: illustrative interactive demo, made-up data. One story runs
+    // through all three scenes: a low-stock item, a refund on that item, and
+    // the automation the refund sets off.
+    demo: {
+      fig: "Fig. 02 — Dashboard → AI agent → Automation · illustrative",
+      tabs: ["Dashboard", "AI agent", "Automation"],
+      titles: ["Inventory · all locations", "Support agent", "Workflow · returns"],
+      dashboard: {
+        orders: "38",
+        rows: [
+          { name: "Trail Runner · Size 9", loc: "Location B", qty: 4, par: 10, perDay: 3, reorder: 24 },
+          { name: "Court Classic · Size 8", loc: "Location A", qty: 26, par: 12, perDay: 2, reorder: 0 },
+          { name: "Merino Crew · M", loc: "Location C", qty: 7, par: 10, perDay: 1, reorder: 12 },
+          { name: "Day Pack 20L", loc: "Location B", qty: 14, par: 8, perDay: 1, reorder: 0 },
+        ],
+      },
+      chat: {
+        ask: "Hi, can I get a refund on the Trail Runners from order #1042? They're too small.",
+        tools: [
+          { call: "lookup_order(#1042)", result: "Delivered 6 days ago · $129" },
+          { call: "check_return_policy()", result: "Inside 30-day window" },
+        ],
+        answer:
+          "Sorry they didn't fit. Order #1042 arrived 6 days ago, so it's inside the 30-day window. How would you like it handled?",
+        choices: [
+          {
+            label: "Refund to my card",
+            reply: "Done. $129 is on its way back to your card (3–5 days). A prepaid return label is in your inbox.",
+            trigger: "refund.approved",
+          },
+          {
+            label: "Swap for a size 10",
+            reply: "Size 10 is in stock at Location A. I've set up the exchange and emailed you a return label.",
+            trigger: "exchange.created",
+          },
+        ],
+      },
+      automation: {
+        name: "Returns handler",
+        steps: [
+          { label: "Restock Trail Runner · +1 Location B", ms: "0.3s" },
+          { label: "Sync inventory dashboard", ms: "0.2s" },
+          { label: "Email customer a return label", ms: "0.6s" },
+          { label: "Post summary to #ops on Slack", ms: "0.4s" },
+          { label: "Add to weekly returns report", ms: "0.2s" },
+        ],
+        total: "1.7s",
+      },
     },
   },
 
   services: {
     label: "Services",
-    heading: "Three things, done properly.", // DRAFT
+    heading: "Four things, done properly.", // DRAFT (was "Three things…")
     intro: "Every project is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
+    deliverLabel: "What I deliver", // DRAFT
+    // Labels, titles, descriptions and bullets: your copy (LOCKED), with two
+    // approved edits (ownership bullet, "I" voice). rows/output/explore: DRAFT.
     items: [
       {
         n: "001.",
-        label: "AI features", // DRAFT
-        title: "AI for your product or workflow", // LOCKED
-        // DRAFT
-        desc: "Add AI where your team loses the most time: chat over your own docs and data, smart search and automatic summaries, built into the tools you already use.",
-        chips: ["Chat over your docs", "Smart search", "Automatic summaries", "Report generation", "Works with your tools"], // DRAFT
+        label: "Artificial Intelligence",
+        slug: "ai",
+        images: [
+          { src: "/services/ai.webp", alt: "Phone and laptop showing an AI assistant chat and an AI workflow" },
+          { src: "/services/ai-2.webp", alt: "Tablet showing an AI image-generation workspace" },
+        ],
+        rows: [
+          "AI assistants for your documents and data",
+          "Intelligent search and summaries",
+          "AI features in your existing software",
+          "Customer support and knowledge tools",
+        ],
+        output: "AI that works on your own data, inside your tools",
+        explore: "Explore AI services",
+        title: "AI for your product or business",
+        desc: "Put your business data to work. Build intelligent applications and integrate AI into your existing products to help your team work faster and deliver better customer experiences.",
+        bullets: [
+          "AI assistants that understand your business documents and data.",
+          "Intelligent search, document analysis and automatic summaries.",
+          "AI-powered features integrated into your existing software.",
+          "Customer support and knowledge management solutions.",
+        ],
       },
       {
         n: "002.",
-        label: "Dashboards", // DRAFT
-        title: "Inventory and operations dashboards", // LOCKED
-        desc: "One live view of your stock, orders and operations, instead of five spreadsheets.", // DRAFT
-        chips: ["Live stock by location", "Low-stock alerts", "Order tracking", "Reports your team opens"], // DRAFT
+        label: "Automation",
+        slug: "automation",
+        images: [
+          { src: "/services/automation.webp", alt: "Laptop showing an automated workflow pipeline with status steps" },
+          { src: "/services/automation-2.webp", alt: "Tablet showing an automation workflow with an AI step and alerts" },
+        ],
+        rows: [
+          "Data entry, document and report automation",
+          "Connected software, APIs and tools",
+          "Onboarding, approvals and notifications",
+          "Less overhead, fewer errors",
+        ],
+        output: "Workflows that run without manual busywork",
+        explore: "Explore automation",
+        title: "Business process automation",
+        desc: "Spend less time on repetitive tasks. Connect your existing tools and automate everyday workflows so your team can focus on growing your business.",
+        bullets: [
+          "Automate manual data entry, document processing and reporting.",
+          "Connect disconnected software, APIs and business tools.",
+          "Automate customer onboarding, approvals and notifications.",
+          "Reduce operational overhead and human errors.",
+        ],
       },
       {
         n: "003.",
-        label: "MVPs", // DRAFT
-        title: "MVPs", // LOCKED
-        desc: "Turn an idea into a working product you can put in front of customers, then hand it off with docs so your team can run it.", // DRAFT
-        chips: ["Smallest version worth launching", "Sign-up and payments", "Analytics", "Handoff with docs"], // DRAFT
+        label: "Dashboards & Internal Tools",
+        slug: "dashboards",
+        images: [
+          { src: "/services/dashboards-1.webp", alt: "Laptop showing an operations analytics dashboard" },
+          { src: "/services/dashboards-2.webp", alt: "Tablet showing a warehouse inventory dashboard" },
+        ],
+        rows: [
+          "Real-time inventory, fleet and ops monitoring",
+          "Analytics and performance dashboards",
+          "Custom internal tools",
+          "Automated alerts and insights",
+        ],
+        output: "One live view of your operations",
+        explore: "Explore dashboards & internal tools",
+        title: "Operational visibility and control",
+        desc: "Bring your data, people and processes into one place. Replace scattered spreadsheets and disconnected tools with software designed around how your business operates.",
+        bullets: [
+          "Real-time inventory, fleet and operations monitoring.",
+          "Centralized business analytics and performance dashboards.",
+          "Custom internal tools for managing everyday operations.",
+          "Automated alerts and actionable business insights.",
+        ],
+      },
+      {
+        n: "004.",
+        label: "Product Development",
+        slug: "product-development",
+        images: [
+          { src: "/services/product-2.webp", alt: "Laptop showing a web app dashboard" },
+          { src: "/services/product-1.webp", alt: "Phone showing a mobile product dashboard" },
+        ],
+        rows: [
+          "SaaS platforms and web applications",
+          "Responsive, thoughtful user experience",
+          "Rapid prototypes to validate ideas",
+          "Deployment and documented handoff",
+        ],
+        output: "A working product real customers can use",
+        explore: "Explore product development",
+        title: "MVPs & custom software",
+        desc: "Turn your idea into a working product that real customers can use. From initial design to deployment, I take care of the engineering while you focus on building your business.",
+        bullets: [
+          "End-to-end development of SaaS platforms and web applications.",
+          "Intuitive, responsive and thoughtfully designed user experiences.",
+          "Rapid prototyping to validate ideas before larger investments.",
+          "Deployment, documentation and a walkthrough handoff.",
+        ],
       },
     ],
   },

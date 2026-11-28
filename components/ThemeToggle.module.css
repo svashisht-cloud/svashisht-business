@@ -1,0 +1,31 @@
+.toggle {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-line);
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.toggle:hover {
+  border-color: var(--deep);
+  color: var(--deep);
+}
+.toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.moon {
+  display: none;
+}
+:global(:root[data-theme="light"]) .sun {
+  display: none;
+}
+:global(:root[data-theme="light"]) .moon {
+  display: block;
+}

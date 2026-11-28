@@ -69,7 +69,7 @@
 }
 .barLinks .barCta:hover {
   color: var(--panel);
-  background: #000;
+  background: var(--btn-hover);
 }
 .headBody {
   display: flex;
@@ -121,7 +121,7 @@
   border: 1px solid var(--chip-line);
   border-radius: 999px;
   padding: 5px 10px;
-  background: #fff;
+  background: var(--field);
 }
 .status {
   color: var(--deep);
@@ -241,8 +241,9 @@
   max-width: 720px;
 }
 .ctaButton {
-  background: var(--panel);
-  color: var(--ink);
+  /* CTA panel is always dark, so this button is always light */
+  background: var(--ink-on-dark);
+  color: #111114;
   text-decoration: none;
   min-height: 56px;
   padding: 0 28px;
@@ -256,7 +257,7 @@
   letter-spacing: 0.08em;
 }
 .ctaButton:hover {
-  color: var(--ink);
+  color: #111114;
   background: #fff;
 }
 .cursor {

@@ -5,6 +5,7 @@
   background: var(--dark);
   color: var(--ink-on-dark);
   border-radius: var(--r-card);
+  border: 1px solid var(--line-dark);
   padding: 56px 22px 22px;
   min-height: clamp(300px, 50svh, 480px);
   container-type: inline-size;

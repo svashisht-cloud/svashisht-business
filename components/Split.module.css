@@ -71,7 +71,9 @@
 }
 
 @media (min-width: 900px) and (min-height: 560px) {
-  .pin {
+  /* `.row .pin` outranks the global `.spec { position: relative }`, so the
+     panel stays sticky whatever order the stylesheets load in. */
+  .row .pin {
     position: sticky;
     top: 12px;
     align-self: flex-start;

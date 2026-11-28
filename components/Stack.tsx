@@ -155,6 +155,17 @@ function Icon({ name }: { name: string }) {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Hover colour: the brand colour, unless it's too dark to see on the dark theme. */
+function hoverColor(hex?: string) {
+  if (!hex) return "var(--deep)";
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum < 0.06 ? "var(--ink)" : `#${hex}`;
+}
+
 export function Stack() {
   const st = site.stack;
   return (
@@ -177,7 +188,7 @@ export function Stack() {
                 <li
                   key={name}
                   className={s.chip}
-                  style={{ "--brand": brand[name] ? `#${brand[name].hex}` : "var(--deep)" } as React.CSSProperties}
+                  style={{ "--brand": hoverColor(brand[name]?.hex) } as React.CSSProperties}
                 >
                   <Icon name={name} />
                   {name}
