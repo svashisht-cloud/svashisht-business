@@ -10,7 +10,7 @@ export function Process() {
     <section id="process" className={sp.row} aria-labelledby="process-title">
       <div className={`${sp.pin} ${s.pin} on-dark spec`}>
         <div className={sp.pinTop}>
-          <Label n="06" title={p.label} tone="dark" />
+          <Label n="05" title={p.label} tone="dark" />
           <StepCounter trackId="process-track" total={p.steps.length} className={`${sp.counter} ${s.counter}`} />
         </div>
         <div className={sp.pinBody}>

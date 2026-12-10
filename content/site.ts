@@ -44,31 +44,20 @@ export const site = {
       "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
   },
 
-  // DRAFT
-  nav: [
-    { n: "01", label: "Services", href: "#services" },
-    { n: "02", label: "Stack", href: "#stack" },
-    { n: "03", label: "Work", href: "#work" },
-    { n: "04", label: "Process", href: "#process" },
-    { n: "05", label: "Contact", href: "#contact" },
-  ],
-
   hero: {
-    eyebrow: "AI features · Dashboards · MVPs", // DRAFT
+    eyebrow: "AI features · Dashboards · MVPs · Websites", // DRAFT
     headline: "Software that moves your business forward.",
     subline:
       "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
-    secondaryCta: { label: "Explore services", href: "#services" }, // DRAFT
+    secondaryCta: { label: "See the work", href: "#work" }, // DRAFT
     figLabel: "Fig. 01 — Operations, live", // DRAFT
     // DRAFT: illustrative, made-up status chips. Each links to the matching
     // service or case study; `detail` shows when the chip is hovered.
     chips: [
-      { text: "Low stock · Location B", tone: "amber", pos: { top: "4%", right: "8%" }, detail: "Alerts before you run out", href: "/services/dashboards" },
-      { text: "Dashboard synced · 2s ago", tone: "green", pos: { top: "24%", left: "6%" }, detail: "Live data from the tools you already use", href: "/work/yard-inventory" },
-      { text: "AI summary ready", tone: "light", pos: { top: "44%", right: "14%" }, detail: "Daily AI briefs on your operations", href: "/services/ai" },
-      { text: "New order · #1042", tone: "green", pos: { top: "64%", left: "10%" }, detail: "Orders routed with no manual steps", href: "/services/automation" },
-      { text: "Weekly report sent", tone: "light", pos: { top: "84%", right: "4%" }, detail: "Reports that send themselves", href: "/services/automation" },
+      { text: "Low stock · Location B", tone: "amber", pos: { top: "10%", right: "8%" }, detail: "Alerts before you run out", href: "/services/dashboards" },
+      { text: "AI summary ready", tone: "light", pos: { top: "42%", left: "8%" }, detail: "Daily AI briefs on your operations", href: "/services/ai" },
+      { text: "New order · #1042", tone: "green", pos: { top: "74%", right: "12%" }, detail: "Orders routed with no manual steps", href: "/services/automation" },
     ] as { text: string; tone: Tone; pos: Record<string, string>; detail: string; href: string }[],
   },
 
@@ -132,7 +121,7 @@ export const site = {
 
   services: {
     label: "Services",
-    heading: "Four things, done properly.", // DRAFT (was "Three things…")
+    heading: "Six things, done properly.", // DRAFT (was "Four things…")
     intro: "Every project is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
     deliverLabel: "What I deliver", // DRAFT
@@ -239,24 +228,52 @@ export const site = {
           "Deployment, documentation and a walkthrough handoff.",
         ],
       },
-    ],
-  },
-
-  // LOCKED: list, heading and intro approved.
-  stack: {
-    label: "Stack",
-    heading: "Tools I build with.",
-    intro:
-      "Well-supported, widely used tools, picked to fit your project and easy for your team to keep running after handoff.",
-    // Expanded from your resume.
-    groups: [
-      { name: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "HTML", "CSS", "Three.js"] },
-      { name: "Backend", items: ["Node.js", "Python", "Go", "C++", "REST APIs", "gRPC", "WebSockets", "Kafka"] },
-      { name: "Databases", items: ["PostgreSQL", "pgvector", "Supabase", "Redis"] },
-      { name: "Cloud & infra", items: ["AWS", "Azure", "Vercel", "Docker", "Kubernetes", "Terraform"] },
-      { name: "AI & LLMs", items: ["OpenAI", "Claude", "RAG pipelines", "AI agents", "YOLO", "OCR"] },
-      { name: "Robotics / Ops", items: ["ROS", "Foxglove", "RViz", "LiDAR point clouds", "Grafana", "Linux"] },
-      { name: "Testing & tooling", items: ["Vitest", "Jest", "pytest", "Playwright", "Zod", "Bazel", "CI/CD"] },
+      // DRAFT: new service. Images TODO (screenshots of the photographer site, with permission).
+      {
+        n: "005.",
+        label: "Content Portfolios",
+        slug: "portfolios",
+        images: [] as { src: string; alt: string }[],
+        rows: [
+          "Fast, full-bleed galleries",
+          "A site you can update yourself",
+          "Inquiry and booking forms",
+          "SEO and social share previews",
+        ],
+        output: "A portfolio that books clients, on a site you own",
+        explore: "Explore content portfolios",
+        title: "Portfolio sites for creators",
+        desc: "Show your work the way it deserves to be seen. Fast, beautiful portfolio sites for photographers, videographers and content creators, built to turn visitors into bookings.",
+        bullets: [
+          "Full-bleed galleries with optimized images that load fast and stay sharp.",
+          "A site you can update yourself: add shoots, projects and pricing without a developer.",
+          "Inquiry and booking forms that land in your inbox, not your DMs.",
+          "Search-friendly pages and polished previews when your links are shared.",
+        ],
+      },
+      // DRAFT: new service. Images TODO (mockup of a listings site).
+      {
+        n: "006.",
+        label: "Real Estate Websites",
+        slug: "real-estate",
+        images: [] as { src: string; alt: string }[],
+        rows: [
+          "Listing search and property pages",
+          "Leads routed to you in seconds",
+          "Neighborhood pages that rank",
+          "Listing performance dashboards",
+        ],
+        output: "A listings site that turns visitors into showings",
+        explore: "Explore real estate websites",
+        title: "Websites that sell property",
+        desc: "Turn your website into your best agent. Fast listing search, property pages buyers want to share, and every inquiry routed to you in seconds.",
+        bullets: [
+          "Listing search with maps and filters, connected to your IDX feed or managed in-house.",
+          "Property pages with galleries, floor plans and virtual tours.",
+          "Showing requests, home-valuation forms and listing alerts, routed to your CRM or phone.",
+          "Neighborhood pages and listing dashboards that show what's working.",
+        ],
+      },
     ],
   },
 
@@ -273,6 +290,7 @@ export const site = {
         title: "Forte, an AI resume tailoring SaaS", // DRAFT
         line: "Built solo from idea to launch, with paying customers.", // LOCKED
         slug: "forte",
+        short: "Forte", // menu label
         diagram: "forte",
         // DRAFT, from your resume.
         bullets: [
@@ -287,6 +305,7 @@ export const site = {
         title: "Fleet operations dashboard", // DRAFT
         line: "Used by dispatchers at live customer sites to monitor and control autonomous trucks.", // LOCKED
         slug: "fleet-dashboard",
+        short: "Fleet dashboard", // menu label
         diagram: "fleet",
         // DRAFT, from your resume.
         bullets: [
@@ -301,12 +320,28 @@ export const site = {
         title: "Yard inventory accuracy", // DRAFT
         line: "Improved trailer-spot accuracy, including tricky slanted spots, in production at customer sites.", // LOCKED
         slug: "yard-inventory",
+        short: "Yard inventory", // menu label
         diagram: "yard",
         // DRAFT, from your resume.
         bullets: [
           "Raised slanted-spot accuracy from about 70% to 95–97% at a production customer yard.",
           "Traced the misreads to capture geometry and introduced offset-based capture.",
           "Isolated the remaining errors to the computer-vision model.",
+        ],
+      },
+      // DRAFT, from the live site (mridulpahwa.com).
+      {
+        n: "004 — Mridul Pahwa",
+        tag: "Portfolio",
+        title: "Portfolio site for a wedding and film photographer",
+        line: "A gallery-first site that shows the work and turns visitors into booked calls.",
+        slug: "photographer-portfolio",
+        short: "Mridul Pahwa", // menu label
+        diagram: "portfolio",
+        bullets: [
+          "Built fast category galleries, a filterable projects index and a homepage showreel.",
+          "Replaced Instagram and Pixieset with his own site and a custom dashboard for every project.",
+          "SEO and clear calls to action brought in new clients beyond his followers.",
         ],
       },
     ],
@@ -369,7 +404,6 @@ export const site = {
   },
 
   // Floating call-to-action shown below the hero. LOCKED (your wording).
-  floatingCta: "Book a free call",
 
   faq: {
     label: "FAQ",

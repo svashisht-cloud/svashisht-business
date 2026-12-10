@@ -7,7 +7,7 @@ export function HowIWork() {
   const h = site.howIWork;
   return (
     <section className={`${s.section} screen on-dark spec`} aria-labelledby="how-title">
-      <Label n="02" title={h.label} tone="dark" as="h2" id="how-title" />
+      <Label n="04" title={h.label} tone="dark" as="h2" id="how-title" />
       <div className={s.grid}>
         <LiveDemo />
         <div className={s.copy}>

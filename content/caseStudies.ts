@@ -14,6 +14,7 @@ export type CaseStudy = {
   role: string | null;
   stack: string[] | null;
   status: string;
+  url?: string; // live site, shown as a link in the header
   problem: string[] | null;
   built: Block[] | null;
   how: Block[] | null;
@@ -28,6 +29,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Solo founder and engineer: product, design, code and launch",
     stack: ["Next.js", "TypeScript", "Supabase", "OpenAI", "Tailwind CSS", "Vercel"],
     status: "Live, with paying customers",
+    url: "https://forteresume.com/",
     problem: [
       "Job seekers need a resume tailored to every role they apply for. Doing it by hand is slow, and generic AI rewriting tends to add skills and experience the person doesn't have, which falls apart in an interview.",
       "Forte had to make tailoring fast without ever inventing anything.",
@@ -144,6 +146,59 @@ export const caseStudies: CaseStudy[] = [
     prompts: {
       role: "",
       stack: "Tech used on this fix that you're allowed to name publicly (e.g. Python, C++, ROS). Or tell me to hide this row.",
+      problem: "",
+      built: "",
+      how: "",
+      outcome: "",
+    },
+  },
+  {
+    slug: "photographer-portfolio",
+    fig: "Fig. 06 — Photographer portfolio",
+    role: "Designed and built the site end to end, including the studio admin",
+    stack: ["Next.js", "React", "TypeScript", "Cloudflare", "Image CDN", "Calendly"],
+    status: "Live",
+    url: "https://mridulpahwa.com/",
+    problem: [
+      "Mridul ran his business through Instagram and Pixieset. He had little control over how his work was presented, and the overall design was basic.",
+      "There was no single place to show every project, and nothing pulling in new clients beyond his existing followers.",
+    ],
+    built: [
+      {
+        title: "Gallery-first portfolio",
+        text: "Portfolios split into Editorial, Portrait, Commercial and Wedding, plus a projects index with category filters and a grid or list view.",
+      },
+      {
+        title: "Showreel and contact sheet",
+        text: "A homepage showreel with a sound toggle, and a sideways drag-and-swipe contact sheet of frames.",
+      },
+      {
+        title: "Fast, sharp images",
+        text: "Photos are served from a media domain at the width each screen needs, so galleries load quickly without looking compressed.",
+      },
+      {
+        title: "Booking built in",
+        text: "Services with clear inclusions, a booking process and FAQ, and four ways to get in touch: a Calendly call, WhatsApp, email or an enquiry form.",
+      },
+      {
+        title: "A site the photographer runs",
+        text: "A custom studio dashboard where Mridul adds and manages projects and edits site copy without touching code.",
+      },
+    ],
+    how: [
+      { title: "Discover", text: "Visitors land on the showreel and featured projects, then browse portfolios by category." },
+      { title: "Decide", text: "The services page sets out what each package includes, how booking works and answers common questions." },
+      { title: "Book", text: "One tap to a 20-minute call, WhatsApp chat, email or enquiry form." },
+      { title: "Update", text: "New shoots and copy go live from the studio admin." },
+    ],
+    outcome: [
+      "A site that looks as good as the work: a clear step up from the old setup.",
+      "Every project lives in one place, managed from the custom studio dashboard.",
+      "More clients: search visibility and clear calls to action now bring in inquiries from people who weren't already following him.",
+    ],
+    prompts: {
+      role: "",
+      stack: "",
       problem: "",
       built: "",
       how: "",

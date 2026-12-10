@@ -8,21 +8,21 @@ import s from "./ThemeToggle.module.css";
  * before first paint by the inline script in app/layout.tsx. Icons swap via
  * CSS, so server and client render the same markup.
  */
-export function ThemeToggle({ className }: { className?: string }) {
-  const toggle = () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "light" ? "dark" : "light";
-    if (next === "light") root.dataset.theme = "light";
-    else delete root.dataset.theme;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* storage unavailable: theme still switches for this page */
-    }
-  };
+export function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  if (next === "light") root.dataset.theme = "light";
+  else delete root.dataset.theme;
+  try {
+    localStorage.setItem("theme", next);
+  } catch {
+    /* storage unavailable: theme still switches for this page */
+  }
+}
 
+export function ThemeToggle({ className }: { className?: string }) {
   return (
-    <button type="button" onClick={toggle} className={`${s.toggle} ${className ?? ""}`} aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
+    <button type="button" onClick={toggleTheme} className={`${s.toggle} ${className ?? ""}`} aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
       {/* Sun: shown in dark mode (switch to light) */}
       <svg className={s.sun} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />

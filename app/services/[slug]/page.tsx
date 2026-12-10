@@ -6,7 +6,6 @@ import { bookingHref, linkProps, site } from "@/content/site";
 import { getServicePage, servicePages } from "@/content/servicePages";
 import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import cs from "../../work/[slug]/page.module.css";
 import s from "./page.module.css";
 
@@ -51,21 +50,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <div className="frame">
       <main>
         <header className={`${cs.panel} ${cs.head} spec`}>
-          <div className={cs.bar}>
-            <Link href="/" className={cs.brand}>
-              <span className={cs.mark} aria-hidden="true">
-                SV
-              </span>
-              {site.name}
-            </Link>
-            <nav aria-label="Service" className={cs.barLinks}>
-              <Link href="/#services">← All services</Link>
-              <ThemeToggle />
-              <a {...linkProps(bookingHref())} className={cs.barCta}>
-                {site.hero.cta} <span className={cs.cursor} aria-hidden="true" /> <span aria-hidden="true">↗</span>
-              </a>
-            </nav>
-          </div>
+          <nav aria-label="Breadcrumb" className={cs.barLinks}>
+            <Link href="/#services">← All services</Link>
+          </nav>
           <div className={`${cs.headBody} reveal`}>
             <Label n={pad2(index + 1)} title={`Service · ${item.label}`} />
             <h1 className={cs.title}>{item.title}</h1>
@@ -73,6 +60,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </header>
 
+        {item.images.length > 0 && (
         <section className={`${s.images} ${item.images.length > 1 ? s.pair : ""}`} aria-label="Illustrations">
           {item.images.map((img, i) => (
             <Image
@@ -87,6 +75,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             />
           ))}
         </section>
+        )}
 
         <article className={`${cs.panel} ${cs.body} spec`}>
           <Row n="01" title={site.services.deliverLabel}>

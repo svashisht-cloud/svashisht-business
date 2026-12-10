@@ -1,0 +1,207 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { siGithub, siWhatsapp } from "simple-icons";
+import { bookingHref, linkProps, links, site, whatsappHref } from "@/content/site";
+import { ThemeToggle, toggleTheme } from "./ThemeToggle";
+import s from "./SiteHeader.module.css";
+
+// simple-icons no longer ships LinkedIn, so its mark is inlined here.
+const linkedinPath =
+  "M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z";
+const mailPath = "M3 5h18v14H3V5Zm1.8 1.8v.4L12 12l7.2-4.8v-.4H4.8Zm14.4 2.56L12 14.16 4.8 9.36v7.84h14.4V9.36Z";
+
+type Sub = { label: string; href: string };
+type Item = { label: string; href: string; match?: string; sub?: Sub[] };
+
+const menu: Item[] = [
+  { label: "Home", href: "/", match: "/" },
+  {
+    label: "Services",
+    href: "/#services",
+    match: "/services",
+    sub: site.services.items.map((i) => ({ label: i.label, href: `/services/${i.slug}` })),
+  },
+  {
+    label: "Work",
+    href: "/#work",
+    match: "/work",
+    sub: site.work.items.map((i) => ({ label: i.short, href: `/work/${i.slug}` })),
+  },
+  { label: "Process", href: "/#process" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
+];
+
+/**
+ * Site-wide navbar: large at the top of the page, compact once scrolled.
+ * The round button opens a full-screen menu.
+ */
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const wa = whatsappHref();
+
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setScrolled(window.scrollY > 24));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // Lock page scroll and make everything outside the header inert while open.
+  const setLocked = useCallback((locked: boolean) => {
+    document.documentElement.style.overflow = locked ? "hidden" : "";
+    for (const el of Array.from(document.body.children)) {
+      if (el !== header.current && el.tagName !== "SCRIPT") (el as HTMLElement).inert = locked;
+    }
+  }, []);
+
+  const close = useCallback(
+    (returnFocus = true) => {
+      setLocked(false);
+      setOpen(false);
+      if (returnFocus) button.current?.focus();
+    },
+    [setLocked],
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    setLocked(true);
+    header.current?.querySelector<HTMLElement>("[data-menu] a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, close, setLocked]);
+
+  const isActive = (item: Item) =>
+    item.match === "/" ? pathname === "/" : item.match ? pathname.startsWith(item.match) : false;
+
+  const socials = [
+    { label: "LinkedIn", href: links.linkedin, path: linkedinPath },
+    { label: "GitHub", href: links.github, path: siGithub.path },
+    ...(wa ? [{ label: "WhatsApp", href: wa, path: siWhatsapp.path }] : []),
+  ];
+
+  return (
+    <header ref={header} className={s.header} data-scrolled={scrolled || undefined} data-open={open || undefined}>
+      <div className={s.bar}>
+        <ul className={s.barSocials} inert={open}>
+          {socials.map((x) => (
+            <li key={x.label}>
+              <a {...linkProps(x.href)} aria-label={x.label}>
+                <Icon path={x.path} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Link href="/" className={s.wordmark} inert={open}>
+          <span className={s.mark} aria-hidden="true">
+            SV
+          </span>
+          {site.name}
+        </Link>
+        <div className={s.actions}>
+          <ThemeToggle className={s.toggle} />
+          <button
+            ref={button}
+            type="button"
+            className={s.menuButton}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => (open ? close() : setOpen(true))}
+          >
+            <span className={s.burger} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {open && <div className={s.backdrop} onClick={() => close()} aria-hidden="true" />}
+
+      <div id="site-menu" className={s.menu} role="dialog" aria-modal="true" aria-label="Site menu" hidden={!open} data-menu>
+        <nav aria-label="Primary" className={s.menuInner}>
+          <p className={s.menuLabel}>Menu</p>
+          <ul className={s.links}>
+            {menu.map((item, i) => (
+              <li key={item.label} style={{ "--i": i } as React.CSSProperties}>
+                <Link
+                  href={item.href}
+                  className={s.link}
+                  aria-current={isActive(item) ? "page" : undefined}
+                  onClick={() => close(false)}
+                >
+                  {item.label}
+                </Link>
+                {item.sub && (
+                  <ul className={s.sub}>
+                    {item.sub.map((sub) => (
+                      <li key={sub.href}>
+                        <Link
+                          href={sub.href}
+                          aria-current={pathname === sub.href ? "page" : undefined}
+                          onClick={() => close(false)}
+                        >
+                          {sub.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <div className={s.foot}>
+            <div className={s.footRow}>
+              <a {...linkProps(bookingHref())} className={s.footLink}>
+                {site.hero.cta} <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" className={s.footLink} onClick={toggleTheme}>
+                <span className={s.toDark}>Dark mode</span>
+                <span className={s.toLight}>Light mode</span>
+              </button>
+            </div>
+            <ul className={s.socials}>
+              {socials.map((x) => (
+                <li key={x.label}>
+                  <a {...linkProps(x.href)} aria-label={x.label}>
+                    <Icon path={x.path} />
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a {...linkProps(links.email)} aria-label="Email">
+                  <Icon path={mailPath} />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Icon({ path }: { path: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={path} />
+    </svg>
+  );
+}

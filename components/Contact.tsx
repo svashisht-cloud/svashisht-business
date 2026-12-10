@@ -8,7 +8,7 @@ export function Contact() {
   return (
     <section id="contact" className={`${s.section} screen on-dark spec`} aria-labelledby="contact-title">
       <div className={s.copy}>
-        <Label n="09" title={c.label} tone="dark" />
+        <Label n="08" title={c.label} tone="dark" />
         <h2 id="contact-title" className={`${s.heading} reveal-mask`}>
           {c.heading}
         </h2>

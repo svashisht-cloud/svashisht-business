@@ -15,7 +15,7 @@ export function Work() {
     <section id="work" className={sp.row} aria-labelledby="work-title">
       <div className={`${sp.pin} ${s.pin} spec`}>
         <div className={sp.pinTop}>
-          <Label n="05" title={w.label} />
+          <Label n="03" title={w.label} />
           <StepCounter trackId="work-track" total={w.items.length} className={`${sp.counter} ${s.counter}`} />
         </div>
         <div className={sp.pinBody}>

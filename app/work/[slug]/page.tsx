@@ -5,7 +5,6 @@ import { caseStudies, getCaseStudy } from "@/content/caseStudies";
 import { bookingHref, linkProps, site } from "@/content/site";
 import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Placeholder } from "@/components/Placeholder";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
 import s from "./page.module.css";
@@ -52,21 +51,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <div className="frame">
       <main>
         <header className={`${s.panel} ${s.head} spec`}>
-          <div className={s.bar}>
-            <Link href="/" className={s.brand}>
-              <span className={s.mark} aria-hidden="true">
-                SV
-              </span>
-              {site.name}
-            </Link>
-            <nav aria-label="Case study" className={s.barLinks}>
-              <Link href="/#work">← All work</Link>
-              <ThemeToggle />
-              <a {...linkProps(bookingHref())} className={s.barCta}>
-                {site.hero.cta} <span className={s.cursor} aria-hidden="true" /> <span aria-hidden="true">↗</span>
-              </a>
-            </nav>
-          </div>
+          <nav aria-label="Breadcrumb" className={s.barLinks}>
+            <Link href="/#work">← All work</Link>
+          </nav>
           <div className={`${s.headBody} reveal`}>
             <Label n={pad(index + 1)} title={`Case study · ${item.tag}`} />
             <h1 className={s.title}>{item.title}</h1>
@@ -95,6 +82,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <dt>Status</dt>
               <dd>
                 <span className={s.status}>● {cs.status}</span>
+                {cs.url && (
+                  <a href={cs.url} target="_blank" rel="noopener noreferrer" className={s.liveLink}>
+                    {new URL(cs.url).hostname} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </dd>
             </div>
           </dl>

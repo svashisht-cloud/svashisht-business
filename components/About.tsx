@@ -16,7 +16,7 @@ export function About() {
         </div>
       )}
       <div className={s.copy}>
-        <Label n="07" title={a.label} />
+        <Label n="06" title={a.label} />
         <h2 id="about-title" className={`${s.heading} reveal-mask`}>
           {a.heading}
         </h2>
