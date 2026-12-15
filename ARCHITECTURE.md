@@ -50,8 +50,8 @@ must use a domain verified in Resend. The old gaming Gmail address must never re
 - Voice is **"we / us / our"** (a studio), never "I / me". Text in someone else's
   voice keeps its "I" (FAQ questions, demo customer messages, the prefilled WhatsApp text "Hi Forte, I'd like…").
 - **Founder block, not an About page.** Section 04 "Who you'll work with" shows
-  Shubh Vashisht, Founder: square photo (`public/team/shubh.webp`; a visible
-  Placeholder renders until the file exists), LinkedIn link, and a short bio.
+  Shubh Vashisht, Founder: square photo (`public/team/shubh.webp`, 800px square crop, no EXIF; a visible
+  Placeholder renders if the file is missing), LinkedIn link, and a short bio.
   The bio is the **only first-person copy** on the site (it's Shubh's voice);
   everything else stays "we". The bio is also the only place Outrider is named.
 - Goal for the home page: within 5 seconds a non-technical small-business owner
