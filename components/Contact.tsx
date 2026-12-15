@@ -1,4 +1,5 @@
 import { siWhatsapp } from "simple-icons";
+import { Spotlight } from "./Spotlight";
 import { linkProps, links, site, whatsappHref } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 import { Label } from "./Label";
@@ -10,6 +11,7 @@ export function Contact() {
   const wa = whatsappHref();
   return (
     <section id="contact" className={`${s.section} screen on-dark spec`} aria-labelledby="contact-title">
+      <Spotlight />
       <div className={s.copy}>
         <Label n="09" title={c.label} tone="dark" />
         <h2 id="contact-title" className={`${s.heading} reveal-mask`}>

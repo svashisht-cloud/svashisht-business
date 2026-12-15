@@ -144,6 +144,26 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   FAQ numbers are low contrast (`--muted-3`, reduced opacity).
 - Headings: large, tight (`letter-spacing` about -0.03 to -0.045em, weight 700). Eyebrows/labels/buttons: mono, uppercase, letter-spaced 0.08em.
 - Motion: `.reveal`, `.reveal-mask`, `.reveal-seq` scroll animations in `globals.css`; respect `prefers-reduced-motion`.
+- **Interactive touches** (all off or still with reduced motion; hover-only effects have no
+  touch equivalent and aren't needed there):
+  - Style explorer: hovering a style previews it on the mockup; clicking keeps it.
+    The mock sites react to hover like real ones (links take the accent, buttons lift and press
+    in on click, cards rise, photos zoom, play buttons grow), in `CreatorSiteMock.module.css`.
+    They get a hand cursor; clicking one (the `CLICKABLE` list in `CreatorSiteMock`) shows a short
+    note where it was clicked, "Just a preview: this won't take you anywhere."
+    (`site.styleExplorer.mockClick`), below the click near the top of the frame.
+  - Live site previews (`SitePreview`): the frame lifts on hover and shows "Scroll inside to
+    explore" (`site.previewCue`); off in the hero, which has its own hint. The page can't scroll
+    another site itself (cross-origin, and taller frames only stretch their full-screen heroes).
+  - Compare: hovering a row tints the Forte cell and fades the builder cell; ticks draw in row by
+    row once the table is seen (`InViewFlag` sets `data-in`).
+  - Buttons: the hero's main CTA gets a periwinkle light sweep and its arrow nudges; the secondary
+    fills from the bottom; the header "Book a call" arrow nudges.
+  - Theme toggle: the new theme spreads in a circle from the button (View Transitions,
+    `html[data-vt="theme"]` in `globals.css`); plain switch where unsupported.
+  - Hero proof strip: numbers like "1,000+" count up once (`CountUp`), width fixed.
+  - `Spotlight` (global `.spotlight`, `usePanelPointer`): a faint periwinkle light follows the
+    mouse on the Services band, the Process panel and Contact (the hero keeps its own glow).
 
 ## Layout and scroll behaviour
 

@@ -389,3 +389,37 @@ section[id] {
   background-clip: text;
   color: transparent;
 }
+
+/* Theme switch: the new theme spreads out in a circle from the toggle (ThemeToggle). */
+html[data-vt="theme"]::view-transition-old(root),
+html[data-vt="theme"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-vt="theme"]::view-transition-new(root) {
+  animation: theme-reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+/* A faint light that follows the mouse across dark panels (components/Spotlight.tsx). */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(81, 97, 210, 0.22), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+[data-pointer] > .spotlight {
+  opacity: 1;
+}

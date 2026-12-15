@@ -1,4 +1,5 @@
 import { linkProps, links, site } from "@/content/site";
+import { CountUp } from "./CountUp";
 import { Label } from "./Label";
 import { HeroDoors } from "./HeroDoors";
 import { HeroRotator } from "./HeroRotator";
@@ -29,7 +30,9 @@ export function Hero() {
         <div className={s.proof}>
           {h.stats.map((st) => (
             <p key={st.value} className={s.stat}>
-              <b>{st.value}</b>
+              <b>
+                <CountUp value={st.value} />
+              </b>
               <span>{st.label}</span>
             </p>
           ))}

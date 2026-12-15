@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type MouseEvent } from "react";
+import { site } from "@/content/site";
 import { siApplepodcasts, siSpotify, siYoutube } from "simple-icons";
 import { Building3D } from "./Building3D";
 import s from "./CreatorSiteMock.module.css";
@@ -639,10 +640,31 @@ const LAYOUTS: Record<CreatorType, () => React.JSX.Element> = {
   realtor: Realtor,
 };
 
+/** What looks clickable in the mock sites: hand cursor, hover states and the "just a preview" note. */
+const CLICKABLE = [
+  s.navBtn, s.btn, s.btnGhost, s.subscribe, s.textLink, s.card, s.thumb, s.print, s.listRow,
+  s.video, s.reel, s.listen,
+].map((c) => `.${c}`).concat([`.${s.links} > small`, `.${s.sideLinks} > *`, `.${s.secHeadPlain} small`]).join(", ");
+
 export function CreatorSiteMock({ type, style, pins }: { type: CreatorType; style: SiteStyle; pins?: Pins }) {
   const Layout = LAYOUTS[type];
+  // Clicking something that looks clickable shows a note there: it's only a mockup.
+  const [note, setNote] = useState<{ x: number; y: number; id: number } | null>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!note) return;
+    const t = setTimeout(() => setNote(null), 2200);
+    return () => clearTimeout(t);
+  }, [note]);
+  const onClick = (e: MouseEvent) => {
+    const hit = (e.target as Element).closest(CLICKABLE);
+    const box = frame.current?.getBoundingClientRect();
+    if (!hit || !box) return;
+    setNote({ x: e.clientX - box.left, y: e.clientY - box.top, id: e.timeStamp });
+  };
+
   return (
-    <div className={s.frame} data-type={type} data-style={style} aria-hidden="true">
+    <div ref={frame} className={s.frame} data-type={type} data-style={style} aria-hidden="true" onClick={onClick}>
       <div className={s.chrome}>
         <span className={s.dots}>
           <i />
@@ -659,6 +681,16 @@ export function CreatorSiteMock({ type, style, pins }: { type: CreatorType; styl
           </PinCtx.Provider>
         </div>
       </div>
+      {note && (
+        <span
+          key={note.id}
+          className={s.mockNote}
+          data-below={note.y < 80 ? "" : undefined}
+          style={{ "--x": `${note.x}px`, "--y": `${note.y}px` } as React.CSSProperties}
+        >
+          {site.styleExplorer.mockClick}
+        </span>
+      )}
     </div>
   );
 }

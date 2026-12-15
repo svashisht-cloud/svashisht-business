@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { Spotlight } from "./Spotlight";
 import { Label } from "./Label";
 import { StepCounter } from "./StepCounter";
 import sp from "./Split.module.css";
@@ -14,6 +15,7 @@ export function Process() {
         <span className={s.cool} aria-hidden="true" />
         <span className={s.warm} aria-hidden="true" />
         <span className={s.grain} aria-hidden="true" />
+        <Spotlight />
         <div className={sp.pinTop}>
           <Label n="07" title={p.label} tone="dark" />
           <StepCounter trackId="process-track" total={p.steps.length} className={`${sp.counter} ${s.counter}`} />
