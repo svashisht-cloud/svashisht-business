@@ -1,5 +1,4 @@
-import { siWhatsapp } from "simple-icons";
-import { linkProps, site, whatsappHref } from "@/content/site";
+import { site } from "@/content/site";
 import { Label } from "./Label";
 import { StepCounter } from "./StepCounter";
 import Link from "next/link";
@@ -10,7 +9,6 @@ import s from "./Work.module.css";
 
 export function Work() {
   const w = site.work;
-  const wa = whatsappHref();
   return (
     <section id="work" className={sp.row} aria-labelledby="work-title">
       <div className={`${sp.pin} ${s.pin} spec`}>
@@ -22,15 +20,6 @@ export function Work() {
           <h2 id="work-title" className={`${s.heading} reveal-mask`}>
             {w.heading}
           </h2>
-          {wa && (
-            <a {...linkProps(wa)} className={s.whatsapp}>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={s.waIcon}>
-                <path d={siWhatsapp.path} />
-              </svg>
-              {w.whatsappLabel}
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
         </div>
       </div>
       <div id="work-track" className={`${sp.track} ${s.track} spec`}>

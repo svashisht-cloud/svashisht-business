@@ -61,82 +61,187 @@
   color: var(--light);
 }
 
-/* Service cards: number, title, one line. Everything else lives on the service page. */
+/* Service cards: a large visual on a dark stage, then label, output, chips and
+   an example. Everything else lives on the service page. */
 .grid {
+  flex: 1;
   list-style: none;
-  margin: 12px 0 0;
+  margin: 0;
   padding: 16px;
   border-radius: var(--r-panel);
   background: var(--panel);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  /* Visual row grows; text row is shared, so both visuals end at the same line. */
+  grid-template-rows: 1fr auto;
+  gap: 0 16px;
+}
+.grid > li {
+  grid-row: span 2;
+  display: grid;
+  grid-template-rows: subgrid;
 }
 .card {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 32px 32px 36px;
+  grid-row: span 2;
+  display: grid;
+  grid-template-rows: subgrid;
   border-radius: var(--r-card);
   border: 1px solid var(--line-light);
+  overflow: hidden;
   color: var(--ink);
   text-decoration: none;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  background: var(--panel);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
 }
 .card:hover {
   color: var(--ink);
   border-color: var(--deep);
-  background: var(--edge);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 60px -30px rgba(81, 97, 210, 0.55);
 }
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 48px;
+
+.visual {
+  position: relative;
+  display: block;
+  min-height: 240px;
+  margin: 8px 8px 0;
+  border-radius: calc(var(--r-card) - 6px);
+  overflow: hidden;
+  background: var(--darker);
+  isolation: isolate;
 }
-.num {
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  color: var(--muted-2);
+/* Soft periwinkle wash + fade at the bottom so the visual sits into the card. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 50% 110%, rgba(81, 97, 210, 0.35), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(10, 10, 13, 0.45));
 }
 .arrow {
-  width: 36px;
-  height: 36px;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
-  border: 1px solid var(--chip-line);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
-  color: var(--muted-1);
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  font-size: 16px;
+  color: var(--ink-on-dark);
+  background: rgba(10, 10, 13, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s, color 0.25s;
 }
 .card:hover .arrow {
-  background: var(--deep);
-  border-color: var(--deep);
-  color: var(--frame);
+  background: var(--light);
+  border-color: var(--light);
+  color: #0a0a0d;
   transform: rotate(45deg);
 }
+
+.text {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 32px 30px;
+}
 .title {
-  font-size: clamp(24px, 2vw, 30px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: clamp(30px, 2.8vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.04em;
   font-weight: 700;
-  text-wrap: balance;
 }
 .output {
   margin-top: 12px;
-  max-width: 30ch;
-  font-size: 16px;
+  max-width: 40ch;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--muted-1);
 }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-line);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted-1);
+  transition: border-color 0.25s, color 0.25s;
+}
+.card:hover .chip {
+  border-color: color-mix(in srgb, var(--deep) 45%, var(--chip-line));
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-light);
+}
+.example {
+  flex: 1 1 280px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted-2); /* AA on the panel in both themes */
+}
+.explore {
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+  white-space: nowrap;
+}
+.explore span {
+  display: inline-block;
+  transition: transform 0.25s;
+}
+.card:hover .explore span {
+  transform: translateX(4px);
+}
 
-@media (max-width: 1100px) {
+/* Desktop: the band + cards fill the whole window; the band stays compact so
+   the cards get most of it. */
+@media (min-width: 900px) and (min-height: 560px) {
+  .section {
+    min-height: calc(100svh - 24px);
+  }
+  .side {
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+}
+@media (max-width: 900px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 16px;
+  }
+  .grid > li,
+  .card {
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .grid > li > .card {
+    flex: 1;
+  }
+  .visual {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
   }
 }
 @media (max-width: 720px) {
@@ -145,14 +250,17 @@
     gap: 32px;
   }
   .grid {
-    grid-template-columns: 1fr;
     padding: 8px;
     gap: 8px;
   }
-  .card {
-    padding: 24px;
+  .text {
+    padding: 22px 20px 24px;
   }
-  .top {
-    padding-bottom: 28px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arrow,
+  .explore span {
+    transition: none;
   }
 }

@@ -1,10 +1,12 @@
-import { linkProps, links, site } from "@/content/site";
+import { siWhatsapp } from "simple-icons";
+import { linkProps, links, site, whatsappHref } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 import { Label } from "./Label";
 import s from "./Contact.module.css";
 
 export function Contact() {
   const c = site.contact;
+  const wa = whatsappHref();
   return (
     <section id="contact" className={`${s.section} screen on-dark spec`} aria-labelledby="contact-title">
       <div className={s.copy}>
@@ -18,6 +20,17 @@ export function Contact() {
           <a {...linkProps(links.booking)} className={s.callLink}>
             {c.callLink} <span aria-hidden="true">↗</span>
           </a>
+          {wa && (
+            <>
+              <span className={s.or}> or </span>
+              <a {...linkProps(wa)} className={s.callLink}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={s.waIcon}>
+                  <path d={siWhatsapp.path} />
+                </svg>
+                {c.whatsappLabel} <span aria-hidden="true">↗</span>
+              </a>
+            </>
+          )}
         </p>
       </div>
       <ContactForm />

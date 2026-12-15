@@ -1,7 +1,7 @@
 import type { site } from "@/content/site";
 import s from "./LiveDemo.module.css";
 
-type Data = (typeof site)["howIWork"]["demo"]["dashboard"];
+type Data = (typeof site)["demo"]["dashboard"];
 
 export function DashboardScene({
   data,

@@ -1,0 +1,210 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 70% 0%, rgba(81, 97, 210, 0.35), transparent 60%),
+    linear-gradient(180deg, #121217, #0a0a0d);
+}
+.glow {
+  position: absolute;
+  left: 50%;
+  bottom: -30%;
+  width: 80%;
+  height: 60%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(81, 97, 210, 0.55), transparent);
+  filter: blur(20px);
+}
+.window {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 14%;
+  bottom: -6%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #16161b;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(154, 168, 255, 0.06),
+    0 -10px 60px -20px rgba(81, 97, 210, 0.5);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1d1d23;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.dots {
+  display: flex;
+  gap: 6px;
+}
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3a3a44;
+}
+.url {
+  flex: 1;
+  max-width: 220px;
+  margin-inline: auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #121216;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #8a8a94;
+  text-align: center;
+}
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  min-height: 0;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.nav b {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #f0f0f3;
+}
+.nav > span {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.nav > span i {
+  width: 26px;
+  height: 4px;
+  border-radius: 4px;
+  background: #3a3a44;
+}
+.nav em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #9aa8ff;
+  color: #0a0a0d;
+}
+/* Big "photo": a dusk scene made from gradients. */
+.hero {
+  position: relative;
+  flex: 1.3;
+  min-height: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 75% 85%, rgba(154, 168, 255, 0.55), transparent 70%),
+    radial-gradient(40% 40% at 72% 70%, rgba(255, 214, 170, 0.35), transparent 70%),
+    linear-gradient(160deg, #2a2d55 0%, #171830 45%, #0d0d14 100%);
+}
+.heroText {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.heroText b {
+  display: block;
+  height: 10px;
+  width: 150px;
+  border-radius: 3px;
+  background: rgba(240, 240, 243, 0.92);
+}
+.heroText b + b {
+  width: 110px;
+}
+.heroText i {
+  display: block;
+  height: 5px;
+  width: 90px;
+  margin-top: 4px;
+  border-radius: 3px;
+  background: rgba(240, 240, 243, 0.4);
+}
+.gallery {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.gallery i {
+  border-radius: 6px;
+  background: linear-gradient(160deg, #3a3f7a, #15161f);
+}
+.gallery i:nth-child(2) {
+  background: linear-gradient(200deg, #6c5a4a 0%, #2a2220 60%, #121214);
+}
+.gallery i:nth-child(3) {
+  background: linear-gradient(170deg, #5161d2 0%, #1d1f3a 70%);
+}
+.gallery i:nth-child(4) {
+  background: linear-gradient(190deg, #44444f, #15151a);
+}
+.toast {
+  position: absolute;
+  left: 5%;
+  top: 6%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(22, 22, 27, 0.9);
+  border: 1px solid rgba(154, 168, 255, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(81, 97, 210, 0.6);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #d4d4d8;
+  white-space: nowrap;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.toastDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+a:hover .window {
+  transform: translateY(-6px);
+}
+a:hover .toast {
+  transform: translateY(-4px);
+}
+@media (max-width: 520px) {
+  .toast {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .toast {
+    transition: none;
+  }
+}

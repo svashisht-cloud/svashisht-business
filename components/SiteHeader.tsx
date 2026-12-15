@@ -15,17 +15,22 @@ const mailPath = "M3 5h18v14H3V5Zm1.8 1.8v.4L12 12l7.2-4.8v-.4H4.8Zm14.4 2.56L12
 
 type Item = { label: string; href: string; match?: string };
 
-const menu: Item[] = [
-  { label: "Home", href: "/", match: "/" },
+// Inline links (desktop, ≥1100px) and the drawer share these.
+const sections: Item[] = [
   { label: "Services", href: "/#services", match: "/services" },
   { label: "Work", href: "/#work", match: "/work" },
   { label: "Process", href: "/#process" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
 ];
+const menu: Item[] = [{ label: "Home", href: "/", match: "/" }, ...sections];
 
 /**
  * Site-wide navbar: open and large at the top of the page, then a floating
- * capsule once scrolled. The round button opens a left drawer menu.
+ * capsule once scrolled. Desktop (≥1100px): inline section links, centred
+ * logo, theme toggle and a solid "Book a call" button. Smaller screens: a
+ * compact "Book a call" next to the round button that opens a left drawer.
+ * Socials live in the drawer and the footer, not the bar.
  */
 export function SiteHeader() {
   const pathname = usePathname();
@@ -47,6 +52,35 @@ export function SiteHeader() {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
     };
+  }, []);
+
+  // Logo on the home page: scroll back to the top (Next skips same-page links)
+  // and drop any #section from the URL.
+  const toTop = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (pathname !== "/") return;
+      e.preventDefault();
+      history.replaceState(null, "", "/");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    },
+    [pathname],
+  );
+
+  // Arriving on the home page from another page (logo / Home) lands at the very
+  // top; Next otherwise stops just under the tall header. #section links are left alone.
+  useEffect(() => {
+    if (pathname !== "/" || location.hash) return;
+    const raf = requestAnimationFrame(() => window.scrollTo(0, 0));
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
+
+  // A refresh always starts at the top (no restored position, no #section jump).
+  useEffect(() => {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type !== "reload") return;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
   }, []);
 
   // Lock page scroll and make everything outside the header inert while open.
@@ -89,16 +123,18 @@ export function SiteHeader() {
   return (
     <header ref={header} className={s.header} data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className={s.bar}>
-        <ul className={s.barSocials} inert={open}>
-          {socials.map((x) => (
-            <li key={x.label}>
-              <a {...linkProps(x.href)} aria-label={x.label}>
-                <Icon path={x.path} />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <Link href="/" className={s.wordmark} inert={open}>
+        <nav aria-label="Sections" className={s.inline} inert={open}>
+          <ul>
+            {sections.map((item) => (
+              <li key={item.label}>
+                <Link href={item.href} className={s.inlineLink} aria-current={isActive(item) ? "page" : undefined}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Link href="/" className={s.wordmark} inert={open} onClick={toTop}>
           <span className={s.mark} aria-hidden="true">
             F
           </span>
@@ -106,6 +142,9 @@ export function SiteHeader() {
         </Link>
         <div className={s.actions}>
           <ThemeToggle className={s.toggle} />
+          <a {...linkProps(bookingHref())} className={s.book} inert={open}>
+            {site.nav.book} <span aria-hidden="true">↗</span>
+          </a>
           <button
             ref={button}
             type="button"

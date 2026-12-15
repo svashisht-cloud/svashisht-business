@@ -4,14 +4,12 @@
   gap: 12px;
 }
 
-/* Full-screen hero: whole row on desktop, the intro panel on phones */
-@media (min-width: 900px) {
+/* Side by side (copy left, demo right) from 1100px, filling the window.
+   Below that the two panels stack at their natural height, so the copy panel
+   never stretches into empty space and the demo starts right after the CTAs. */
+@media (min-width: 1100px) {
   .row {
-    min-height: calc(100svh - var(--header-h-top) - 12px);
-  }
-}
-@media (max-width: 899px) {
-  .intro {
+    flex-wrap: nowrap;
     min-height: calc(100svh - var(--header-h-top) - 12px);
   }
 }
@@ -19,6 +17,7 @@
 /* Light intro panel */
 .intro {
   flex: 1 1 640px;
+  /* Copy top, proof strip bottom; no empty block below the CTAs */
   min-width: 0;
   background: var(--panel);
   border-radius: var(--r-panel);
@@ -26,11 +25,15 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
+  /* The h1 is sized to this column, not the viewport */
+  container-type: inline-size;
 }
 
 .body {
-  margin-block: auto; /* nav at top, headline block vertically centred in the rest of the panel */
-  padding-block: 40px;
+  /* Centred in the space above the proof strip. On short laptops there's
+     little spare room, so the CTA stays near the top and above the fold. */
+  margin-block: auto;
+  padding-block: 24px 8px;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -38,7 +41,8 @@
 
 .title {
   font-weight: 700;
-  font-size: clamp(40px, 5.6vw, 82px);
+  /* Capped at 64px in the side-by-side hero (cqi = % of the column width) */
+  font-size: clamp(38px, 8.2cqi, 64px);
   line-height: 0.96;
   letter-spacing: -0.048em;
 }
@@ -79,6 +83,51 @@
   background: var(--btn-hover);
 }
 
+/* Bottom strip of the intro panel: three figures. */
+.proof {
+  padding-top: 24px;
+  border-top: 1px solid var(--chip-line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.proof p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted-2);
+}
+.proof b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.stat b {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+@media (max-width: 560px) {
+  /* Phones: one figure per row, number beside its label. */
+  .proof {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .proof p {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .stat b {
+    flex: none;
+    width: 76px;
+  }
+}
+
 .secondary {
   min-height: 56px;
   padding: 0 24px;
@@ -106,16 +155,16 @@
   transform: translateY(2px);
 }
 
-/* Dark motion panel */
+/* Dark panel: the interactive demo on the dot grid and periwinkle glow */
 .visual {
-  flex: 1 1 460px;
+  flex: 1 1 520px;
   min-width: 0;
-  min-height: 640px;
   position: relative;
   overflow: hidden;
   background: var(--darker);
   border-radius: var(--r-panel);
   color: var(--ink-on-dark);
+  scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
 .glow {
@@ -146,110 +195,39 @@
 
 .visualInner {
   position: relative;
+  z-index: 1;
   height: 100%;
-  min-height: 640px;
-  padding: 24px;
+  padding: clamp(20px, 3vw, 40px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  justify-content: center;
+  gap: 18px;
 }
 
-.fig {
+.hint {
+  align-self: flex-start;
+  max-width: 100%;
   border: 1px solid var(--line-dark-2);
   background: rgba(12, 12, 15, 0.7);
   border-radius: 999px;
   padding: 8px 14px;
-  color: var(--muted-dark-1);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted-dark-4);
 }
 
 .pulse {
   animation: svpulse 2s ease-in-out infinite;
 }
 
-.chips {
-  position: relative;
-  flex: 1;
-  min-height: 380px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Each slot runs the fade-in/out cycle; hovering the panel (or focusing a
-   chip) stops it and shows every chip so none vanish mid-click. */
-.chipSlot {
-  position: absolute;
-  animation: svchip 12s ease-in-out infinite both;
-  transition: opacity 0.35s ease;
-}
-.visual:hover .chipSlot,
-.visual:focus-within .chipSlot {
-  animation: none;
-  opacity: 1;
-}
-.chipSlot:hover,
-.chipSlot:focus-within {
-  z-index: 1;
-}
-
-.chip {
+/* The demo is a flex item in LiveDemo's own styles; here it just fills the width. */
+.demo {
+  min-width: 0;
   display: flex;
-  flex-direction: column;
-  white-space: nowrap;
-  border: 1px solid var(--line-dark-2);
-  background: rgba(20, 20, 25, 0.85);
-  backdrop-filter: blur(6px);
-  border-radius: 10px;
-  padding: 10px 14px;
-  color: var(--ink-on-dark);
-  text-decoration: none;
-  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
 }
-.chip:hover,
-.chip:focus-visible {
-  color: var(--ink-on-dark);
-  border-color: var(--glow);
-  background: rgba(16, 28, 23, 0.92);
-  box-shadow: 0 12px 32px -12px rgba(81, 97, 210, 0.55);
-}
-.chipTop {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.chipArrow {
-  margin-left: 4px;
-  color: var(--light);
-  opacity: 0;
-  transform: translate(-4px, 2px);
-  transition: opacity 0.25s, transform 0.25s;
-}
-.chipDetail {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  text-transform: none;
-  letter-spacing: 0;
-  font-family: var(--sans);
-  font-size: 13px;
-  color: var(--muted-dark-3);
-  transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
-}
-.chip:hover .chipArrow,
-.chip:focus-visible .chipArrow {
-  opacity: 1;
-  transform: none;
-}
-.chip:hover .chipDetail,
-.chip:focus-visible .chipDetail {
-  max-height: 24px;
-  opacity: 1;
-  margin-top: 6px;
+.demo > * {
+  flex: 1 1 auto;
+  width: 100%;
 }
 
 /* Cursor layer (HeroPointer): trailing glow + brighter dots near the pointer */
@@ -287,22 +265,10 @@
   opacity: 1;
 }
 
-.amber {
-  color: var(--amber);
-}
-.green {
-  color: var(--green);
-}
 .light {
   color: var(--light);
 }
 
-.visualTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
 @media (max-width: 720px) {
   .intro {
     padding: 20px 22px 32px;
@@ -315,12 +281,9 @@
   .sub {
     font-size: 17px;
   }
-  .visual,
-  .visualInner {
-    min-height: 460px;
-  }
-  .chips {
-    min-height: 300px;
+  .hint {
+    border-radius: 12px;
+    font-size: 13px;
   }
   .glowA {
     width: 380px;
@@ -328,17 +291,8 @@
   }
 }
 
-/* Touch and reduced motion: chips rest visible as tappable links (arrow
-   shown); no cycle, no cursor layer. */
+/* Touch and reduced motion: no cursor layer. */
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .chipSlot {
-    animation: none;
-    opacity: 1;
-  }
-  .chipArrow {
-    opacity: 1;
-    transform: none;
-  }
   .cursorGlow,
   .spot {
     display: none;
@@ -364,22 +318,6 @@
     transform: translate(-50px, 30px);
   }
 }
-@keyframes svchip {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  6%,
-  28% {
-    opacity: 1;
-    transform: none;
-  }
-  34%,
-  100% {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
 @keyframes svpulse {
   0%,
   100% {
@@ -390,3 +328,10 @@
   }
 }
 
+/* Stacked hero (see .row): each panel takes the full width. */
+@media (max-width: 1099px) {
+  .intro,
+  .visual {
+    flex-basis: 100%;
+  }
+}

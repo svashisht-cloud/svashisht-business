@@ -1,7 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
-import { HowIWork } from "@/components/HowIWork";
+import { Reviews } from "@/components/Reviews";
 import { Process } from "@/components/Process";
 import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
@@ -14,7 +14,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Work />
-        <HowIWork />
+        <Reviews />
         <Process />
         <Faq />
         <Contact />

@@ -44,7 +44,7 @@ export default function OpengraphImage() {
             {site.name.toLowerCase()}
           </div>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 700, lineHeight: 1, letterSpacing: -3, maxWidth: 980 }}>
-            {site.hero.headline}
+            {site.hero.slides[0].headline}
           </div>
           <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, textTransform: "uppercase", color: "#9AA8FF" }}>
             {site.hero.eyebrow}

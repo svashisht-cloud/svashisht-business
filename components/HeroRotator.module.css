@@ -1,0 +1,36 @@
+.stack {
+  display: grid;
+}
+.line {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(6px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.6s ease;
+  pointer-events: none;
+}
+.line.past {
+  transform: translateY(-0.35em);
+}
+.line.on {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transition: none;
+  }
+}
+/* The subline follows the headline a beat later. */
+.sub .line {
+  transition-delay: 0.08s;
+}
+/* A shorter headline sits on the subline, so any spare space goes above it. */
+h1.stack .line {
+  align-self: end;
+}
