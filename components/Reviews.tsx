@@ -11,7 +11,7 @@ export function Reviews() {
       <Label n="04" title={r.label} tone="dark" />
       <div className={s.body}>
         <h2 id="reviews-title" className={`${s.heading} reveal-mask`}>
-          {r.heading.lead} <em className={s.accent}>{r.heading.accent}</em>
+          {r.heading}
         </h2>
         <ReviewsCarousel items={r.items} />
       </div>

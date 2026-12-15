@@ -202,8 +202,9 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   "What we built" bullets below the summary** (thin top border). Stacks
   summary → visual → bullets below 1100px. Live sites (Forte, portfolio) use
   `SitePreview` (iframe rendered at 1440px and scaled). Diagrams are illustrative, never real screenshots.
-- **Reviews / Kind words (04):** dark `screen` panel, centred "IN THEIR *WORDS*"
-  (accent word italic in `--light`), five stars, crossfading quote (all slides in
+- **Reviews / Kind words (04):** dark `screen` panel, centred heading "In their
+  words." in the standard section-heading style (sentence case, `--display` 700,
+  no caps or italics), quotes in `--display` 500, five stars, crossfading quote (all slides in
   one grid cell), initials avatar + name + "Role · City", ← dots → controls.
   Autoplays every 7s while on screen; stops once the visitor uses a control, pauses on
   hover/focus, never autoplays with reduced motion. No "Trusted by" logos or

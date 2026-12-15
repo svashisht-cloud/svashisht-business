@@ -79,7 +79,7 @@ export const site = {
   // (with permission) before this goes live on fortesolutions.in.
   reviews: {
     label: "Kind words", // DRAFT
-    heading: { lead: "In their", accent: "words" }, // DRAFT
+    heading: "In their words.", // DRAFT
     items: [
       {
         quote: "We used to count stock in three spreadsheets every Monday. Now one dashboard shows it live, and reorders go out on their own.",
