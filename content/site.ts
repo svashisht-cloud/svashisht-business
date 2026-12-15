@@ -41,31 +41,58 @@ export const site = {
 
   seo: {
     // DRAFT: page title and description match the hero.
-    title: "Forte · AI software for small businesses and websites for creators", // DRAFT
+    title: "Forte · Websites for creators and AI software for small businesses", // DRAFT
     description:
-      "We build AI-powered software that saves small businesses hours every week, and custom websites that help creators grow their brand. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
+      "We build custom websites that help creators grow their brand, and AI-powered software that saves small businesses hours every week. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
   },
 
   hero: {
-    eyebrow: "AI solutions · Websites for creators", // DRAFT
+    eyebrow: "Websites for creators · AI solutions", // DRAFT
     // DRAFT: the hero rotates through these, one per service: headline and
     // subline change together. The first slide is what screen readers, no-JS
     // visitors, reduced-motion visitors and the share image get.
     slides: [
       {
+        // "{creators}" becomes a chip that cycles through `creatorKinds`.
+        // It sits last, so shorter kinds leave space at the end of the line, not mid-sentence.
+        headline: "Custom websites that grow your *brand*, made for {creators}",
+        subline:
+          "Fast, good-looking websites that show off your work and turn your audience into clients. Fixed price, weekly demos, and a reply within 24 hours.",
+      },
+      {
         headline: "AI-powered software that makes your business more efficient.",
         subline:
           "AI assistants, automations and dashboards that save your team hours every week. Fixed price, weekly demos, and a reply within 24 hours.",
       },
+    ],
+    // DRAFT: kinds of creator shown in the rotating chip on the creator slide,
+    // in their platform's colours (icon from simple-icons; "camera" is our own).
+    creatorKinds: [
+      { label: "YouTubers", icon: "youtube" },
+      { label: "Instagrammers", icon: "instagram" },
+      { label: "Photographers", icon: "camera" },
+      { label: "TikTokers", icon: "tiktok" },
+      { label: "Podcasters", icon: "spotify" },
+      { label: "Streamers", icon: "twitch" },
+    ],
+    // DRAFT: the two "doors". Each switches the visual on the right.
+    doorsLabel: "Which one are you?",
+    doors: [
       {
-        headline: "Custom websites for creators looking to grow their brand.",
-        subline:
-          "Fast, good-looking websites that show off your work and turn your audience into clients. Fixed price, weekly demos, and a reply within 24 hours.",
+        id: "websites",
+        who: "I'm a creator",
+        what: "Websites",
+        hint: "A live site we built: scroll and click around.",
+      },
+      {
+        id: "ai",
+        who: "I run a business",
+        what: "AI software",
+        hint: "Try it: click a low-stock item, then open the AI agent tab.",
       },
     ],
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
     secondaryCta: { label: "See the work", href: "#work" }, // DRAFT
-    demoHint: "Try it: click a low-stock item, then open the AI agent tab.", // DRAFT
     // Strip at the bottom of the hero panel: three figures we can back. DRAFT
     stats: [
       { value: "24/7", label: "software support, with issues fixed in minutes, not hours" }, // DRAFT
@@ -74,12 +101,30 @@ export const site = {
     ],
   },
 
+  // DRAFT: scrolling strip under the hero. Illustrative designs drawn in CSS
+  // (no real client sites or photos), one per kind of creator. Swap in real
+  // work (with permission) as it comes in.
+  creatorStrip: {
+    label: "Sites for every kind of creator",
+    note: "Illustrative designs",
+    items: [
+      { kind: "Wedding photography", tagline: "Stories, not poses", from: "#ff8a5c", to: "#ff3d7f" },
+      { kind: "Travel vlog", tagline: "40 countries, one van", from: "#2dd4bf", to: "#3b82f6" },
+      { kind: "Podcast", tagline: "New episode every Tuesday", from: "#a855f7", to: "#ec4899" },
+      { kind: "Fitness coaching", tagline: "Book your first session", from: "#a3e635", to: "#14b8a6" },
+      { kind: "Illustration", tagline: "Prints and commissions", from: "#facc15", to: "#f97316" },
+      { kind: "Music", tagline: "Tour dates and new single", from: "#f43f5e", to: "#6366f1" },
+      { kind: "Food & recipes", tagline: "Cook along on YouTube", from: "#fb923c", to: "#dc2626" },
+      { kind: "Fashion", tagline: "Lookbook SS26", from: "#f9a8d4", to: "#c084fc" },
+    ],
+  },
+
   // Section 04: customer reviews. Customers' own voice, so they keep "I".
   // PENDING: these are FICTIONAL placeholders. Replace them with real reviews
   // (with permission) before this goes live on fortesolutions.in.
   reviews: {
     label: "Kind words", // DRAFT
-    heading: "In their words.", // DRAFT
+    heading: "In their *words*.", // DRAFT (*word* = warm serif accent)
     items: [
       {
         quote: "We used to count stock in three spreadsheets every Monday. Now one dashboard shows it live, and reorders go out on their own.",
@@ -167,7 +212,7 @@ export const site = {
 
   services: {
     label: "Services",
-    heading: "Two things, done properly.", // DRAFT (two offers: AI solutions and websites)
+    heading: "Two things, done *properly*.", // DRAFT (two offers: websites for creators and AI solutions)
     intro: "Every project is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
     deliverLabel: "What we deliver", // DRAFT
@@ -176,6 +221,26 @@ export const site = {
     // Dashboards & Internal Tools and Apps & Custom Software services (their
     // approved lines reused where possible); their URLs redirect to /services/ai.
     items: [
+      // No images: the detail page shows the live Mridul Pahwa site instead (`preview`).
+      {
+        label: "Websites for creators",
+        slug: "websites",
+        images: [] as { src: string; alt: string }[],
+        preview: "portfolio",
+        output: "A fast site that grows your brand and turns followers into clients",
+        highlights: ["Portfolios & galleries", "Booking & inquiry forms", "Found on Google", "AI inquiry assistant (add-on)"], // DRAFT (card chips)
+        example: "e.g. a portfolio that turns visitors into booked calls", // DRAFT
+        title: "Custom websites for creators",
+        desc: "Fast, good-looking websites for photographers, filmmakers, artists and coaches, built to show your work at its best and turn visitors into inquiries and bookings. You can update it yourself.",
+        bullets: [
+          "Full-bleed galleries and showreels that load fast and stay sharp.",
+          "A site designed around your brand, not a template everyone else uses.",
+          "Inquiry and booking forms routed to your inbox or phone.",
+          "A site you can update yourself: add projects, packages and prices without a developer.",
+          "Search-friendly pages and polished previews when your links are shared.",
+          "Optional AI assistant (add-on) that answers pricing and availability questions, sorts inquiries and sends follow-ups.", // DRAFT
+        ],
+      },
       {
         label: "AI Solutions",
         slug: "ai",
@@ -197,36 +262,32 @@ export const site = {
           "Custom internal tools and web apps, built from first design to launch, with docs and a walkthrough handoff.",
         ],
       },
-      // No images: the detail page shows the live Mridul Pahwa site instead (`preview`).
-      {
-        label: "Custom Websites",
-        slug: "websites",
-        images: [] as { src: string; alt: string }[],
-        preview: "portfolio",
-        output: "A fast site that grows your brand and turns followers into clients",
-        highlights: ["Portfolios & galleries", "Booking & inquiry forms", "Found on Google", "Easy to update"], // DRAFT (card chips)
-        example: "e.g. a portfolio that turns visitors into booked calls", // DRAFT
-        title: "Custom websites for creators",
-        desc: "Fast, good-looking websites for photographers, filmmakers, artists and coaches, built to show your work at its best and turn visitors into inquiries and bookings. You can update it yourself.",
-        bullets: [
-          "Full-bleed galleries and showreels that load fast and stay sharp.",
-          "A site designed around your brand, not a template everyone else uses.",
-          "Inquiry and booking forms routed to your inbox or phone.",
-          "A site you can update yourself: add projects, packages and prices without a developer.",
-          "Search-friendly pages and polished previews when your links are shared.",
-        ],
-      },
     ],
   },
 
   work: {
     label: "Selected work",
-    heading: "Real systems, real users.", // DRAFT
+    heading: "Real systems, real *users*.", // DRAFT
     caseLink: "Read the case study", // DRAFT
     // Diagrams are illustrative mockups with made-up data — never real screenshots.
     items: [
+      // DRAFT, from the live site (mridulpahwa.com).
       {
-        n: "001 — Forte Resume",
+        n: "001 — Mridul Pahwa",
+        tag: "Website", // DRAFT
+        title: "Portfolio site for a wedding and film photographer",
+        line: "A gallery-first site that shows the work and turns visitors into booked calls.",
+        slug: "photographer-portfolio",
+        short: "Mridul Pahwa", // menu label
+        diagram: "portfolio",
+        bullets: [
+          "Built fast category galleries, a filterable projects index and a homepage showreel.",
+          "Replaced Instagram and Pixieset with his own site and a custom dashboard for every project.",
+          "Search visibility and clear calls to action brought in new clients beyond his followers.", // DRAFT
+        ],
+      },
+      {
+        n: "002 — Forte Resume",
         tag: "AI · App", // DRAFT
         title: "Forte Resume, an AI resume tailoring app",
         line: "Built solo from idea to launch, with paying customers.", // LOCKED
@@ -240,28 +301,13 @@ export const site = {
           "Matches users to fresh job listings pulled from thousands of company career pages.",
         ],
       },
-      // DRAFT, from the live site (mridulpahwa.com).
-      {
-        n: "002 — Mridul Pahwa",
-        tag: "Website", // DRAFT
-        title: "Portfolio site for a wedding and film photographer",
-        line: "A gallery-first site that shows the work and turns visitors into booked calls.",
-        slug: "photographer-portfolio",
-        short: "Mridul Pahwa", // menu label
-        diagram: "portfolio",
-        bullets: [
-          "Built fast category galleries, a filterable projects index and a homepage showreel.",
-          "Replaced Instagram and Pixieset with his own site and a custom dashboard for every project.",
-          "Search visibility and clear calls to action brought in new clients beyond his followers.", // DRAFT
-        ],
-      },
     ],
   },
 
   // LOCKED: all Process copy is yours, verbatim.
   process: {
     label: "Process",
-    heading: "From first call to handoff.",
+    heading: "From first call to *handoff*.", // copy LOCKED; *…* only styles the word
     intro: "A straightforward process. No surprises, no unnecessary meetings, and no guessing about progress.",
     steps: [
       {
@@ -308,65 +354,128 @@ export const site = {
 
   faq: {
     label: "FAQ",
-    heading: "Common questions.", // DRAFT
-    // Questions LOCKED (approved list). Answers DRAFT; Q2, Q8, Q9, Q10 from your facts.
-    items: [
+    heading: "Common *questions*.", // DRAFT
+    // Home shows the first few per tab; /faq shows them all. DRAFT
+    homeCount: 5,
+    tabsLabel: "Questions for",
+    allLink: "See all questions",
+    page: {
+      title: "Every *question*, answered.",
+      intro: "Everything creators and business owners ask us before we start. Can't find yours? Ask us on a call.",
+      back: "← Back to home",
+      askTitle: "Still have a *question*?",
+    },
+    // Two groups: business questions (LOCKED list, answers DRAFT) and creator
+    // questions (DRAFT, added in the site review).
+    groups: [
       {
-        q: "What kinds of AI features can you add to my product?",
-        a: "Chat over your own docs and data, smart search, automatic summaries and report generation, built into the tools your team already uses.",
+        id: "creators",
+        title: "For creators",
+        tab: "Creators",
+        warm: true, // creator-facing: warm palette
+        items: [
+          {
+            q: "Is my website mine? My domain, my photos, my content?",
+            a: "Yes. Your domain is registered in your name, your photos and words stay yours, and so does the site itself.",
+          },
+          {
+            q: "What does it cost to run each month?",
+            a: "Usually nothing. We host creator sites on Cloudflare's free plan, so you only pay for your domain, about $15 a year. No monthly fee like Squarespace or Pixieset. (The AI assistant add-on has a small running cost, set out in your proposal.)",
+          },
+          {
+            q: "How long does it take?",
+            a: "Most sites take 2–4 weeks from proposal to launch, with a demo every week so you see it come together.",
+          },
+          {
+            q: "Can I update it myself?",
+            a: "Yes. You can add projects, galleries, packages and prices yourself, without a developer.",
+          },
+          {
+            q: "Do you handle my domain, hosting and email?",
+            // DRAFT. Shubh: confirm email setup is part of the service.
+            a: "Yes. We set up your domain and hosting, and connect a professional email address on your domain.",
+          },
+          {
+            q: "Does it work with Calendly or Instagram?",
+            a: "Yes. We can add your Calendly booking to the site, show your Instagram posts and link all your socials.",
+          },
+          {
+            q: "Can my site answer inquiries for me?",
+            a: "Yes, with our AI assistant add-on. It answers questions about pricing and availability, sorts new inquiries and sends follow-ups, so no lead goes cold.",
+          },
+        ],
       },
       {
-        q: "Can the AI work with our own documents and data? Is it kept private?",
-        a: "Yes. Your data stays in your own accounts, and it's never used to train AI models.",
-      },
-      {
-        q: "Which AI models do you use?",
-        a: "OpenAI and Anthropic's Claude, picking the right one for each job. When the AI needs to answer from your own documents, we connect it to them, so answers come from your data instead of guesses.", // DRAFT
-      },
-      {
-        q: "Can a dashboard pull from the tools we already use (spreadsheets, our database, Shopify…)?",
-        a: "Yes. Dashboards connect to where your data already lives, whether that's spreadsheets, a database or the tools you run your business on, so your team gets one live view instead of five spreadsheets.",
-      },
-      {
-        q: "I have an idea but no product yet. Can you build a first version?", // DRAFT (plain language)
-        a: "Yes. We agree on the smallest version worth launching, we build it, including sign-up, payments and visitor stats where you need them, and hand it off with docs. We built Forte Resume this way, from idea to launch, with paying customers.", // DRAFT
-      },
-      {
-        q: "Can you work on software we already have, alongside our team?", // DRAFT (plain language)
-        a: "Yes. We can pick up your existing software and work alongside your team, following the way they already work.", // DRAFT
-      },
-      {
-        q: "How is pricing worked out?",
-        a: "Every project starts with a 30-minute call. After that you get a clear proposal with scope, deliverables and a fixed price in writing, before any work starts.",
-      },
-      {
-        q: "Do I own the code?",
-        // DRAFT. Shubh: please confirm this wording (code ownership is a paid add-on).
-        a: "By default, we host and maintain the software for you and you have full use of it. If you'd rather own the source code outright, that's available as an add-on, priced in your proposal.",
-      },
-      {
-        q: "Do you sign NDAs?",
-        a: "Yes. We're happy to sign an NDA before we go into details.",
-      },
-      {
-        q: "What happens after handoff? Do you offer ongoing support?",
-        a: "Every project includes a free stabilization period after launch. Beyond that, ongoing care plans cover monitoring, updates, security patches, backups, and a monthly block of improvement hours.",
+        id: "businesses",
+        title: "For businesses",
+        tab: "Businesses",
+        items: [
+          {
+            q: "How is pricing worked out?",
+            a: "Every project starts with a 30-minute call. After that you get a clear proposal with scope, deliverables and a fixed price in writing, before any work starts.",
+          },
+          {
+            q: "I have an idea but no product yet. Can you build a first version?", // DRAFT (plain language)
+            a: "Yes. We agree on the smallest version worth launching, we build it, including sign-up, payments and visitor stats where you need them, and hand it off with docs. We built Forte Resume this way, from idea to launch, with paying customers.", // DRAFT
+          },
+          {
+            q: "What kinds of AI features can you add to my product?",
+            a: "Chat over your own docs and data, smart search, automatic summaries and report generation, built into the tools your team already uses.",
+          },
+          {
+            q: "Can the AI work with our own documents and data? Is it kept private?",
+            a: "Yes. Your data stays in your own accounts, and it's never used to train AI models.",
+          },
+          {
+            q: "Do I own the software?", // DRAFT (AI software only; creator sites are fully theirs)
+            a: "By default, we host and maintain the software for you and you have full use of it. If you'd rather own the source code outright, that's available as an add-on, priced in your proposal.",
+          },
+          {
+            q: "Which AI models do you use?",
+            a: "OpenAI and Anthropic's Claude, picking the right one for each job. When the AI needs to answer from your own documents, we connect it to them, so answers come from your data instead of guesses.", // DRAFT
+          },
+          {
+            q: "Can a dashboard pull from the tools we already use (spreadsheets, our database, Shopify…)?",
+            a: "Yes. Dashboards connect to where your data already lives, whether that's spreadsheets, a database or the tools you run your business on, so your team gets one live view instead of five spreadsheets.",
+          },
+          {
+            q: "Can you work on software we already have, alongside our team?", // DRAFT (plain language)
+            a: "Yes. We can pick up your existing software and work alongside your team, following the way they already work.", // DRAFT
+          },
+          {
+            q: "Do you sign NDAs?",
+            a: "Yes. We're happy to sign an NDA before we go into details.",
+          },
+          {
+            q: "What happens after handoff? Do you offer ongoing support?",
+            a: "Every project includes a free stabilization period after launch. Beyond that, ongoing care plans cover monitoring, updates, security patches, backups, and a monthly block of improvement hours.",
+          },
+        ],
       },
     ],
   },
 
   contact: {
     label: "Contact",
-    heading: "Tell us what you want built.", // DRAFT
-    intro: "Four quick fields. We reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
+    heading: "Tell us what you want *built*.", // DRAFT
+    intro: "Five quick fields. We reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
     callPrompt: "Prefer to talk first?", // DRAFT
     callLink: "Book a 30-min call", // LOCKED
     whatsappLabel: "Text us on WhatsApp", // DRAFT (moved here from the Work panel)
     fields: {
-      // LOCKED field set
+      // Field set LOCKED, plus "need" (added in the site review, DRAFT).
+      need: { label: "What do you need?" },
       name: { label: "Name", placeholder: "Your name" },
       email: { label: "Email", placeholder: "you@company.com" },
-      message: { label: "What do you want built?", placeholder: "A dashboard for our stock across 3 warehouses..." }, // placeholder DRAFT
+      message: {
+        label: "What do you want built?",
+        // DRAFT: placeholder follows the "What do you need?" answer.
+        placeholder: "Tell us a little about the project...",
+        placeholders: {
+          "AI software": "A dashboard for our stock across 3 stores...",
+          "A website": "A portfolio for my wedding photography, with an inquiry form...",
+        } as Record<string, string>,
+      },
       budget: { label: "Budget range (optional)", placeholder: "Select a range" },
     },
     submit: "Send", // DRAFT

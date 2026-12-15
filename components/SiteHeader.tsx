@@ -13,17 +13,25 @@ const linkedinPath =
   "M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z";
 const mailPath = "M3 5h18v14H3V5Zm1.8 1.8v.4L12 12l7.2-4.8v-.4H4.8Zm14.4 2.56L12 14.16 4.8 9.36v7.84h14.4V9.36Z";
 
-type Item = { label: string; href: string; match?: string };
+type Item = { label: string; href: string; match?: string; dot?: "warm" | "cool" };
 
-// Inline links (desktop, ≥1100px) and the drawer share these.
+// Inline links (desktop, ≥1100px): the two offers by name, then Work and FAQ.
+// "Book a call" covers Contact; Process is reached by scrolling.
 const sections: Item[] = [
-  { label: "Services", href: "/#services", match: "/services" },
+  // Coloured dots tie the two offers to their palettes (warm creators, periwinkle AI).
+  { label: "Websites", href: "/services/websites", match: "/services/websites", dot: "warm" },
+  { label: "AI software", href: "/services/ai", match: "/services/ai", dot: "cool" },
   { label: "Work", href: "/#work", match: "/work" },
+  { label: "FAQ", href: "/#faq", match: "/faq" },
+];
+// The drawer has room for everything.
+const menu: Item[] = [
+  { label: "Home", href: "/", match: "/" },
+  ...sections.slice(0, 3),
   { label: "Process", href: "/#process" },
-  { label: "FAQ", href: "/#faq" },
+  sections[3],
   { label: "Contact", href: "/#contact" },
 ];
-const menu: Item[] = [{ label: "Home", href: "/", match: "/" }, ...sections];
 
 /**
  * Site-wide navbar: open and large at the top of the page, then a floating
@@ -39,6 +47,20 @@ export function SiteHeader() {
   const header = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const wa = whatsappHref();
+  // Sliding highlight behind the inline links: follows the hovered/focused
+  // link, rests on the current page's link, otherwise hides.
+  const linksRef = useRef<HTMLUListElement>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  const moveTo = useCallback((el: HTMLElement | null | undefined) => {
+    setPill(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
+  }, []);
+  const rest = useCallback(() => {
+    moveTo(linksRef.current?.querySelector<HTMLElement>('[aria-current="page"]'));
+  }, [moveTo]);
+  useEffect(() => {
+    const id = requestAnimationFrame(rest);
+    return () => cancelAnimationFrame(id);
+  }, [pathname, scrolled, rest]);
 
   useEffect(() => {
     let raf = 0;
@@ -124,10 +146,18 @@ export function SiteHeader() {
     <header ref={header} className={s.header} data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className={s.bar}>
         <nav aria-label="Sections" className={s.inline} inert={open}>
-          <ul>
+          <ul ref={linksRef} onMouseLeave={rest} onBlur={rest}>
+            <li aria-hidden="true" className={s.pill} data-on={pill ? "" : undefined} style={pill ? { transform: `translateX(${pill.x}px)`, width: pill.w } : undefined} />
             {sections.map((item) => (
               <li key={item.label}>
-                <Link href={item.href} className={s.inlineLink} aria-current={isActive(item) ? "page" : undefined}>
+                <Link
+                  href={item.href}
+                  className={s.inlineLink}
+                  aria-current={isActive(item) ? "page" : undefined}
+                  onMouseEnter={(e) => moveTo(e.currentTarget)}
+                  onFocus={(e) => moveTo(e.currentTarget)}
+                >
+                  {item.dot && <span className={`${s.navDot} ${item.dot === "warm" ? s.navDotWarm : ""}`} aria-hidden="true" />}
                   {item.label}
                 </Link>
               </li>

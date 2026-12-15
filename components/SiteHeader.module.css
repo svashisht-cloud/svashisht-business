@@ -36,7 +36,7 @@
 }
 /* Once scrolled it becomes a floating capsule */
 .header[data-scrolled] .bar {
-  height: 52px;
+  height: 48px;
   max-width: min(1180px, calc(100% - 24px));
   transform: translateY(10px);
   padding: 0 6px 0 14px;
@@ -59,35 +59,78 @@
   -webkit-backdrop-filter: none;
 }
 
-/* Left (desktop): inline section links */
+/* Left (desktop): the inline links sit in one capsule, with a highlight pill
+   that slides to the hovered link (or rests on the current page). */
 .inline {
   justify-self: start;
-  margin-left: -10px;
 }
 .inline ul {
+  position: relative;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 3px;
   display: flex;
   gap: 2px;
+  border: 1px solid var(--chip-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 55%, transparent);
+}
+.header[data-scrolled] .inline ul {
+  border-color: transparent;
+  background: none;
+}
+.pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--edge);
+  box-shadow: inset 0 0 0 1px var(--chip-line);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.2s;
+}
+.pill[data-on] {
+  opacity: 1;
 }
 .inlineLink {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 10px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
   border-radius: 999px;
   color: var(--muted-1);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  transition: color 0.2s, background 0.2s;
+  letter-spacing: -0.005em;
+  transition: color 0.2s;
 }
 .inlineLink:hover,
 .inlineLink[aria-current="page"] {
   color: var(--ink);
-  background: var(--edge);
+}
+.navDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--glow);
+  box-shadow: 0 0 8px var(--glow);
+}
+.navDotWarm {
+  background: var(--warm-grad);
+  box-shadow: 0 0 8px var(--warm-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition: opacity 0.2s;
+  }
 }
 .socials a {
   width: 44px;
@@ -113,7 +156,7 @@
   letter-spacing: -0.04em;
   line-height: 1;
   white-space: nowrap;
-  font-size: clamp(20px, 2.2vw, 28px);
+  font-size: clamp(20px, 2vw, 24px);
   transition: font-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .wordmark:hover {
@@ -127,13 +170,13 @@
   text-transform: lowercase;
 }
 .mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--ink);
   color: var(--frame);
   font-family: var(--brand);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 0;
   display: inline-flex;

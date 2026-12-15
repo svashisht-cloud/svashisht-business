@@ -6,6 +6,7 @@ import { getCaseStudy } from "@/content/caseStudies";
 import { diagrams, type DiagramKey } from "./work/diagrams";
 import sp from "./Split.module.css";
 import s from "./Work.module.css";
+import { accent } from "./Accent";
 
 export function Work() {
   const w = site.work;
@@ -18,7 +19,7 @@ export function Work() {
         </div>
         <div className={sp.pinBody}>
           <h2 id="work-title" className={`${s.heading} reveal-mask`}>
-            {w.heading}
+            {accent(w.heading)}
           </h2>
         </div>
       </div>

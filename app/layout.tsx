@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Sora, Space_Grotesk } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono, Sora, Space_Grotesk } from "next/font/google";
 import { site } from "@/content/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -9,6 +9,14 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
+// Serif italic for the one expressive word in each heading (see `accent()`).
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
 const sora = Sora({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-sora", display: "swap" });
 
 // PENDING (decision 6): final URL. Vercel's production URL is used until then.
@@ -47,7 +55,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${sora.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${sora.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply a saved light theme before first paint (dark is the default). */}
         <script

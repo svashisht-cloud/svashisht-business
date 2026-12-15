@@ -1,19 +1,24 @@
 .stack {
   display: grid;
 }
+/* Slides wait on the right, slide in, and leave to the left. */
 .line {
   grid-area: 1 / 1;
   opacity: 0;
-  transform: translateY(0.35em);
-  filter: blur(6px);
+  transform: translateX(0.6em);
+  filter: blur(4px);
   transition:
-    opacity 0.6s ease,
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 0.6s ease;
+    opacity 0.55s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.55s ease;
   pointer-events: none;
 }
+/* Waiting slides jump back to the right while invisible (no transition). */
+.line:not(.on):not(.past) {
+  transition: none;
+}
 .line.past {
-  transform: translateY(-0.35em);
+  transform: translateX(-0.6em);
 }
 .line.on {
   opacity: 1;
@@ -22,15 +27,92 @@
   pointer-events: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-  .line {
+  .line,
+  .chip {
     transition: none;
   }
 }
 /* The subline follows the headline a beat later. */
 .sub .line {
+  font-size: inherit;
+  transform: translateX(1.6em);
+}
+.sub .line.past {
+  transform: translateX(-1.6em);
+}
+.sub .line.on {
+  transform: none;
   transition-delay: 0.08s;
 }
 /* A shorter headline sits on the subline, so any spare space goes above it. */
 h1.stack .line {
   align-self: end;
+}
+
+/* "creators" chip: kinds of creator roll up through one slot, in their
+   platform's colours. All share one cell, so the chip keeps the widest width. */
+.chipSlot {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+  clip-path: inset(0 round 0.2em);
+  border-radius: 0.2em;
+  /* Breathing room from the line above (its descenders sat on the chip). */
+  margin-top: 0.14em;
+}
+.chip {
+  grid-area: 1 / 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0 0.22em 0.04em 0.18em;
+  border-radius: 0.2em;
+  font-size: 0.86em;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: #fff;
+  background: #ff0000;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.chip:not(.chipOn):not(.chipPast) {
+  transition: none;
+}
+.chipOn {
+  opacity: 1;
+  transform: none;
+}
+.chipPast {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.chip svg {
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+}
+.chip[data-kind="instagram"] {
+  background: linear-gradient(90deg, #f58529 0%, #dd2a7b 45%, #8134af 75%, #515bd4 100%);
+}
+.chip[data-kind="camera"] {
+  background: #5161d2;
+}
+.chip[data-kind="spotify"] {
+  background: #1ed760;
+  color: #0b0b0d;
+}
+.chip[data-kind="twitch"] {
+  background: #9146ff;
+}
+.chip[data-kind="tiktok"] {
+  background: #0b0b0d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  text-shadow:
+    -0.03em 0 #25f4ee,
+    0.03em 0 #fe2c55;
 }

@@ -3,6 +3,7 @@ import { linkProps, links, site, whatsappHref } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 import { Label } from "./Label";
 import s from "./Contact.module.css";
+import { accent } from "./Accent";
 
 export function Contact() {
   const c = site.contact;
@@ -12,7 +13,7 @@ export function Contact() {
       <div className={s.copy}>
         <Label n="07" title={c.label} tone="dark" />
         <h2 id="contact-title" className={`${s.heading} reveal-mask`}>
-          {c.heading}
+          {accent(c.heading)}
         </h2>
         <p className={s.intro}>{c.intro}</p>
         <p className={s.call}>

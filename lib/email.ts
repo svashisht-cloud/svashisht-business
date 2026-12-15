@@ -14,8 +14,10 @@ import type { ContactInput } from "./contact";
  * Without RESEND_API_KEY in development, the submission is logged instead.
  */
 export async function sendContactEmail(input: ContactInput): Promise<void> {
-  const subject = `New project enquiry from ${input.name}`;
+  const kind = input.need === "A website" ? "website" : "AI software";
+  const subject = `New ${kind} enquiry from ${input.name}`;
   const text = [
+    `Needs: ${input.need}`,
     `Name: ${input.name}`,
     `Email: ${input.email}`,
     `Budget: ${input.budget || "Not given"}`,

@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
 import { Placeholder } from "@/components/Placeholder";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
+import { accent } from "@/components/Accent";
 import s from "./page.module.css";
 
 export const dynamicParams = false;
@@ -146,7 +147,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
         <section className={`${s.cta} on-dark spec`} aria-labelledby="cta-title">
           <h2 id="cta-title" className={`${s.ctaTitle} reveal`}>
-            {c.heading}
+            {accent(c.heading)}
           </h2>
           <a {...linkProps(bookingHref())} className={s.ctaButton}>
             {site.hero.cta} <span aria-hidden="true">↗</span>

@@ -1,0 +1,152 @@
+.strip {
+  background: var(--darker);
+  border-radius: var(--r-panel);
+  padding: 22px 0 26px;
+  overflow: hidden;
+  color: var(--ink-on-dark);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 0 clamp(20px, 3vw, 40px) 18px;
+}
+.label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--warm-text);
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 99px;
+  background: var(--warm-grad);
+  vertical-align: 0.1em;
+}
+.note {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted-dark-4);
+}
+
+.viewport {
+  overflow: hidden;
+  /* Soft fade at both edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: strip 60s linear infinite;
+}
+.strip:hover .track {
+  animation-play-state: paused;
+}
+@keyframes strip {
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
+}
+
+.tile {
+  flex: none;
+  width: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #16161b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+.bar {
+  display: flex;
+  gap: 5px;
+  padding: 8px 10px;
+}
+.bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.photo {
+  position: relative;
+  height: 128px;
+  margin: 0 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--from), var(--to));
+}
+.sun {
+  position: absolute;
+  right: 18%;
+  top: 18%;
+  width: 46px;
+  height: 46px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(1px);
+}
+.hill {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -60%;
+  height: 110%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+}
+.tag {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  right: 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+.caption {
+  padding: 10px 12px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-dark-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+  .viewport {
+    overflow-x: auto;
+  }
+}
+@media (max-width: 720px) {
+  .tile {
+    width: 200px;
+  }
+  .photo {
+    height: 108px;
+  }
+}
+
+/* Not a snap point: it belongs with the hero (beats the global
+   `.frame > main > :not(:first-child)` snap rule). */
+.strip.strip.strip {
+  scroll-snap-align: none;
+}

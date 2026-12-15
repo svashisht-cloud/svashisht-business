@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
 import cs from "../../work/[slug]/page.module.css";
+import { accent } from "@/components/Accent";
 import s from "./page.module.css";
 
 export const dynamicParams = false;
@@ -150,7 +151,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         <section className={`${cs.cta} on-dark spec`} aria-labelledby="cta-title">
           <h2 id="cta-title" className={`${cs.ctaTitle} reveal`}>
-            {site.contact.heading}
+            {accent(site.contact.heading)}
           </h2>
           <a {...linkProps(bookingHref())} className={cs.ctaButton}>
             {site.hero.cta} <span aria-hidden="true">↗</span>

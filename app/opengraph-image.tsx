@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { plain } from "@/components/Accent";
 import { site } from "@/content/site";
 
 // DRAFT: OG image layout, in the Direction D style.
@@ -44,7 +45,7 @@ export default function OpengraphImage() {
             {site.name.toLowerCase()}
           </div>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 700, lineHeight: 1, letterSpacing: -3, maxWidth: 980 }}>
-            {site.hero.slides[0].headline}
+            {plain(site.hero.slides[0].headline).replace("{creators}", "creators.")}
           </div>
           <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, textTransform: "uppercase", color: "#9AA8FF" }}>
             {site.hero.eyebrow}

@@ -1,4 +1,5 @@
 import { Hero } from "@/components/Hero";
+import { CreatorStrip } from "@/components/CreatorStrip";
 import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
 import { Reviews } from "@/components/Reviews";
@@ -12,6 +13,7 @@ export default function Home() {
     <div id="top" className="frame">
       <main>
         <Hero />
+        <CreatorStrip />
         <Services />
         <Work />
         <Reviews />

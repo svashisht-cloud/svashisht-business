@@ -17,7 +17,11 @@ export function SitePreview({ url, tag, title }: { url: string; tag: string; tit
   useEffect(() => {
     const el = viewport.current;
     if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / DESKTOP_WIDTH));
+    // Ignore width 0 (panel hidden), so the iframe isn't torn down and reloaded.
+    const ro = new ResizeObserver(([entry]) => {
+      const w = entry.contentRect.width;
+      if (w > 0) setScale(w / DESKTOP_WIDTH);
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
