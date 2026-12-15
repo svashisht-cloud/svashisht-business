@@ -1,22 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Sora, Space_Grotesk } from "next/font/google";
 import { site } from "@/content/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
-const geist = Geist({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
+// Forte brand type (same as forteresume.com): Inter body, Space Grotesk
+// headings, JetBrains Mono labels, Sora for the wordmark.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
+const sora = Sora({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-sora", display: "swap" });
 
 // PENDING (decision 6): final URL. Vercel's production URL is used until then.
 const siteUrl =
@@ -30,6 +23,10 @@ export const metadata: Metadata = {
   title: site.seo.title,
   description: site.seo.description,
   alternates: { canonical: "/" },
+  icons: [
+    { rel: "icon", url: "/brand/forte-icon-sora-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+    { rel: "icon", url: "/brand/forte-icon-sora-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+  ],
   openGraph: {
     type: "website",
     url: "/",
@@ -50,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${sora.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply a saved light theme before first paint (dark is the default). */}
         <script

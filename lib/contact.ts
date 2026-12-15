@@ -40,7 +40,7 @@ export function validateContact(raw: Record<string, unknown>): {
   else if (data.email.length > 254 || !EMAIL_RE.test(data.email))
     errors.email = "Please enter a valid email address.";
 
-  if (data.message.length < 10) errors.message = "Please tell me a bit more (at least 10 characters).";
+  if (data.message.length < 10) errors.message = "Please tell us a bit more (at least 10 characters).";
   else if (data.message.length > 5000) errors.message = "Please keep this under 5,000 characters.";
 
   if (data.budget && !BUDGET_OPTIONS.includes(data.budget)) errors.budget = "Please pick a range from the list.";

@@ -27,10 +27,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             color: "#F0F0F3",
             backgroundColor: "#0C0C0F",
             backgroundImage:
-              "radial-gradient(ellipse 620px 300px at 80% 100%, rgba(31,175,122,0.7), rgba(31,175,122,0) 100%)",
+              "radial-gradient(ellipse 620px 300px at 80% 100%, rgba(81,97,210,0.7), rgba(81,97,210,0) 100%)",
           }}
         >
-          <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, textTransform: "uppercase", color: "#6EE7B7" }}>
+          <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, textTransform: "uppercase", color: "#9AA8FF" }}>
             {`Service · ${item?.label ?? ""}`}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

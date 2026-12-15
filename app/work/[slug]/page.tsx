@@ -100,7 +100,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <Row n="01" title="The problem">
             {cs.problem ? cs.problem.map((p) => <p key={p}>{p}</p>) : <Placeholder prompt={cs.prompts.problem} />}
           </Row>
-          <Row n="02" title="What I built">
+          <Row n="02" title="What we built">
             {cs.built ? (
               <ul className={s.blocks}>
                 {cs.built.map((b) => (

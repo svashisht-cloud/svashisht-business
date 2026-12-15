@@ -26,15 +26,14 @@ export function Services() {
         {sv.items.map((item) => (
           <li key={item.slug}>
             <Link href={`/services/${item.slug}`} className={s.card}>
-              <span className={s.pill}>
-                <b>{item.n}</b>
-                {item.label}
+              <span className={s.top}>
+                <span className={s.num}>{item.n.replace(".", "")}</span>
+                <span className={s.arrow} aria-hidden="true">
+                  ↗
+                </span>
               </span>
               <h3 className={s.title}>{item.title}</h3>
               <p className={s.output}>{item.output}</p>
-              <span className={s.explore}>
-                Explore <span aria-hidden="true">→</span>
-              </span>
             </Link>
           </li>
         ))}

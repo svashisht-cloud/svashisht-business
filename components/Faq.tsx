@@ -9,7 +9,7 @@ export function Faq() {
   return (
     <section id="faq" className={`${s.section} screen spec`} aria-labelledby="faq-title">
       <div className={s.head}>
-        <Label n="07" title={f.label} />
+        <Label n="06" title={f.label} />
         <h2 id="faq-title" className={`${s.heading} reveal-mask`}>
           {f.heading}
         </h2>

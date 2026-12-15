@@ -12,24 +12,40 @@
 .bar {
   position: relative;
   height: var(--header-h-top);
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
   padding: 0 clamp(16px, 3vw, 40px);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
-  background: var(--frame);
-  border-bottom: 1px solid transparent;
+  /* At the top the bar has no surface of its own: the hero starts right under it */
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
   transition:
-    height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    background 0.35s,
-    border-color 0.35s;
+    height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    max-width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    padding 0.4s,
+    border-radius 0.4s,
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
+/* Once scrolled it becomes a floating capsule */
 .header[data-scrolled] .bar {
-  height: var(--header-h);
-  background: color-mix(in srgb, var(--frame) 92%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--line-light);
+  height: 52px;
+  max-width: min(980px, calc(100% - 24px));
+  transform: translateY(10px);
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--frame) 86%, transparent);
+  border-color: var(--line-light);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
 }
 /* While the menu is open the blur would trap the drawer in the bar's layer */
 .header[data-open] .bar {
@@ -42,6 +58,7 @@
   justify-self: start;
   list-style: none;
   margin: 0 0 0 -10px;
+  transition: margin 0.4s;
   padding: 0;
   display: flex;
   gap: 2px;
@@ -65,7 +82,7 @@
   height: 18px;
 }
 
-/* Center: SV mark + name, same as the original brand */
+/* Center: F mark + Forte wordmark */
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -82,15 +99,22 @@
 .wordmark:hover {
   color: inherit;
 }
+/* "forte" in Sora 600, lowercase, as on forteresume.com */
+.wordmarkText {
+  font-family: var(--brand);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
 .mark {
   width: 40px;
   height: 40px;
   border-radius: 11px;
   background: var(--ink);
   color: var(--frame);
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 400;
+  font-family: var(--brand);
+  font-size: 24px;
+  font-weight: 700;
   letter-spacing: 0;
   display: inline-flex;
   align-items: center;
@@ -98,13 +122,22 @@
   transition: width 0.35s, height 0.35s, border-radius 0.35s, font-size 0.35s;
 }
 .header[data-scrolled] .wordmark {
-  font-size: 19px;
+  font-size: 17px;
+  gap: 10px;
+}
+.header[data-scrolled] .barSocials a {
+  width: 36px;
+  height: 36px;
+}
+.header[data-scrolled] .barSocials svg {
+  width: 16px;
+  height: 16px;
 }
 .header[data-scrolled] .mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  font-size: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 17px;
 }
 
 /* Right: theme toggle + round menu button (kept above the open drawer) */
@@ -137,8 +170,8 @@
   transform: scale(1.05);
 }
 .header[data-scrolled] .menuButton {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
 }
 .header[data-open] .toggle {
   color: var(--ink-on-dark);
@@ -214,12 +247,42 @@
   flex-direction: column;
   gap: 40px;
 }
-.menuLabel {
+/* Drawer intro: photo, name and availability */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-right: 64px; /* clear of the close button */
+  border-radius: var(--r-card);
+  border: 1px solid var(--line-dark-2);
+  background: rgba(255, 255, 255, 0.03);
+  animation: item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
+}
+.introName {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.status {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--muted-dark-2);
+  color: var(--muted-dark-3);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--light) 60%, transparent);
+  animation: pulse 2.4s ease-out infinite;
 }
 
 .links {
@@ -229,7 +292,8 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: center;
+  gap: clamp(14px, 2.4vh, 24px);
 }
 .links > li {
   animation: item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -241,7 +305,7 @@
   color: var(--ink-on-dark);
   text-decoration: none;
   font-weight: 700;
-  font-size: clamp(34px, 3.6vw, 52px);
+  font-size: clamp(36px, 4vw, 56px);
   line-height: 1;
   letter-spacing: -0.045em;
   transition: color 0.2s;
@@ -272,30 +336,6 @@
   border-top: 0;
 }
 
-.sub {
-  list-style: none;
-  margin: 12px 0 10px;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-}
-.sub a {
-  display: inline-flex;
-  min-height: 28px;
-  align-items: center;
-  color: var(--muted-dark-1);
-  text-decoration: none;
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: color 0.2s;
-}
-.sub a:hover,
-.sub a[aria-current="page"] {
-  color: var(--light);
-}
 
 .foot {
   border-top: 1px solid var(--line-dark-2);
@@ -376,6 +416,11 @@
     width: 38px;
     height: 38px;
   }
+  .header[data-scrolled] .bar {
+    max-width: calc(100% - 16px);
+    transform: translateY(8px);
+    height: 50px;
+  }
 }
 @media (max-width: 420px) {
   .barSocials {
@@ -399,6 +444,14 @@
     transform: translateX(-100%);
   }
 }
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
 @keyframes item-in {
   from {
     opacity: 0;
@@ -408,10 +461,13 @@
 @media (prefers-reduced-motion: reduce) {
   .menu,
   .backdrop,
+  .intro,
+  .dot,
   .links > li {
     animation: none;
   }
   .bar,
+  .barSocials,
   .wordmark,
   .mark,
   .menuButton {

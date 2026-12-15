@@ -39,8 +39,8 @@ export function Work() {
           const cs = getCaseStudy(item.slug);
           return (
             <article key={item.n} data-step={i + 1} className={`${sp.item} ${s.card}`}>
-              <Diagram tag={item.tag} fig={cs?.fig} />
-              <div className={`${s.text} reveal`}>
+              {/* Summary top-left, live window top-right, "What we built" below the summary. */}
+              <div className={`${s.layout} reveal`}>
                 <div className={s.summary}>
                   <p className={s.n}>{item.n}</p>
                   <h3 className={s.title}>{item.title}</h3>
@@ -51,9 +51,12 @@ export function Work() {
                     </Link>
                   )}
                 </div>
+                <div className={s.visual}>
+                  <Diagram tag={item.tag} fig={cs?.fig} />
+                </div>
                 {item.bullets.length > 0 && (
                   <div className={s.built}>
-                    <p className={s.builtLabel}>What I built</p>
+                    <p className={s.builtLabel}>What we built</p>
                     <ul className={s.bullets}>
                       {item.bullets.map((b) => (
                         <li key={b}>{b}</li>

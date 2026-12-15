@@ -48,13 +48,31 @@
   background: var(--panel);
 }
 .card {
-  gap: 24px;
+  gap: 28px;
 }
-.text {
+/*
+ * Two columns: summary + "What we built" on the left, the live window
+ * top-right. Stacks (summary, window, bullets) on narrower screens.
+ */
+.layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-areas:
+    "summary visual"
+    "built   visual";
+  grid-template-rows: auto 1fr;
+  gap: 32px 48px;
   align-items: start;
+}
+.summary {
+  grid-area: summary;
+}
+.visual {
+  grid-area: visual;
+  min-width: 0;
+}
+.built {
+  grid-area: built;
 }
 .summary {
   display: flex;
@@ -97,8 +115,9 @@
 .built {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 4px;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-light);
 }
 .builtLabel {
   font-family: var(--mono);
@@ -115,7 +134,7 @@
 .bullets li {
   position: relative;
   padding-left: 20px;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--muted-1);
 }
 .bullets li::before {
@@ -129,7 +148,12 @@
   background: var(--glow);
 }
 @media (max-width: 1100px) {
-  .text {
-    grid-template-columns: 1fr;
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "summary"
+      "visual"
+      "built";
+    grid-template-rows: auto;
   }
 }

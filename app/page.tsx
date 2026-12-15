@@ -3,7 +3,6 @@ import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
 import { HowIWork } from "@/components/HowIWork";
 import { Process } from "@/components/Process";
-import { About } from "@/components/About";
 import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -17,7 +16,6 @@ export default function Home() {
         <Work />
         <HowIWork />
         <Process />
-        <About />
         <Faq />
         <Contact />
       </main>

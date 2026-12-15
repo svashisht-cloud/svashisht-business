@@ -30,10 +30,10 @@
   --muted-dark-3: #c4c4cc;
   --muted-dark-4: #d4d4d8;
 
-  /* Accent: Phthalo */
-  --deep: #6ee7b7;
-  --glow: #1faf7a;
-  --light: #6ee7b7;
+  /* Accent: Forte periwinkle (matches forteresume.com) */
+  --deep: #9aa8ff;
+  --glow: #5161d2;
+  --light: #9aa8ff;
   --amber: #fdba74;
   --green: #86efac;
   --error: #f87171;
@@ -52,13 +52,15 @@
   --pad-x: 48px;
   --pad-y: 56px;
 
-  --sans: var(--font-geist), Inter, system-ui, sans-serif;
-  --mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --display: var(--font-space-grotesk), var(--sans);
+  --brand: var(--font-sora), var(--sans);
+  --mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --focus: var(--deep);
 }
 
 /* Light theme (toggle). Restores the original Direction D palette: light
-   panels, with the always-dark sections (hero visual, How I work, Services
+   panels, with the always-dark sections (hero visual, How we work, Services
    side, Process, Contact, footer) staying dark. */
 :root[data-theme="light"] {
   color-scheme: light;
@@ -78,7 +80,7 @@
   --muted-1: #3a3a42;
   --muted-2: #55555e;
   --muted-3: #6b6b74;
-  --deep: #0f3d2e;
+  --deep: #3947b3;
   --error: #b42318;
 }
 
@@ -117,6 +119,12 @@ p,
 figure,
 blockquote {
   margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
 }
 
 ul,
@@ -185,8 +193,32 @@ section[id] {
   }
 }
 @media (min-width: 900px) and (min-height: 560px) {
+  /* Full-screen sections fill the whole window (inside the 12px frame); the
+     floating navbar sits over their top padding. */
   .screen {
-    min-height: calc(100svh - var(--header-h) - 24px);
+    min-height: calc(100svh - 24px);
+    padding-top: max(var(--pad-y), calc(var(--header-h) + 20px)) !important;
+  }
+
+  /* Each section settles into view as you scroll near it, so it takes a
+     deliberate scroll to move on to the next one. Tall sections (Services,
+     Work, Process) still scroll freely inside. */
+  html {
+    scroll-snap-type: y proximity;
+  }
+  /* The hero is left out: the page should rest at the very top. */
+  .frame > main > :not(:first-child),
+  .frame > footer {
+    scroll-snap-align: start;
+    scroll-margin-top: 12px;
+  }
+  section[id] {
+    scroll-margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
   }
 }
 

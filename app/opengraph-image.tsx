@@ -21,7 +21,7 @@ export default function OpengraphImage() {
             color: "#F0F0F3",
             backgroundColor: "#0C0C0F",
             backgroundImage:
-              "radial-gradient(ellipse 620px 300px at 20% 95%, rgba(31,175,122,0.75), rgba(31,175,122,0) 100%), radial-gradient(ellipse 420px 220px at 95% 20%, rgba(31,175,122,0.35), rgba(31,175,122,0) 100%)",
+              "radial-gradient(ellipse 620px 300px at 20% 95%, rgba(81,97,210,0.75), rgba(81,97,210,0) 100%), radial-gradient(ellipse 420px 220px at 95% 20%, rgba(81,97,210,0.35), rgba(81,97,210,0) 100%)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, fontWeight: 700 }}>
@@ -35,17 +35,18 @@ export default function OpengraphImage() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 22,
+                fontSize: 34,
+                fontWeight: 700,
               }}
             >
-              SV
+              F
             </div>
-            {site.name}
+            {site.name.toLowerCase()}
           </div>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 700, lineHeight: 1, letterSpacing: -3, maxWidth: 980 }}>
             {site.hero.headline}
           </div>
-          <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, textTransform: "uppercase", color: "#6EE7B7" }}>
+          <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, textTransform: "uppercase", color: "#9AA8FF" }}>
             {site.hero.eyebrow}
           </div>
         </div>

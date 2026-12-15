@@ -87,11 +87,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "A 3D yard view in the browser",
-        text: "Truck pose, point clouds and containers in Three.js. I proposed it to replace the slow RViz startup.",
+        text: "Truck pose, point clouds and containers in Three.js. We proposed it to replace the slow RViz startup.",
       },
       {
         title: "Live log streaming",
-        text: "Logs streamed from trucks to the operator dashboard over the existing video-stream pipeline, filterable by service. I owned it through on-call.",
+        text: "Logs streamed from trucks to the operator dashboard over the existing video-stream pipeline, filterable by service. We owned it through on-call.",
       },
       {
         title: "A logger that keeps up",

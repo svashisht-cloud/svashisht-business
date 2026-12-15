@@ -15,7 +15,7 @@ export const links = {
   github: "https://github.com/svashisht-cloud",
   // International format, digits only.
   whatsappNumber: "14134099810",
-  whatsappMessage: "Hi Shubh, I'd like to talk about a project.", // DRAFT
+  whatsappMessage: "Hi Forte, I'd like to talk about a project.", // DRAFT
 };
 
 /** Booking link that works from any page (falls back to the home contact form). */
@@ -34,11 +34,13 @@ export function linkProps(href: string) {
 }
 
 export const site = {
-  name: "Shubh Vashisht",
+  name: "Forte",
+  // DRAFT: shown at the top of the menu drawer. Update it as your calendar changes.
+  availability: "Taking new projects for January",
 
   seo: {
     // DRAFT: page title.
-    title: "Shubh Vashisht · AI features, dashboards and MVPs",
+    title: "Forte · AI features, dashboards and MVPs",
     // Matches the hero subline.
     description:
       "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
@@ -62,12 +64,12 @@ export const site = {
   },
 
   howIWork: {
-    label: "How I work",
+    label: "How we work",
     // LOCKED (decision 1: option B).
     quote: "Software that still works on day 100, not just on demo day.",
     // DRAFT
     support:
-      "At Outrider I shipped tools that dispatchers relied on at live customer yards. That's the bar for everything I build for you.",
+      "Our team has shipped tools that dispatchers relied on at live customer yards. That's the bar for everything we build for you.",
     // DRAFT: illustrative interactive demo, made-up data. One story runs
     // through all three scenes: a low-stock item, a refund on that item, and
     // the automation the refund sets off.
@@ -124,9 +126,9 @@ export const site = {
     heading: "Six things, done properly.", // DRAFT (was "Four things…")
     intro: "Every project is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
-    deliverLabel: "What I deliver", // DRAFT
+    deliverLabel: "What we deliver", // DRAFT
     // Labels, titles, descriptions and bullets: your copy (LOCKED), with two
-    // approved edits (ownership bullet, "I" voice). rows/output/explore: DRAFT.
+    // approved edits (ownership bullet, "we" voice). rows/output/explore: DRAFT.
     items: [
       {
         n: "001.",
@@ -220,7 +222,7 @@ export const site = {
         output: "A working product real customers can use",
         explore: "Explore product development",
         title: "MVPs & custom software",
-        desc: "Turn your idea into a working product that real customers can use. From initial design to deployment, I take care of the engineering while you focus on building your business.",
+        desc: "Turn your idea into a working product that real customers can use. From initial design to deployment, we take care of the engineering while you focus on building your business.",
         bullets: [
           "End-to-end development of SaaS platforms and web applications.",
           "Intuitive, responsive and thoughtfully designed user experiences.",
@@ -280,7 +282,7 @@ export const site = {
   work: {
     label: "Selected work",
     heading: "Real systems, real users.", // DRAFT
-    whatsappLabel: "Text me on WhatsApp", // DRAFT
+    whatsappLabel: "Text us on WhatsApp", // DRAFT
     caseLink: "Read the case study", // DRAFT
     // Diagrams are illustrative mockups with made-up data — never real screenshots.
     items: [
@@ -356,7 +358,7 @@ export const site = {
       {
         n: "Step 01",
         title: "A 30-minute call",
-        text: "Tell me what you need. I'll ask questions, understand your goals, and tell you honestly if I'm the right fit.",
+        text: "Tell us what you need. We'll ask questions, understand your goals, and tell you honestly if we're the right fit.",
       },
       {
         n: "Step 02",
@@ -381,20 +383,9 @@ export const site = {
       {
         n: "Step 06",
         title: "Launch, handoff and support",
-        text: "I'll handle deployment and provide source code, documentation, and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition.",
+        text: "We'll handle deployment and provide source code, documentation, and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition.",
       },
     ],
-  },
-
-  about: {
-    label: "About",
-    heading: "One engineer, start to finish.", // DRAFT
-    // DRAFT
-    paragraphs: [
-      "I spent nearly four years at Outrider building software for autonomous trucks: dashboards, data pipelines and inventory systems. I was on site at customer yards for rollouts, working with dispatchers and fixing issues in person.",
-      "I also built and launched Forte, an AI SaaS product, on my own, from the first line of code to paying customers.",
-    ],
-    photo: { src: "/shubh.jpg", alt: "Portrait of Shubh Vashisht" } as null | { src: string; alt: string }, // alt DRAFT
   },
 
   // Giant closing footer. LOCKED (your choice).
@@ -420,7 +411,7 @@ export const site = {
       },
       {
         q: "Which AI models do you use?",
-        a: "OpenAI and Claude models, chosen per task. Where it fits, I build RAG pipelines so answers come from your own data, and AI agents for multi-step work.",
+        a: "OpenAI and Claude models, chosen per task. Where it fits, we build RAG pipelines so answers come from your own data, and AI agents for multi-step work.",
       },
       {
         q: "Can a dashboard pull from the tools we already use (spreadsheets, our database, Shopify…)?",
@@ -428,11 +419,11 @@ export const site = {
       },
       {
         q: "I have an idea but no product yet. Can you build the MVP?",
-        a: "Yes. We agree on the smallest version worth launching, I build it, including sign-up, payments and analytics where you need them, and hand it off with docs. I built Forte this way, solo from idea to launch, with paying customers.",
+        a: "Yes. We agree on the smallest version worth launching, we build it, including sign-up, payments and analytics where you need them, and hand it off with docs. We built Forte Resume this way, from idea to launch, with paying customers.",
       },
       {
         q: "Can you work inside our existing codebase or alongside our team?",
-        a: "Yes. I can pick up an existing codebase and work alongside your team, following your conventions and review process.",
+        a: "Yes. We can pick up an existing codebase and work alongside your team, following your conventions and review process.",
       },
       {
         q: "How is pricing worked out?",
@@ -444,7 +435,7 @@ export const site = {
       },
       {
         q: "Do you sign NDAs?",
-        a: "Yes. I'm happy to sign an NDA before we go into details.",
+        a: "Yes. We're happy to sign an NDA before we go into details.",
       },
       {
         q: "What happens after handoff? Do you offer ongoing support?",
@@ -455,8 +446,8 @@ export const site = {
 
   contact: {
     label: "Contact",
-    heading: "Tell me what you want built.", // DRAFT
-    intro: "Four quick fields. I reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
+    heading: "Tell us what you want built.", // DRAFT
+    intro: "Four quick fields. We reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
     callPrompt: "Prefer to talk first?", // DRAFT
     callLink: "Book a 30-min call", // LOCKED
     fields: {
@@ -469,7 +460,7 @@ export const site = {
     submit: "Send", // DRAFT
     // DRAFT: functional status messages.
     sending: "Sending…",
-    success: "Thanks, your message is in. I'll reply within 24 hours.",
-    error: "Something went wrong sending your message. Please try again, or email me directly.",
+    success: "Thanks, your message is in. We'll reply within 24 hours.",
+    error: "Something went wrong sending your message. Please try again, or email us directly.",
   },
 };

@@ -41,7 +41,7 @@ export function Hero() {
               <span className={`${s.pulse} ${s.light}`}>●</span> {h.figLabel}
             </span>
           </div>
-          <ul className={s.chips} aria-label="What I build">
+          <ul className={s.chips} aria-label="What we build">
             {h.chips.map((c, i) => (
               <li key={c.text} className={s.chipSlot} style={{ ...c.pos, animationDelay: `${i * 4}s` }}>
                 <a href={c.href} className={s.chip}>

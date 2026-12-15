@@ -74,7 +74,7 @@
   inset: 5% 10%;
   border: 1.5px solid var(--glow);
   border-radius: 5px;
-  box-shadow: 0 0 14px rgba(31, 175, 122, 0.35);
+  box-shadow: 0 0 14px rgba(81, 97, 210, 0.35);
 }
 /* Axis-aligned box a naive detector would draw on a slanted spot */
 .naive {
