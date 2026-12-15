@@ -6,6 +6,7 @@ import { bookingHref, linkProps, site } from "@/content/site";
 import { getServicePage, servicePages } from "@/content/servicePages";
 import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
+import { diagrams, type DiagramKey } from "@/components/work/diagrams";
 import cs from "../../work/[slug]/page.module.css";
 import s from "./page.module.css";
 
@@ -45,6 +46,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const next = site.services.items[(index + 1) % site.services.items.length];
   const steps = site.process.steps;
   const works = site.work.items;
+  // Services without images can show a live site instead (e.g. Websites).
+  const Preview = "preview" in item ? diagrams[item.preview as DiagramKey] : undefined;
 
   return (
     <div className="frame">
@@ -59,6 +62,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className={cs.line}>{item.desc}</p>
           </div>
         </header>
+
+        {item.images.length === 0 && Preview && (
+          <section className={s.preview} aria-label="Example site">
+            <Preview tag={item.label} />
+          </section>
+        )}
 
         {item.images.length > 0 && (
         <section className={`${s.images} ${item.images.length > 1 ? s.pair : ""}`} aria-label="Illustrations">
@@ -105,6 +114,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     {w && (
                       <Link href={`/work/${w.slug}`} className={s.caseLink}>
                         Case study: {w.title} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
+                    {e.href && (
+                      <Link href={e.href} className={s.caseLink}>
+                        {e.linkLabel} <span aria-hidden="true">→</span>
                       </Link>
                     )}
                   </li>

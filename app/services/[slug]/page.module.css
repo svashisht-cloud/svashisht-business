@@ -5,6 +5,16 @@
 .pair {
   grid-template-columns: 1.4fr 1fr;
 }
+/* Live example site in place of images (Websites) */
+.preview {
+  border-radius: var(--r-panel);
+  background: var(--dark);
+  padding: clamp(12px, 3vw, 40px);
+}
+.preview > * {
+  max-width: 1100px;
+  margin: 0 auto;
+}
 .img {
   width: 100%;
   height: clamp(300px, 46vw, 640px);

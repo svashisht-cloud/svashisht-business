@@ -6,8 +6,8 @@ every decision made so far, so you rarely need to re-read the whole codebase.
 
 ## What this is
 
-Marketing site for **Forte**, a small software studio (AI features, automation,
-dashboards, MVPs, portfolio sites, real estate sites). One home page, plus
+Marketing site for **Forte**, a small software studio for small businesses and
+startups (AI, automation, dashboards, apps, websites). One home page, plus
 service detail pages and case-study pages. Contact form emails enquiries.
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript. Next 16 differs from
@@ -30,13 +30,18 @@ service detail pages and case-study pages. Contact form emails enquiries.
 | `app/api/contact/route.ts` + `lib/contact.ts` + `lib/email.ts` | Contact form: size limit, honeypot (`company` field), validation, Resend send. |
 | `components/` | One component per section, each with its own `.module.css`. |
 | `components/demo/` | Interactive "How we work" demo (Dashboard → AI agent → Automation). |
-| `components/work/` | Work visuals: `diagrams.ts` maps `item.diagram` → component; `SitePreview` = live iframe in a browser frame; Fleet/Yard/Forte diagrams are illustrative mockups. |
+| `components/work/` | Work visuals: `diagrams.ts` maps `item.diagram` (or a service's `preview`) → component. `SitePreview` = live iframe in a browser frame. `ForteDiagram` is an unused illustrative mockup. |
 | `components/Split.module.css` | Shared sticky-split layout (pinned left panel + scrolling right track) used by Work and Process. |
 | `public/brand/` | Forte favicons copied from forteresume.com. |
+| `next.config.ts` | Permanent redirects for removed/merged pages (see below). |
 
 Env vars (see `.env.example`): `RESEND_API_KEY`, `CONTACT_TO_EMAIL`,
 `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`. Without Resend keys in dev, the
 form logs to the console instead of sending.
+
+**Email and domain:** site domain is `https://fortesolutions.in`; contact email is
+`shubh@fortesolutions.in` (`links.email` and `CONTACT_TO_EMAIL`). `CONTACT_FROM_EMAIL`
+must use a domain verified in Resend. The old gaming Gmail address must never reappear.
 
 ## Brand and voice
 
@@ -44,11 +49,21 @@ form logs to the console instead of sending.
 - Voice is **"we / us / our"** (a studio), never "I / me". Text in someone else's
   voice keeps its "I" (FAQ questions, demo customer messages, the prefilled WhatsApp text "Hi Forte, I'd like…").
 - **No About section** and no personal portrait (removed on purpose). Nav has no About link.
-- The **Forte resume app** (forteresume.com) stays a case study with its text as-is
-  ("built solo", "solo founder"). In the FAQ it is called "Forte Resume" so it
-  doesn't read as the studio building itself.
+- The resume app (forteresume.com) is always called **"Forte Resume"** wherever it
+  appears as a project (Work card, case study H1/title, OG image, menu label);
+  the studio is "Forte". Its figures, everywhere: **1,000+ signups, about 100
+  active users, 15 paying customers** (matches its live site's "1k+ users").
+- **Outrider work is not published** (figures can't be shared): no case studies,
+  diagrams, service-page mentions or copy about fleets, trucks, yards or dispatchers.
+  `/work/fleet-dashboard` and `/work/yard-inventory` redirect to `/#work`.
+- **Code ownership is a paid add-on.** By default we host and maintain the software
+  and the client has full use of it; owning the source outright is priced in the
+  proposal. Process step 06 and the FAQ say this; keep every mention consistent.
+- **Plain language** on the home page and service pages, for a shop owner who has
+  never hired a developer: no unexplained MVP, SaaS, RAG, API, IDX, CRM, ATS,
+  Greenhouse/Lever. Explain a term in brackets if it must stay. Case-study pages
+  may stay technical. Don't add claims the owner hasn't made.
 - Personal links are kept for now: LinkedIn, GitHub, Calendly, email, WhatsApp number (in `links`).
-- Outrider work is described in "we/our team" voice.
 - Package name: `forte-site`.
 
 ## Visual identity (copied from forteresume.com)
@@ -105,11 +120,17 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 - **Hero:** headline, subline, single main CTA "Book a 30-min call" (the site's
   one call to action, LOCKED), secondary "See the work". Right side: dot grid with
   pointer glow and status chips that link to services.
-- **Services:** dark band with heading, then six service cards (AI, Automation,
-  Dashboards & Internal Tools, Product Development, Content Portfolios, Real Estate Websites).
-  Each links to `/services/[slug]`. Portfolio and Real Estate have no images yet.
-- **Work ("Real systems, real users."):** four items: Forte, Fleet dashboard,
-  Yard inventory (Outrider), Mridul Pahwa portfolio. Card layout is a 2-column grid:
+- **Services ("Five things, done properly."):** five services: `ai`, `automation`,
+  `dashboards`, `product-development` (label "Apps & Custom Software") and
+  `websites` ("Websites that bring in clients", for creators, realtors and local
+  businesses; merged from the old Portfolio and Real Estate services, whose URLs
+  redirect to `/services/websites`). Websites has no images: its detail page
+  shows the live Mridul Pahwa site via the item's `preview` key and never an empty image slot.
+  Service-page "Relevant work": AI, Automation, Apps → Forte Resume; Dashboards →
+  the interactive demo (`/#demo`) + the photographer's custom project dashboard;
+  Websites → Mridul Pahwa. A "Relevant work" entry links with `caseSlug` or `href` + `linkLabel`.
+- **Work ("Real systems, real users."):** two items: Forte Resume
+  (`/work/forte`) and the Mridul Pahwa portfolio. Counter reads 001 / 002. Card layout is a 2-column grid:
   **summary (number, title, line, case link) top-left, visual/live preview top-right,
   "What we built" bullets below the summary** (thin top border). Stacks
   summary → visual → bullets below 1100px. Live sites (Forte, portfolio) use

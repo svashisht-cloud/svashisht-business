@@ -10,7 +10,7 @@ export type Tone = "amber" | "green" | "light" | "ink";
 
 export const links = {
   booking: "https://calendly.com/shubhv2/30min",
-  email: "mailto:nucaluregaming@gmail.com",
+  email: "mailto:shubh@fortesolutions.in",
   linkedin: "https://www.linkedin.com/in/shubh-vashisht/",
   github: "https://github.com/svashisht-cloud",
   // International format, digits only.
@@ -40,14 +40,14 @@ export const site = {
 
   seo: {
     // DRAFT: page title.
-    title: "Forte · AI features, dashboards and MVPs",
+    title: "Forte · AI, automation, dashboards and websites", // DRAFT
     // Matches the hero subline.
     description:
       "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
   },
 
   hero: {
-    eyebrow: "AI features · Dashboards · MVPs · Websites", // DRAFT
+    eyebrow: "AI · Automation · Dashboards · Websites", // DRAFT
     headline: "Software that moves your business forward.",
     subline:
       "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
@@ -69,7 +69,7 @@ export const site = {
     quote: "Software that still works on day 100, not just on demo day.",
     // DRAFT
     support:
-      "Our team has shipped tools that dispatchers relied on at live customer yards. That's the bar for everything we build for you.",
+      "We build software your team can rely on long after launch. That's the bar for everything we build for you.", // DRAFT
     // DRAFT: illustrative interactive demo, made-up data. One story runs
     // through all three scenes: a low-stock item, a refund on that item, and
     // the automation the refund sets off.
@@ -123,12 +123,13 @@ export const site = {
 
   services: {
     label: "Services",
-    heading: "Six things, done properly.", // DRAFT (was "Four things…")
+    heading: "Five things, done properly.", // DRAFT (five services after the Websites merge; approved)
     intro: "Every project is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
     deliverLabel: "What we deliver", // DRAFT
-    // Labels, titles, descriptions and bullets: your copy (LOCKED), with two
-    // approved edits (ownership bullet, "we" voice). rows/output/explore: DRAFT.
+    // Labels, titles, descriptions and bullets: your copy (LOCKED), with approved
+    // edits ("we" voice, plain-language pass, Websites merge). Edited lines are
+    // marked DRAFT. rows/output/explore/example: DRAFT.
     items: [
       {
         n: "001.",
@@ -165,7 +166,7 @@ export const site = {
         ],
         rows: [
           "Data entry, document and report automation",
-          "Connected software, APIs and tools",
+          "Your apps and tools, connected", // DRAFT
           "Onboarding, approvals and notifications",
           "Less overhead, fewer errors",
         ],
@@ -175,7 +176,7 @@ export const site = {
         desc: "Spend less time on repetitive tasks. Connect your existing tools and automate everyday workflows so your team can focus on growing your business.",
         bullets: [
           "Automate manual data entry, document processing and reporting.",
-          "Connect disconnected software, APIs and business tools.",
+          "Connect the apps and tools you already use so they share data automatically.", // DRAFT
           "Automate customer onboarding, approvals and notifications.",
           "Reduce operational overhead and human errors.",
         ],
@@ -189,7 +190,7 @@ export const site = {
           { src: "/services/dashboards-2.webp", alt: "Tablet showing a warehouse inventory dashboard" },
         ],
         rows: [
-          "Real-time inventory, fleet and ops monitoring",
+          "Real-time inventory, orders and operations monitoring", // DRAFT
           "Analytics and performance dashboards",
           "Custom internal tools",
           "Automated alerts and insights",
@@ -199,7 +200,7 @@ export const site = {
         title: "Operational visibility and control",
         desc: "Bring your data, people and processes into one place. Replace scattered spreadsheets and disconnected tools with software designed around how your business operates.",
         bullets: [
-          "Real-time inventory, fleet and operations monitoring.",
+          "Real-time inventory, orders and operations monitoring.", // DRAFT
           "Centralized business analytics and performance dashboards.",
           "Custom internal tools for managing everyday operations.",
           "Automated alerts and actionable business insights.",
@@ -207,73 +208,53 @@ export const site = {
       },
       {
         n: "004.",
-        label: "Product Development",
+        label: "Apps & Custom Software", // DRAFT
         slug: "product-development",
         images: [
           { src: "/services/product-2.webp", alt: "Laptop showing a web app dashboard" },
           { src: "/services/product-1.webp", alt: "Phone showing a mobile product dashboard" },
         ],
         rows: [
-          "SaaS platforms and web applications",
+          "Web apps and online platforms", // DRAFT
           "Responsive, thoughtful user experience",
-          "Rapid prototypes to validate ideas",
-          "Deployment and documented handoff",
+          "Quick prototypes to test an idea", // DRAFT
+          "Launch, docs and a walkthrough", // DRAFT
         ],
-        output: "A working product real customers can use",
-        explore: "Explore product development",
-        title: "MVPs & custom software",
+        output: "Turn your idea into a working product people can use", // DRAFT
+        explore: "Explore apps & custom software", // DRAFT
+        title: "Apps & custom software", // DRAFT
         desc: "Turn your idea into a working product that real customers can use. From initial design to deployment, we take care of the engineering while you focus on building your business.",
         bullets: [
-          "End-to-end development of SaaS platforms and web applications.",
+          "Web apps and online platforms, built from first design to launch.", // DRAFT
           "Intuitive, responsive and thoughtfully designed user experiences.",
-          "Rapid prototyping to validate ideas before larger investments.",
+          "Quick prototypes to test an idea before you invest more.", // DRAFT
           "Deployment, documentation and a walkthrough handoff.",
         ],
       },
-      // DRAFT: new service. Images TODO (screenshots of the photographer site, with permission).
+      // DRAFT: merged Portfolio + Real Estate. No images: the detail page shows
+      // the live Mridul Pahwa site instead (`preview`).
       {
         n: "005.",
-        label: "Content Portfolios",
-        slug: "portfolios",
+        label: "Websites",
+        slug: "websites",
         images: [] as { src: string; alt: string }[],
+        preview: "portfolio",
         rows: [
-          "Fast, full-bleed galleries",
+          "Galleries for photographers and creators",
+          "Listing search and property pages for agents",
+          "Inquiry, booking and showing forms",
           "A site you can update yourself",
-          "Inquiry and booking forms",
-          "SEO and social share previews",
         ],
-        output: "A portfolio that books clients, on a site you own",
-        explore: "Explore content portfolios",
-        title: "Portfolio sites for creators",
-        desc: "Show your work the way it deserves to be seen. Fast, beautiful portfolio sites for photographers, videographers and content creators, built to turn visitors into bookings.",
+        output: "A fast site you own that turns visitors into inquiries",
+        explore: "Explore websites",
+        title: "Websites that bring in clients",
+        desc: "Fast, good-looking websites for creators, realtors and local businesses, built to turn visitors into inquiries and bookings. You own the site and can update it yourself.",
         bullets: [
-          "Full-bleed galleries with optimized images that load fast and stay sharp.",
-          "A site you can update yourself: add shoots, projects and pricing without a developer.",
-          "Inquiry and booking forms that land in your inbox, not your DMs.",
+          "Full-bleed galleries for photographers and creators that load fast and stay sharp.",
+          "Listing search and property pages for real estate agents, with maps, filters and photo galleries.",
+          "Inquiry, booking and showing-request forms routed to your inbox, phone or CRM (the system you keep client details in).",
+          "A site you can update yourself: add projects, listings and prices without a developer.",
           "Search-friendly pages and polished previews when your links are shared.",
-        ],
-      },
-      // DRAFT: new service. Images TODO (mockup of a listings site).
-      {
-        n: "006.",
-        label: "Real Estate Websites",
-        slug: "real-estate",
-        images: [] as { src: string; alt: string }[],
-        rows: [
-          "Listing search and property pages",
-          "Leads routed to you in seconds",
-          "Neighborhood pages that rank",
-          "Listing performance dashboards",
-        ],
-        output: "A listings site that turns visitors into showings",
-        explore: "Explore real estate websites",
-        title: "Websites that sell property",
-        desc: "Turn your website into your best agent. Fast listing search, property pages buyers want to share, and every inquiry routed to you in seconds.",
-        bullets: [
-          "Listing search with maps and filters, connected to your IDX feed or managed in-house.",
-          "Property pages with galleries, floor plans and virtual tours.",
-          "Showing requests, home-valuation forms and listing alerts, routed to your CRM or phone.",
-          "Neighborhood pages and listing dashboards that show what's working.",
         ],
       },
     ],
@@ -287,54 +268,24 @@ export const site = {
     // Diagrams are illustrative mockups with made-up data — never real screenshots.
     items: [
       {
-        n: "001 — Forte",
-        tag: "AI · MVP", // DRAFT
-        title: "Forte, an AI resume tailoring SaaS", // DRAFT
+        n: "001 — Forte Resume",
+        tag: "AI · App", // DRAFT
+        title: "Forte Resume, an AI resume tailoring app",
         line: "Built solo from idea to launch, with paying customers.", // LOCKED
         slug: "forte",
-        short: "Forte", // menu label
+        short: "Forte Resume", // menu label
         diagram: "forte",
-        // DRAFT, from your resume.
+        // DRAFT: figures match the live site (1,000+ signups).
         bullets: [
-          "Built and run solo: 15 paying customers and about 100 active users.",
-          "Cut AI cost per resume by 80% by consolidating the pipeline and routing simpler steps to cheaper models.",
-          "Built job matching over ingested Greenhouse and Lever postings that feeds straight into tailoring.",
-        ],
-      },
-      {
-        n: "002 — Outrider",
-        tag: "Dashboard", // DRAFT
-        title: "Fleet operations dashboard", // DRAFT
-        line: "Used by dispatchers at live customer sites to monitor and control autonomous trucks.", // LOCKED
-        slug: "fleet-dashboard",
-        short: "Fleet dashboard", // menu label
-        diagram: "fleet",
-        // DRAFT, from your resume.
-        bullets: [
-          "Built the full-stack dashboard dispatchers and engineers use for truck control, telemetry, live video and logs.",
-          "Added an in-browser 3D yard view that loads in seconds, replacing a 5–10 minute RViz startup.",
-          "Streamed live truck logs into the dashboard: seconds instead of 5–10 minute SSH log hunts.",
-        ],
-      },
-      {
-        n: "003 — Outrider",
-        tag: "Inventory", // DRAFT
-        title: "Yard inventory accuracy", // DRAFT
-        line: "Improved trailer-spot accuracy, including tricky slanted spots, in production at customer sites.", // LOCKED
-        slug: "yard-inventory",
-        short: "Yard inventory", // menu label
-        diagram: "yard",
-        // DRAFT, from your resume.
-        bullets: [
-          "Raised slanted-spot accuracy from about 70% to 95–97% at a production customer yard.",
-          "Traced the misreads to capture geometry and introduced offset-based capture.",
-          "Isolated the remaining errors to the computer-vision model.",
+          "1,000+ signups, about 100 active users and 15 paying customers.",
+          "Cut the AI cost of each resume by 80% by sending simpler steps to cheaper AI models.",
+          "Matches users to fresh job listings pulled from thousands of company career pages.",
         ],
       },
       // DRAFT, from the live site (mridulpahwa.com).
       {
-        n: "004 — Mridul Pahwa",
-        tag: "Portfolio",
+        n: "002 — Mridul Pahwa",
+        tag: "Website", // DRAFT
         title: "Portfolio site for a wedding and film photographer",
         line: "A gallery-first site that shows the work and turns visitors into booked calls.",
         slug: "photographer-portfolio",
@@ -343,7 +294,7 @@ export const site = {
         bullets: [
           "Built fast category galleries, a filterable projects index and a homepage showreel.",
           "Replaced Instagram and Pixieset with his own site and a custom dashboard for every project.",
-          "SEO and clear calls to action brought in new clients beyond his followers.",
+          "Search visibility and clear calls to action brought in new clients beyond his followers.", // DRAFT
         ],
       },
     ],
@@ -383,7 +334,8 @@ export const site = {
       {
         n: "Step 06",
         title: "Launch, handoff and support",
-        text: "We'll handle deployment and provide source code, documentation, and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition.",
+        // LOCKED (change approved in site review): code ownership is an add-on.
+        text: "We'll handle deployment and provide documentation and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition. Full source-code ownership is available as an add-on.",
       },
     ],
   },
@@ -411,19 +363,19 @@ export const site = {
       },
       {
         q: "Which AI models do you use?",
-        a: "OpenAI and Claude models, chosen per task. Where it fits, we build RAG pipelines so answers come from your own data, and AI agents for multi-step work.",
+        a: "OpenAI and Anthropic's Claude, picking the right one for each job. When the AI needs to answer from your own documents, we connect it to them, so answers come from your data instead of guesses.", // DRAFT
       },
       {
         q: "Can a dashboard pull from the tools we already use (spreadsheets, our database, Shopify…)?",
         a: "Yes. Dashboards connect to where your data already lives, whether that's spreadsheets, a database or the tools you run your business on, so your team gets one live view instead of five spreadsheets.",
       },
       {
-        q: "I have an idea but no product yet. Can you build the MVP?",
-        a: "Yes. We agree on the smallest version worth launching, we build it, including sign-up, payments and analytics where you need them, and hand it off with docs. We built Forte Resume this way, from idea to launch, with paying customers.",
+        q: "I have an idea but no product yet. Can you build a first version?", // DRAFT (plain language)
+        a: "Yes. We agree on the smallest version worth launching, we build it, including sign-up, payments and visitor stats where you need them, and hand it off with docs. We built Forte Resume this way, from idea to launch, with paying customers.", // DRAFT
       },
       {
-        q: "Can you work inside our existing codebase or alongside our team?",
-        a: "Yes. We can pick up an existing codebase and work alongside your team, following your conventions and review process.",
+        q: "Can you work on software we already have, alongside our team?", // DRAFT (plain language)
+        a: "Yes. We can pick up your existing software and work alongside your team, following the way they already work.", // DRAFT
       },
       {
         q: "How is pricing worked out?",
@@ -431,7 +383,8 @@ export const site = {
       },
       {
         q: "Do I own the code?",
-        a: "Full ownership of the code is available at an extra cost, set out in your proposal.",
+        // DRAFT. Shubh: please confirm this wording (code ownership is a paid add-on).
+        a: "By default, we host and maintain the software for you and you have full use of it. If you'd rather own the source code outright, that's available as an add-on, priced in your proposal.",
       },
       {
         q: "Do you sign NDAs?",
