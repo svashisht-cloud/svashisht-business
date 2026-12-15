@@ -268,7 +268,6 @@ export const site = {
   work: {
     label: "Selected work",
     heading: "Real systems, real users.", // DRAFT
-    whatsappLabel: "Text us on WhatsApp", // DRAFT
     caseLink: "Read the case study", // DRAFT
     // Diagrams are illustrative mockups with made-up data — never real screenshots.
     items: [
@@ -408,6 +407,7 @@ export const site = {
     intro: "Four quick fields. We reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
     callPrompt: "Prefer to talk first?", // DRAFT
     callLink: "Book a 30-min call", // LOCKED
+    whatsappLabel: "Text us on WhatsApp", // DRAFT (moved here from the Work panel)
     fields: {
       // LOCKED field set
       name: { label: "Name", placeholder: "Your name" },

@@ -89,9 +89,13 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   Light theme: `--deep` `#3947b3`. Glows/shadows use `rgba(81, 97, 210, a)`.
   `--light` is for text on always-dark panels, so it stays light in both themes.
   `--amber`, `--green`, `--error` are status colours only (chips, demo), not brand.
-- Background images: `services-bg.webp` and all `public/services/*.webp` were
-  hue-shifted green → periwinkle (CoreImage `CIHueAdjust`, about 100°, re-encoded
-  with `cwebp -q 82`); `process-satellite.webp` was already blue and left alone.
+- Background images: `services-bg.webp` was hue-shifted green → periwinkle
+  (CoreImage `CIHueAdjust`, about 100°). `public/services/*.webp` were recoloured
+  **selectively**: only pixels in the green band (~70–170°, judged on a blurred copy
+  so glows move smoothly) shift toward periwinkle (~230°); warm hues (skin, wood,
+  cardboard, 0–55°) are never touched. A global hue rotation turned hands green, so
+  never use one on photos with people. Re-encode with `cwebp -q 82`.
+  `process-satellite.webp` was already blue and left alone.
   New imagery should be dark with periwinkle/blue light.
 
 ## Design system
@@ -149,9 +153,12 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   matches), single main CTA "Book a 30-min call" (LOCKED), secondary "See the work".
   Right side: the **interactive LiveDemo** (`id="demo"`) on the dark dot-grid
   panel with periwinkle glow and pointer layer, under the hint "Try it: click a
-  low-stock item, then open the AI agent tab." No chips. Requirements: at
-  1440×900 headline and CTA visible without scrolling; at 390px no horizontal
-  scroll, demo sits below the CTAs.
+  low-stock item, then open the AI agent tab." (sentence case, body font, both
+  sizes). No chips. Hero copy is **top-aligned**, and the h1 is sized to its column
+  (container query, `clamp(38px, 8.2cqi, 64px)`), so it stays at two lines side by side.
+  Requirements: the CTA is fully visible at 1280×650, 1366×650, 1440×760 and 1536×730;
+  below 900px the hero has no full-screen min-height, so the demo follows the CTAs;
+  at 390px no horizontal scroll. The OG image reads `site.hero.headline`.
 - **Services ("Five things, done properly."):** five services: `ai`, `automation`,
   `dashboards`, `product-development` (label "Apps & Custom Software") and
   `websites` ("Websites that bring in clients", for creators, realtors and local
@@ -173,6 +180,11 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   still works on day 100, not just on demo day.", name/role + LinkedIn, bio.
 - **Process:** six LOCKED steps; copy in "we" voice.
 - **FAQ, Contact:** Contact form has 4 fields (name, email, message, optional budget), replies "within 24 hours" (LOCKED).
+  "Text us on WhatsApp" sits in Contact next to "Prefer to talk first?" (and in the
+  footer and drawer), not in the Work panel.
+- **Readability:** small secondary text (service "e.g." lines, founder bio, hints)
+  must pass WCAG AA in both themes: `--muted-2` on light/dark panels, `--muted-dark-4`
+  on always-dark panels; nothing under 13px.
 
 ## Working conventions
 

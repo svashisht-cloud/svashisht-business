@@ -10,11 +10,7 @@
     min-height: calc(100svh - var(--header-h-top) - 12px);
   }
 }
-@media (max-width: 899px) {
-  .intro {
-    min-height: calc(100svh - var(--header-h-top) - 12px);
-  }
-}
+/* Below 900px there's no full-screen min-height: the demo starts right after the CTAs. */
 
 /* Light intro panel */
 .intro {
@@ -26,11 +22,13 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
+  /* The h1 is sized to this column, not the viewport */
+  container-type: inline-size;
 }
 
 .body {
-  margin-block: auto; /* nav at top, headline block vertically centred in the rest of the panel */
-  padding-block: 40px;
+  /* Top-aligned so the CTA stays above the fold on short laptop screens */
+  padding-block: 24px 8px;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -38,7 +36,8 @@
 
 .title {
   font-weight: 700;
-  font-size: clamp(40px, 5.6vw, 82px);
+  /* Capped at 64px in the side-by-side hero (cqi = % of the column width) */
+  font-size: clamp(38px, 8.2cqi, 64px);
   line-height: 0.96;
   letter-spacing: -0.048em;
 }
@@ -162,11 +161,9 @@
   background: rgba(12, 12, 15, 0.7);
   border-radius: 999px;
   padding: 8px 14px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted-dark-3);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted-dark-4);
 }
 
 .pulse {
@@ -236,9 +233,6 @@
   }
   .hint {
     border-radius: 12px;
-    text-transform: none;
-    letter-spacing: 0;
-    font-family: var(--sans);
     font-size: 13px;
   }
   .glowA {

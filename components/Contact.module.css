@@ -39,6 +39,17 @@
 .callLink:hover {
   color: var(--ink-on-dark);
 }
+.callLink {
+  gap: 6px;
+}
+.or {
+  color: var(--muted-dark-1);
+}
+.waIcon {
+  width: 16px;
+  height: 16px;
+  color: #25d366; /* WhatsApp green on the always-dark panel */
+}
 @media (max-width: 720px) {
   .section {
     gap: 32px;

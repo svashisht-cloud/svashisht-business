@@ -1,7 +1,8 @@
-import { bookingHref, linkProps, links, site } from "@/content/site";
+import { bookingHref, linkProps, links, site, whatsappHref } from "@/content/site";
 import s from "./Footer.module.css";
 
 export function Footer() {
+  const wa = whatsappHref();
   return (
     <footer className={`${s.footer} on-dark spec`} data-footer>
       <div className="dots" aria-hidden="true" />
@@ -21,6 +22,11 @@ export function Footer() {
           <li>
             <a {...linkProps(links.email)}>Email</a>
           </li>
+          {wa && (
+            <li>
+              <a {...linkProps(wa)}>WhatsApp</a>
+            </li>
+          )}
           <li>
             <a {...linkProps(links.linkedin)}>LinkedIn</a>
           </li>

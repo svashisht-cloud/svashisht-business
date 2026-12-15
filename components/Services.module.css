@@ -137,9 +137,9 @@
 .example {
   margin-top: auto;
   padding-top: 20px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted-3);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted-2); /* AA on the panel in both themes */
 }
 
 @media (max-width: 1100px) {

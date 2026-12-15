@@ -86,7 +86,7 @@
 .bio {
   font-size: 17px;
   line-height: 1.6;
-  color: var(--muted-dark-1);
+  color: var(--muted-dark-4); /* AA on the dark panel in both themes */
 }
 @media (max-width: 900px) {
   .grid {
