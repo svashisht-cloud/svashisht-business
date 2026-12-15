@@ -1,21 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { siInstagram, siSpotify, siTiktok, siTwitch, siYoutube } from "simple-icons";
+import { CREATOR_ICONS as ICONS } from "./creatorIcons";
 import s from "./HeroRotator.module.css";
 
 const INTERVAL = 1700; // six kinds loop about 1.5 times per 15s slide
-
-// Platform marks from simple-icons; "camera" is a plain outline of our own.
-const ICONS: Record<string, string> = {
-  youtube: siYoutube.path,
-  instagram: siInstagram.path,
-  spotify: siSpotify.path,
-  twitch: siTwitch.path,
-  tiktok: siTiktok.path,
-  camera:
-    "M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
-};
 
 type Kind = { label: string; icon: string };
 

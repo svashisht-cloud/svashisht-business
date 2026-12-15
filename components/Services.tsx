@@ -15,7 +15,7 @@ export function Services() {
   return (
     <section id="services" className={s.section} aria-labelledby="services-title">
       <div className={`${s.side} on-dark spec`}>
-        <Label n="02" title={sv.label} tone="dark" />
+        <Label n="03" title={sv.label} tone="dark" />
         <div className={s.sideBody}>
           <h2 id="services-title" className={`${s.heading} reveal-mask`}>
             {accent(sv.heading)}

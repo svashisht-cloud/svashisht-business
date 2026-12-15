@@ -1,0 +1,140 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { site } from "@/content/site";
+import { accent } from "../Accent";
+import { CREATOR_ICONS } from "../creatorIcons";
+import { Label } from "../Label";
+import { CreatorSiteMock, type CreatorType, type Pins, type SiteStyle } from "./CreatorSiteMock";
+import s from "./StyleExplorer.module.css";
+
+const x = site.styleExplorer;
+
+/**
+ * Section 02, "Find your style": pick a kind of creator and a style, and an
+ * illustrative site restyles live. What the site does for you is listed as
+ * numbered buttons under it; hovering, focusing or tapping one shows its pin
+ * on the mockup and makes the part it describes glow.
+ */
+export function StyleExplorer() {
+  const [type, setType] = useState<CreatorType>(x.types[0].id as CreatorType);
+  const [style, setStyle] = useState<SiteStyle>(x.styles[0].id as SiteStyle);
+  const t = x.types.find((i) => i.id === type) ?? x.types[0];
+  const st = x.styles.find((i) => i.id === style) ?? x.styles[0];
+  // hover: the button under the pointer or keyboard focus; stuck: the last one tapped/clicked.
+  const [hover, setHover] = useState<number | null>(null);
+  const [stuck, setStuck] = useState<number | null>(null);
+  const shown = hover ?? stuck;
+  const pins: Pins = { active: shown };
+
+  return (
+    <section id="creators" className={s.section} aria-labelledby="creators-title">
+      <div className={`${s.controls} spec`}>
+        <Label n="02" title={x.label} />
+        <h2 id="creators-title" className={`${s.heading} reveal-mask`}>
+          {accent(x.heading)}
+        </h2>
+        <p className={s.intro}>{x.intro}</p>
+
+        <div className={s.group} role="group" aria-labelledby="creators-types">
+          <p id="creators-types" className={s.groupLabel}>
+            {x.typesLabel}
+          </p>
+          <div className={s.types}>
+            {x.types.map((i) => (
+              <button
+                key={i.id}
+                type="button"
+                className={s.type}
+                aria-pressed={i.id === type}
+                onClick={() => {
+                  setType(i.id as CreatorType);
+                  setHover(null);
+                  setStuck(null);
+                }}
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d={CREATOR_ICONS[i.icon]} />
+                </svg>
+                {i.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className={s.group} role="group" aria-labelledby="creators-styles">
+          <p id="creators-styles" className={s.groupLabel}>
+            {x.stylesLabel}
+          </p>
+          <div className={s.styles}>
+            {x.styles.map((i) => (
+              <button
+                key={i.id}
+                type="button"
+                className={s.style}
+                data-style={i.id}
+                aria-pressed={i.id === style}
+                onClick={() => setStyle(i.id as SiteStyle)}
+              >
+                {i.label}
+              </button>
+            ))}
+          </div>
+          <p className={s.styleText}>{st.text}</p>
+        </div>
+
+      </div>
+
+      <div className={`${s.stage} on-dark spec`} data-type={type}>
+        <p className="sr-only" aria-live="polite">
+          Showing an illustrative {st.label.toLowerCase()} website for a {t.label.toLowerCase()}
+          {type === "realtor" ? ", with a 3D view of a building and the size of each floor" : ""}.
+        </p>
+        <div className={s.glow} aria-hidden="true" />
+        <div className={s.mock}>
+          <CreatorSiteMock type={type} style={style} pins={pins} />
+        </div>
+        <p className={s.note}>{x.note}</p>
+        <div className={s.features}>
+          <div className={s.pinList} role="group" aria-label={x.featuresLabel}>
+            {t.features.map((f, i) => (
+              <button
+                key={f.title}
+                type="button"
+                className={s.pinBtn}
+                aria-pressed={i === shown}
+                onMouseEnter={() => setHover(i)}
+                onMouseLeave={() => setHover(null)}
+                onFocus={() => setHover(i)}
+                onBlur={() => setHover(null)}
+                onClick={() => setStuck(stuck === i ? null : i)}
+              >
+                <span className={s.pinN}>{i + 1}</span>
+                {f.title}
+              </button>
+            ))}
+          </div>
+          <div className={s.featFoot}>
+            {shown === null ? (
+              <p className={`${s.caption} ${s.hint}`}>
+                <span className={s.hintHover}>{x.pinHint.hover}</span>
+                <span className={s.hintTap}>{x.pinHint.tap}</span>
+              </p>
+            ) : (
+              <p key={`${type}-${shown}`} className={s.caption}>
+                {t.features[shown].text}
+              </p>
+            )}
+            {"real" in t && t.real && (
+              <Link href={t.real.href} className={s.real}>
+                <span className={s.realBadge}>Real example</span>
+                {t.real.label} <span aria-hidden="true">→</span>
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

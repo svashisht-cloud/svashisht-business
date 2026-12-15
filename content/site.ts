@@ -74,6 +74,7 @@ export const site = {
       { label: "TikTokers", icon: "tiktok" },
       { label: "Podcasters", icon: "spotify" },
       { label: "Streamers", icon: "twitch" },
+      { label: "Realtors", icon: "home" },
     ],
     // DRAFT: the two "doors". Each switches the visual on the right.
     doorsLabel: "Which one are you?",
@@ -101,21 +102,109 @@ export const site = {
     ],
   },
 
-  // DRAFT: scrolling strip under the hero. Illustrative designs drawn in CSS
-  // (no real client sites or photos), one per kind of creator. Swap in real
-  // work (with permission) as it comes in.
-  creatorStrip: {
-    label: "Sites for every kind of creator",
-    note: "Illustrative designs",
-    items: [
-      { kind: "Wedding photography", tagline: "Stories, not poses", from: "#ff8a5c", to: "#ff3d7f" },
-      { kind: "Travel vlog", tagline: "40 countries, one van", from: "#2dd4bf", to: "#3b82f6" },
-      { kind: "Podcast", tagline: "New episode every Tuesday", from: "#a855f7", to: "#ec4899" },
-      { kind: "Fitness coaching", tagline: "Book your first session", from: "#a3e635", to: "#14b8a6" },
-      { kind: "Illustration", tagline: "Prints and commissions", from: "#facc15", to: "#f97316" },
-      { kind: "Music", tagline: "Tour dates and new single", from: "#f43f5e", to: "#6366f1" },
-      { kind: "Food & recipes", tagline: "Cook along on YouTube", from: "#fb923c", to: "#dc2626" },
-      { kind: "Fashion", tagline: "Lookbook SS26", from: "#f9a8d4", to: "#c084fc" },
+  // Section 02: "Find your style". Pick a kind of creator and a style; an
+  // illustrative site (drawn in CSS, made-up names) restyles live. DRAFT.
+  // Add a type: a new entry here + a layout and palette in components/explorer/CreatorSiteMock.
+  styleExplorer: {
+    label: "For creators",
+    heading: "Find your *style*.",
+    intro: "Pick what you make and how you want it to feel. Every site we build is designed around you, not a template.",
+    typesLabel: "I'm a",
+    stylesLabel: "Style",
+    featuresLabel: "What this site does for you",
+    note: "Illustrative designs · made-up names",
+    // Shown under the mockup until a feature button is hovered or tapped. DRAFT
+    pinHint: { hover: "Hover a point to see it on the site.", tap: "Tap a point to see it on the site." },
+    types: [
+      {
+        id: "photographer",
+        label: "Photographer",
+        icon: "camera",
+        features: [
+          { title: "A “Check my dates” form", text: "Couples pick a date and a package, and the inquiry lands in your inbox, not your DMs." },
+          { title: "Galleries that load fast", text: "Full-quality photos that stay sharp and load quickly on phones." },
+          { title: "Packages and prices", text: "Clear options up front, so people arrive ready to book." },
+        ],
+        real: { label: "See a real one: Mridul Pahwa", href: "/work/photographer-portfolio" },
+      },
+      {
+        id: "youtuber",
+        label: "YouTuber",
+        icon: "youtube",
+        features: [
+          { title: "Your latest videos, automatically", text: "New uploads show up on your site without you lifting a finger." },
+          { title: "A “Work with me” form for brands", text: "Sponsors send their budget and dates in one place, ready to reply to." },
+          { title: "An audience you own", text: "A newsletter signup, so you reach fans without fighting the algorithm." },
+        ],
+      },
+      {
+        id: "podcaster",
+        label: "Podcaster",
+        icon: "spotify",
+        features: [
+          { title: "Every episode in one place", text: "A player, show notes and links for each episode." },
+          { title: "Guest applications", text: "Would-be guests apply with a short form instead of cold DMs." },
+          { title: "Found on Google", text: "Each episode gets its own page that people can search for." },
+        ],
+      },
+      {
+        id: "artist",
+        label: "Artist",
+        icon: "palette",
+        features: [
+          { title: "Sell prints directly", text: "A simple shop on your own site, with no marketplace taking a cut." },
+          { title: "A commissions form", text: "Collectors describe what they want, with their budget and deadline." },
+          { title: "Your work, shown like a gallery", text: "Series and collections laid out the way you'd hang them." },
+        ],
+      },
+      {
+        id: "streamer",
+        label: "Streamer",
+        icon: "twitch",
+        features: [
+          { title: "Live status on your site", text: "A “Live now” badge and your stream on the home page the moment you go live." },
+          { title: "Your schedule, always current", text: "Viewers see when you're on next, so they turn up on time." },
+          { title: "Merch and support you own", text: "Sell merch and take support directly, without a platform taking its cut." },
+        ],
+      },
+      {
+        id: "videographer",
+        label: "Videographer",
+        icon: "videocam",
+        features: [
+          { title: "A showreel that plays instantly", text: "Full-screen and sharp, with no ads or suggested videos from other people." },
+          { title: "Projects with credits", text: "Each film with the client, your role and the story behind it." },
+          { title: "A “Check my dates” form", text: "Clients send the date, location and budget in one go." },
+        ],
+      },
+      {
+        id: "fitness",
+        label: "Fitness creator",
+        icon: "dumbbell",
+        features: [
+          { title: "Programs people can buy", text: "Sell training plans and memberships right from your own site." },
+          { title: "A week at a glance", text: "Each program shows what a training week looks like before people sign up." },
+          { title: "Followers into clients", text: "A free workout in exchange for an email, so you can follow up." },
+        ],
+      },
+      {
+        id: "realtor",
+        label: "Realtor",
+        icon: "home",
+        features: [
+          { title: "Every listing, explorable in 3D", text: "Buyers see each floor and its size before they book a viewing." },
+          { title: "Book a viewing in two taps", text: "Buyers pick a time, and the request lands in your inbox with their details." },
+          { title: "Your listings and your face, everywhere", text: "A site that matches your Instagram and YouTube, so followers become clients." },
+        ],
+      },
+    ],
+    styles: [
+      { id: "minimal", label: "Minimal", text: "Quiet and airy. Your work does the talking." },
+      { id: "bold", label: "Bold", text: "Big type and strong colour that stands out in a feed." },
+      { id: "editorial", label: "Editorial", text: "Magazine-style serif type that feels crafted." },
+      { id: "neon", label: "Neon", text: "Dark, with glowing colour. Made for late-night streams and sets." },
+      { id: "playful", label: "Playful", text: "Bright colour blocks, chunky shapes and a sense of fun." },
+      { id: "brutalist", label: "Brutalist", text: "Raw and loud: hard edges and mono type, unpolished on purpose." },
     ],
   },
 
@@ -221,19 +310,19 @@ export const site = {
     // Dashboards & Internal Tools and Apps & Custom Software services (their
     // approved lines reused where possible); their URLs redirect to /services/ai.
     items: [
-      // No images: the detail page shows the live Mridul Pahwa site instead (`preview`).
+      // The detail page shows the live Mridul Pahwa site (`preview`).
       {
         label: "Websites for creators",
         slug: "websites",
-        images: [] as { src: string; alt: string }[],
         preview: "portfolio",
         output: "A fast site that grows your brand and turns followers into clients",
         highlights: ["Portfolios & galleries", "Booking & inquiry forms", "Found on Google", "AI inquiry assistant (add-on)"], // DRAFT (card chips)
         example: "e.g. a portfolio that turns visitors into booked calls", // DRAFT
         title: "Custom websites for creators",
-        desc: "Fast, good-looking websites for photographers, filmmakers, artists and coaches, built to show your work at its best and turn visitors into inquiries and bookings. You can update it yourself.",
+        desc: "Fast, good-looking websites for photographers, YouTubers, podcasters, artists and realtors, built to show your work at its best and turn visitors into inquiries and bookings. You can update it yourself.",
         bullets: [
           "Full-bleed galleries and showreels that load fast and stay sharp.",
+          "For realtors: listing pages with 3D building views and a “Book a viewing” form.", // DRAFT
           "A site designed around your brand, not a template everyone else uses.",
           "Inquiry and booking forms routed to your inbox or phone.",
           "A site you can update yourself: add projects, packages and prices without a developer.",
@@ -244,10 +333,8 @@ export const site = {
       {
         label: "AI Solutions",
         slug: "ai",
-        images: [
-          { src: "/services/ai.webp", alt: "Phone and laptop showing an AI assistant chat and an AI workflow" },
-          { src: "/services/dashboards-1.webp", alt: "Laptop showing an operations analytics dashboard" },
-        ],
+        // Detail page shows HTML/CSS mockups of the apps we build (made-up data).
+        mockups: "ai",
         output: "AI-powered software that takes busywork off your team",
         highlights: ["AI assistants", "Automations", "Dashboards", "Custom apps"], // DRAFT (card chips)
         example: "e.g. an assistant that answers staff questions from your own handbook, or one live stock view across 3 stores",
@@ -363,7 +450,6 @@ export const site = {
       title: "Every *question*, answered.",
       intro: "Everything creators and business owners ask us before we start. Can't find yours? Ask us on a call.",
       back: "← Back to home",
-      askTitle: "Still have a *question*?",
     },
     // Two groups: business questions (LOCKED list, answers DRAFT) and creator
     // questions (DRAFT, added in the site review).

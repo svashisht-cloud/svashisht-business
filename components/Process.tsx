@@ -15,7 +15,7 @@ export function Process() {
         <span className={s.warm} aria-hidden="true" />
         <span className={s.grain} aria-hidden="true" />
         <div className={sp.pinTop}>
-          <Label n="05" title={p.label} tone="dark" />
+          <Label n="06" title={p.label} tone="dark" />
           <StepCounter trackId="process-track" total={p.steps.length} className={`${sp.counter} ${s.counter}`} />
         </div>
         <div className={sp.pinBody}>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { bookingHref, linkProps, site } from "@/content/site";
+import { site } from "@/content/site";
 import { accent, plain } from "@/components/Accent";
 import { FaqList } from "@/components/FaqList";
 import { Footer } from "@/components/Footer";
@@ -30,7 +30,7 @@ export default function FaqPage() {
             <Link href="/#faq">{f.page.back}</Link>
           </nav>
           <div className={`${cs.headBody} reveal`}>
-            <Label n="06" title={f.label} />
+            <Label n="07" title={f.label} />
             <h1 className={cs.title}>{accent(f.page.title)}</h1>
             <p className={cs.line}>{f.page.intro}</p>
             <nav aria-label="Jump to" className={s.jump}>
@@ -52,14 +52,6 @@ export default function FaqPage() {
           </section>
         ))}
 
-        <section className={`${cs.cta} on-dark spec`} aria-labelledby="cta-title">
-          <h2 id="cta-title" className={`${cs.ctaTitle} reveal`}>
-            {accent(f.page.askTitle)}
-          </h2>
-          <a {...linkProps(bookingHref())} className={cs.ctaButton}>
-            {site.hero.cta} <span aria-hidden="true">↗</span>
-          </a>
-        </section>
       </main>
       <Footer />
     </div>

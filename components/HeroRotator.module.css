@@ -106,6 +106,9 @@ h1.stack .line {
   background: #1ed760;
   color: #0b0b0d;
 }
+.chip[data-kind="home"] {
+  background: #1f6f8b;
+}
 .chip[data-kind="twitch"] {
   background: #9146ff;
 }

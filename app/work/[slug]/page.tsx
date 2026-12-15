@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
-import { bookingHref, linkProps, site } from "@/content/site";
+import { site } from "@/content/site";
 import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
 import { Placeholder } from "@/components/Placeholder";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
-import { accent } from "@/components/Accent";
 import s from "./page.module.css";
 
 export const dynamicParams = false;
@@ -46,7 +45,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const next = caseStudies[(index + 1) % caseStudies.length];
   const nextItem = workItem(next.slug)!;
   const Diagram = diagrams[item.diagram as DiagramKey];
-  const c = site.contact;
 
   return (
     <div className="frame">
@@ -54,6 +52,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <header className={`${s.panel} ${s.head} spec`}>
           <nav aria-label="Breadcrumb" className={s.barLinks}>
             <Link href="/#work">← All work</Link>
+            <Link href={`/work/${next.slug}`} className={s.nextLink}>
+              Next: {nextItem.short} <span aria-hidden="true">→</span>
+            </Link>
           </nav>
           <div className={`${s.headBody} reveal`}>
             <Label n={pad(index + 1)} title={`Case study · ${item.tag}`} />
@@ -145,19 +146,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </Row>
         </article>
 
-        <section className={`${s.cta} on-dark spec`} aria-labelledby="cta-title">
-          <h2 id="cta-title" className={`${s.ctaTitle} reveal`}>
-            {accent(c.heading)}
-          </h2>
-          <a {...linkProps(bookingHref())} className={s.ctaButton}>
-            {site.hero.cta} <span aria-hidden="true">↗</span>
-          </a>
-        </section>
-
-        <Link href={`/work/${next.slug}`} className={`${s.panel} ${s.next} spec`}>
-          <span className={s.nextLabel}>Next case study →</span>
-          <span className={s.nextTitle}>{nextItem.title}</span>
-        </Link>
       </main>
       <Footer />
     </div>
