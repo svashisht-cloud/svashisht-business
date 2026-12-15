@@ -111,7 +111,7 @@ export function HeroDoors({ intro, ctas, proof }: { intro: ReactNode; ctas: Reac
               {d.hint}
             </p>
             <div className={s.demo}>
-              {d.id === "ai" ? <LiveDemo /> : <PortfolioPreview tag="Website" />}
+              {d.id === "ai" ? <LiveDemo /> : <PortfolioPreview tag="Website" cue={false} />}
             </div>
           </div>
         ))}

@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { site } from "@/content/site";
 import s from "./SitePreview.module.css";
 
 const DESKTOP_WIDTH = 1440;
 
 /**
  * A live website, loaded in an iframe at desktop width and scaled down to fit,
- * inside a browser-style frame. Visitors can scroll and click through it.
+ * inside a browser-style frame. Visitors can scroll and click through it; on hover
+ * the frame lifts and a cue says so (the page can't scroll another site itself).
  */
-export function SitePreview({ url, tag, title }: { url: string; tag: string; title: string }) {
+export function SitePreview({ url, tag, title, cue = true }: { url: string; tag: string; title: string; cue?: boolean }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const host = new URL(url).hostname;
@@ -50,6 +52,11 @@ export function SitePreview({ url, tag, title }: { url: string; tag: string; tit
             className={s.iframe}
             style={{ width: DESKTOP_WIDTH, height: `${100 / scale}%`, transform: `scale(${scale})` }}
           />
+        )}
+        {cue && (
+          <span className={s.cue} aria-hidden="true">
+            {site.previewCue} <span>↓</span>
+          </span>
         )}
       </div>
     </div>

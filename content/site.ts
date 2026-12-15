@@ -34,6 +34,8 @@ export function linkProps(href: string) {
 
 export const site = {
   name: "Forte",
+  /** Shown on hover over a live site preview (Work, service pages). */
+  previewCue: "Scroll inside to explore",
   // Navbar button (short form of the hero CTA). DRAFT
   nav: { book: "Book a call" },
   // DRAFT: shown at the top of the menu drawer. Update it as your calendar changes.
@@ -115,6 +117,8 @@ export const site = {
     note: "Illustrative designs · made-up names",
     // Shown under the mockup until a feature button is hovered or tapped. DRAFT
     pinHint: { hover: "Hover a point to see it on the site.", tap: "Tap a point to see it on the site." },
+    // Shown where a visitor clicks a button or link inside the mockup. DRAFT
+    mockClick: "Just a preview: this won't take you anywhere.",
     types: [
       {
         id: "photographer",

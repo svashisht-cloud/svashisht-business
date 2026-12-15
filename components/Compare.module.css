@@ -161,3 +161,44 @@
     margin: 0 0 6px;
   }
 }
+
+/* Hovering a row brings it forward: the Forte answer glows, the builder answer steps back. */
+.table tbody th,
+.usCell,
+.themCell {
+  transition: background 0.25s, color 0.25s, opacity 0.25s;
+}
+.mark {
+  transition: transform 0.25s;
+}
+@media (hover: hover) {
+  .table tbody tr:hover th {
+    color: var(--ink);
+  }
+  .table tbody tr:hover .usCell {
+    background: color-mix(in oklab, var(--warm-bg), #ff4fa0 14%);
+  }
+  .table tbody tr:hover .usCell .mark {
+    transform: scale(1.18);
+  }
+  .table tbody tr:hover .themCell {
+    opacity: 0.5;
+  }
+}
+
+/* Ticks draw in, left to right and row by row, the first time the table comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .tableWrap[data-in] .mark[data-kind="yes"] {
+    transition:
+      clip-path 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--r, 0) * 90ms),
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--r, 0) * 90ms);
+  }
+  .tableWrap[data-in="0"] .mark[data-kind="yes"] {
+    clip-path: inset(0 100% 0 0);
+    transform: scale(0.6);
+  }
+}
+/* Hover scale shouldn't wait for the row's entrance delay. */
+.table tbody tr:hover .mark {
+  transition-delay: 0s;
+}

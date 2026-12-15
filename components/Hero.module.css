@@ -82,6 +82,30 @@
   color: var(--panel);
   background: var(--btn-hover);
 }
+/* A soft light sweeps across the main button on hover; the arrow nudges out. */
+.primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(154, 168, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.primary:hover::after {
+  transform: translateX(110%);
+}
+.primary span {
+  transition: transform 0.2s;
+}
+.primary:hover span {
+  transform: translate(2px, -2px);
+}
 
 /* Two doors: a switch at the top of the visual panel, choosing what it shows. */
 .doors {
@@ -207,11 +231,13 @@
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  transition: border-color 0.2s, background 0.2s;
+  /* Hover fills it from the bottom up. */
+  background: linear-gradient(var(--edge), var(--edge)) no-repeat bottom / 100% 0%;
+  transition: border-color 0.2s, background-size 0.3s ease;
 }
 .secondary:hover {
   border-color: var(--ink);
-  background: var(--edge);
+  background-size: 100% 100%;
 }
 .secondary span {
   transition: transform 0.2s;

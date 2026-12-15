@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { accent } from "./Accent";
+import { InViewFlag } from "./InViewFlag";
 import { Label } from "./Label";
 import s from "./Compare.module.css";
 
@@ -17,6 +18,7 @@ export function Compare() {
       </div>
 
       <div className={s.tableWrap}>
+        <InViewFlag />
         <table className={s.table}>
           <thead>
             <tr>
@@ -31,8 +33,8 @@ export function Compare() {
             </tr>
           </thead>
           <tbody>
-            {c.rows.map((r) => (
-              <tr key={r.label}>
+            {c.rows.map((r, i) => (
+              <tr key={r.label} style={{ "--r": i } as React.CSSProperties}>
                 <th scope="row">{r.label}</th>
                 <td className={s.usCell}>
                   <span className={s.mark} data-kind="yes" aria-hidden="true" />

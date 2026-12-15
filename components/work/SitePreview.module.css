@@ -6,6 +6,7 @@
   background: var(--dark);
   border: 1px solid var(--line-dark);
   border-radius: var(--r-card);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
 }
 .bar {
   display: flex;
@@ -65,4 +66,59 @@
   border: 0;
   transform-origin: 0 0;
   background: #fff;
+}
+
+/* Hover: the frame lifts and a cue invites scrolling inside, then fades. */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  display: inline-flex;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(12, 12, 15, 0.82);
+  border: 1px solid var(--line-dark-2);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+.cue span {
+  animation: cueBob 1.2s ease-in-out infinite;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .frame:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-dark-2);
+    box-shadow: 0 24px 60px -24px rgba(81, 97, 210, 0.6);
+  }
+  .frame:hover .cue {
+    animation: cueShow 3.2s ease forwards;
+  }
+}
+@keyframes cueShow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  12%,
+  78% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes cueBob {
+  50% {
+    transform: translateY(3px);
+  }
 }

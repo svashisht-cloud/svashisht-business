@@ -8,16 +8,38 @@ import s from "./ThemeToggle.module.css";
  * before first paint by the inline script in app/layout.tsx. Icons swap via
  * CSS, so server and client render the same markup.
  */
-export function toggleTheme() {
+export function toggleTheme(e?: { clientX: number; clientY: number; detail?: number; currentTarget?: EventTarget | null }) {
   const root = document.documentElement;
   const next = root.dataset.theme === "light" ? "dark" : "light";
-  if (next === "light") root.dataset.theme = "light";
-  else delete root.dataset.theme;
-  try {
-    localStorage.setItem("theme", next);
-  } catch {
-    /* storage unavailable: theme still switches for this page */
+  const apply = () => {
+    if (next === "light") root.dataset.theme = "light";
+    else delete root.dataset.theme;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* storage unavailable: theme still switches for this page */
+    }
+  };
+
+  // The new theme spreads out in a circle from the button (globals.css, data-vt="theme").
+  if (!("startViewTransition" in document) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    apply();
+    return;
   }
+  let x = e?.clientX ?? innerWidth / 2;
+  let y = e?.clientY ?? 0;
+  if (e && !e.detail && e.currentTarget instanceof Element) {
+    // Keyboard "click": start from the button's centre.
+    const r = e.currentTarget.getBoundingClientRect();
+    x = r.left + r.width / 2;
+    y = r.top + r.height / 2;
+  }
+  root.style.setProperty("--vt-x", `${x}px`);
+  root.style.setProperty("--vt-y", `${y}px`);
+  root.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+  root.dataset.vt = "theme";
+  const t = document.startViewTransition(apply);
+  t.finished.finally(() => delete root.dataset.vt);
 }
 
 export function ThemeToggle({ className }: { className?: string }) {

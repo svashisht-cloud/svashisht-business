@@ -21,7 +21,10 @@ export function StyleExplorer() {
   const [type, setType] = useState<CreatorType>(x.types[0].id as CreatorType);
   const [style, setStyle] = useState<SiteStyle>(x.styles[0].id as SiteStyle);
   const t = x.types.find((i) => i.id === type) ?? x.types[0];
-  const st = x.styles.find((i) => i.id === style) ?? x.styles[0];
+  // Hovering a style previews it on the mockup; clicking keeps it.
+  const [preview, setPreview] = useState<SiteStyle | null>(null);
+  const shownStyle = preview ?? style;
+  const st = x.styles.find((i) => i.id === shownStyle) ?? x.styles[0];
   // hover: the button under the pointer or keyboard focus; stuck: the last one tapped/clicked.
   const [hover, setHover] = useState<number | null>(null);
   const [stuck, setStuck] = useState<number | null>(null);
@@ -75,7 +78,12 @@ export function StyleExplorer() {
                 className={s.style}
                 data-style={i.id}
                 aria-pressed={i.id === style}
-                onClick={() => setStyle(i.id as SiteStyle)}
+                onClick={() => {
+                  setStyle(i.id as SiteStyle);
+                  setPreview(null);
+                }}
+                onMouseEnter={() => setPreview(i.id as SiteStyle)}
+                onMouseLeave={() => setPreview(null)}
               >
                 {i.label}
               </button>
@@ -93,7 +101,7 @@ export function StyleExplorer() {
         </p>
         <div className={s.glow} aria-hidden="true" />
         <div className={s.mock}>
-          <CreatorSiteMock type={type} style={style} pins={pins} />
+          <CreatorSiteMock type={type} style={shownStyle} pins={pins} />
         </div>
         <p className={s.note}>{x.note}</p>
         <div className={s.features}>
