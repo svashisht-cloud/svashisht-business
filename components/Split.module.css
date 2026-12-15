@@ -1,6 +1,7 @@
 /*
- * Sticky split: a pinned left panel and a right track whose items are each
- * one screen tall. Desktop only; on smaller screens the panels simply stack.
+ * Sticky split: a pinned left panel and a right track whose items are sized to
+ * their content with comfortable spacing (no forced full-screen items).
+ * Desktop only; on smaller screens the panels simply stack.
  */
 .row {
   display: flex;
@@ -48,7 +49,7 @@
 }
 
 .item {
-  padding: 40px 0;
+  padding: 56px 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -78,9 +79,6 @@
     top: calc(var(--header-h) + 12px);
     align-self: flex-start;
     height: calc(100svh - var(--header-h) - 24px);
-  }
-  .item:not(.itemCompact) {
-    min-height: calc(100svh - var(--header-h) - 24px);
   }
   .counter {
     display: inline;

@@ -7,7 +7,7 @@ import { ChatScene } from "./ChatScene";
 import { AutomationScene } from "./AutomationScene";
 import s from "./LiveDemo.module.css";
 
-const d = site.howIWork.demo;
+const d = site.demo;
 
 /** How long each step of each scene is held before autoplay moves on (ms). */
 const TIMINGS: readonly (readonly number[])[] = [
@@ -232,7 +232,7 @@ export function LiveDemo() {
       </div>
 
       <p className={s.fig} aria-hidden="true">
-        {d.fig}
+        {d.caption}
       </p>
     </figure>
   );

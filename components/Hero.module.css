@@ -106,16 +106,16 @@
   transform: translateY(2px);
 }
 
-/* Dark motion panel */
+/* Dark panel: the interactive demo on the dot grid and periwinkle glow */
 .visual {
-  flex: 1 1 460px;
+  flex: 1 1 520px;
   min-width: 0;
-  min-height: 640px;
   position: relative;
   overflow: hidden;
   background: var(--darker);
   border-radius: var(--r-panel);
   color: var(--ink-on-dark);
+  scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
 .glow {
@@ -146,110 +146,41 @@
 
 .visualInner {
   position: relative;
+  z-index: 1;
   height: 100%;
-  min-height: 640px;
-  padding: 24px;
+  padding: clamp(20px, 3vw, 40px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  justify-content: center;
+  gap: 18px;
 }
 
-.fig {
+.hint {
+  align-self: flex-start;
+  max-width: 100%;
   border: 1px solid var(--line-dark-2);
   background: rgba(12, 12, 15, 0.7);
   border-radius: 999px;
   padding: 8px 14px;
-  color: var(--muted-dark-1);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-dark-3);
 }
 
 .pulse {
   animation: svpulse 2s ease-in-out infinite;
 }
 
-.chips {
-  position: relative;
-  flex: 1;
-  min-height: 380px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Each slot runs the fade-in/out cycle; hovering the panel (or focusing a
-   chip) stops it and shows every chip so none vanish mid-click. */
-.chipSlot {
-  position: absolute;
-  animation: svchip 12s ease-in-out infinite both;
-  transition: opacity 0.35s ease;
-}
-.visual:hover .chipSlot,
-.visual:focus-within .chipSlot {
-  animation: none;
-  opacity: 1;
-}
-.chipSlot:hover,
-.chipSlot:focus-within {
-  z-index: 1;
-}
-
-.chip {
+/* The demo is a flex item in LiveDemo's own styles; here it just fills the width. */
+.demo {
+  min-width: 0;
   display: flex;
-  flex-direction: column;
-  white-space: nowrap;
-  border: 1px solid var(--line-dark-2);
-  background: rgba(20, 20, 25, 0.85);
-  backdrop-filter: blur(6px);
-  border-radius: 10px;
-  padding: 10px 14px;
-  color: var(--ink-on-dark);
-  text-decoration: none;
-  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
 }
-.chip:hover,
-.chip:focus-visible {
-  color: var(--ink-on-dark);
-  border-color: var(--glow);
-  background: rgba(16, 28, 23, 0.92);
-  box-shadow: 0 12px 32px -12px rgba(81, 97, 210, 0.55);
-}
-.chipTop {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.chipArrow {
-  margin-left: 4px;
-  color: var(--light);
-  opacity: 0;
-  transform: translate(-4px, 2px);
-  transition: opacity 0.25s, transform 0.25s;
-}
-.chipDetail {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  text-transform: none;
-  letter-spacing: 0;
-  font-family: var(--sans);
-  font-size: 13px;
-  color: var(--muted-dark-3);
-  transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
-}
-.chip:hover .chipArrow,
-.chip:focus-visible .chipArrow {
-  opacity: 1;
-  transform: none;
-}
-.chip:hover .chipDetail,
-.chip:focus-visible .chipDetail {
-  max-height: 24px;
-  opacity: 1;
-  margin-top: 6px;
+.demo > * {
+  flex: 1 1 auto;
+  width: 100%;
 }
 
 /* Cursor layer (HeroPointer): trailing glow + brighter dots near the pointer */
@@ -287,22 +218,10 @@
   opacity: 1;
 }
 
-.amber {
-  color: var(--amber);
-}
-.green {
-  color: var(--green);
-}
 .light {
   color: var(--light);
 }
 
-.visualTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
 @media (max-width: 720px) {
   .intro {
     padding: 20px 22px 32px;
@@ -315,12 +234,12 @@
   .sub {
     font-size: 17px;
   }
-  .visual,
-  .visualInner {
-    min-height: 460px;
-  }
-  .chips {
-    min-height: 300px;
+  .hint {
+    border-radius: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--sans);
+    font-size: 13px;
   }
   .glowA {
     width: 380px;
@@ -328,17 +247,8 @@
   }
 }
 
-/* Touch and reduced motion: chips rest visible as tappable links (arrow
-   shown); no cycle, no cursor layer. */
+/* Touch and reduced motion: no cursor layer. */
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .chipSlot {
-    animation: none;
-    opacity: 1;
-  }
-  .chipArrow {
-    opacity: 1;
-    transform: none;
-  }
   .cursorGlow,
   .spot {
     display: none;
@@ -362,22 +272,6 @@
   }
   50% {
     transform: translate(-50px, 30px);
-  }
-}
-@keyframes svchip {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  6%,
-  28% {
-    opacity: 1;
-    transform: none;
-  }
-  34%,
-  100% {
-    opacity: 0;
-    transform: translateY(-10px);
   }
 }
 @keyframes svpulse {

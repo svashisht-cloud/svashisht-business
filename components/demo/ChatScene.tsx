@@ -1,7 +1,7 @@
 import type { site } from "@/content/site";
 import s from "./LiveDemo.module.css";
 
-type Data = (typeof site)["howIWork"]["demo"]["chat"];
+type Data = (typeof site)["demo"]["chat"];
 
 /*
  * Steps: 0 customer asks · 1 typing · 2 tool 1 running · 3 tool 1 done, tool 2

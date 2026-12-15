@@ -29,7 +29,8 @@ service detail pages and case-study pages. Contact form emails enquiries.
 | `app/opengraph-image.tsx` | Home share image (drawn in JSX with inline styles). |
 | `app/api/contact/route.ts` + `lib/contact.ts` + `lib/email.ts` | Contact form: size limit, honeypot (`company` field), validation, Resend send. |
 | `components/` | One component per section, each with its own `.module.css`. |
-| `components/demo/` | Interactive "How we work" demo (Dashboard → AI agent → Automation). |
+| `components/demo/` | Interactive demo (Dashboard → AI agent → Automation), shown in the hero. Data in `site.demo`. |
+| `components/Team.tsx` | Section 04 "Who you'll work with" (founder). Data in `site.team`. |
 | `components/work/` | Work visuals: `diagrams.ts` maps `item.diagram` (or a service's `preview`) → component. `SitePreview` = live iframe in a browser frame. `ForteDiagram` is an unused illustrative mockup. |
 | `components/Split.module.css` | Shared sticky-split layout (pinned left panel + scrolling right track) used by Work and Process. |
 | `public/brand/` | Forte favicons copied from forteresume.com. |
@@ -48,7 +49,13 @@ must use a domain verified in Resend. The old gaming Gmail address must never re
 - Brand is **Forte** (`site.name`). It feeds header, drawer, footer, metadata and all OG images.
 - Voice is **"we / us / our"** (a studio), never "I / me". Text in someone else's
   voice keeps its "I" (FAQ questions, demo customer messages, the prefilled WhatsApp text "Hi Forte, I'd like…").
-- **No About section** and no personal portrait (removed on purpose). Nav has no About link.
+- **Founder block, not an About page.** Section 04 "Who you'll work with" shows
+  Shubh Vashisht, Founder: square photo (`public/team/shubh.webp`; a visible
+  Placeholder renders until the file exists), LinkedIn link, and a short bio.
+  The bio is the **only first-person copy** on the site (it's Shubh's voice);
+  everything else stays "we". The bio is also the only place Outrider is named.
+- Goal for the home page: within 5 seconds a non-technical small-business owner
+  understands what Forte builds, who it's for, and who they'd work with.
 - The resume app (forteresume.com) is always called **"Forte Resume"** wherever it
   appears as a project (Work card, case study H1/title, OG image, menu label);
   the studio is "Forte". Its figures, everywhere: **1,000+ signups, about 100
@@ -89,14 +96,19 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 
 - **Dark by default**; light via toggle (`<html data-theme="light">`, saved in
   localStorage, applied before paint by the inline script in `layout.tsx`).
-  Some panels stay dark in both themes (`.on-dark`: hero visual, How we work, Services band, Process, Contact, footer).
+  Some panels stay dark in both themes (`.on-dark`: hero demo panel, Who you'll work with, Services band, Process, Contact, footer).
 - Token names are historical: `--panel` = main surface, `--ink` = primary text,
   `--frame` = page background behind panels. Always use tokens, not raw hex.
 - **Layout:** the page is a `.frame` with 12px padding and 12px gaps; every
   section is a rounded panel (`--r-panel` 28px). Cards `--r-card` 20px, buttons `--r-btn` 12px.
 - `.spec` adds corner tick marks; `.on-dark.spec` adds the ruler ticks at the bottom.
-- **Section labels:** `<Label n="0N" title=…>` renders "(F — 0N)". Numbers run
-  01 Hero · 02 Services · 03 Work · 04 How we work · 05 Process · 06 FAQ · 07 Contact. Renumber if sections change.
+- **Section labels:** `<Label n="0N" title=…>` renders "(F — 0N)". Home order and numbers:
+  01 Hero · 02 Services · 03 Work · 04 Who you'll work with · 05 Process · 06 FAQ · 07 Contact.
+  Renumber if sections change.
+- **Decorative labels, toned down:** keep "(F — 0N)" section labels, Work tags,
+  Process "Step 0N" and the 001 / 00N counters. No numbers on service cards and
+  no "Fig. 0N" captions anywhere; the demo shows only "Illustrative demo · made-up data".
+  FAQ numbers are low contrast (`--muted-3`, reduced opacity).
 - Headings: large, tight (`letter-spacing` about -0.03 to -0.045em, weight 700). Eyebrows/labels/buttons: mono, uppercase, letter-spaced 0.08em.
 - Motion: `.reveal`, `.reveal-mask`, `.reveal-seq` scroll animations in `globals.css`; respect `prefers-reduced-motion`.
 
@@ -113,13 +125,18 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   main section except the Hero (and the footer) snaps to its top at 12px. Tall
   sections (Services, Work, Process, FAQ) scroll freely inside. Off for reduced motion and on phones.
   Gentle (`proximity`) on purpose; `mandatory` was considered too heavy for long sections.
-- **Sticky split** (Work, Process): left panel is sticky; right track items are each about one screen tall.
+- **Sticky split** (Work, Process): left panel is sticky; right track items are sized to their content (56px padding), never forced to a full screen.
 
 ## Section specifics
 
-- **Hero:** headline, subline, single main CTA "Book a 30-min call" (the site's
-  one call to action, LOCKED), secondary "See the work". Right side: dot grid with
-  pointer glow and status chips that link to services.
+- **Hero:** headline "Custom software for small businesses and startups.",
+  subline (what we build, fixed price, weekly demos, 24-hour reply; `site.seo`
+  matches), single main CTA "Book a 30-min call" (LOCKED), secondary "See the work".
+  Right side: the **interactive LiveDemo** (`id="demo"`) on the dark dot-grid
+  panel with periwinkle glow and pointer layer, under the hint "Try it: click a
+  low-stock item, then open the AI agent tab." No chips. Requirements: at
+  1440×900 headline and CTA visible without scrolling; at 390px no horizontal
+  scroll, demo sits below the CTAs.
 - **Services ("Five things, done properly."):** five services: `ai`, `automation`,
   `dashboards`, `product-development` (label "Apps & Custom Software") and
   `websites` ("Websites that bring in clients", for creators, realtors and local
@@ -129,13 +146,16 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   Service-page "Relevant work": AI, Automation, Apps → Forte Resume; Dashboards →
   the interactive demo (`/#demo`) + the photographer's custom project dashboard;
   Websites → Mridul Pahwa. A "Relevant work" entry links with `caseSlug` or `href` + `linkLabel`.
+  **Service cards:** title = the plain `label`, subline = `output`, then one
+  `example` line ("e.g. …"). No card numbers. Grid: three across, then two wider cards.
 - **Work ("Real systems, real users."):** two items: Forte Resume
   (`/work/forte`) and the Mridul Pahwa portfolio. Counter reads 001 / 002. Card layout is a 2-column grid:
   **summary (number, title, line, case link) top-left, visual/live preview top-right,
   "What we built" bullets below the summary** (thin top border). Stacks
   summary → visual → bullets below 1100px. Live sites (Forte, portfolio) use
   `SitePreview` (iframe rendered at 1440px and scaled). Diagrams are illustrative, never real screenshots.
-- **How we work:** interactive `LiveDemo` (made-up data, one story across 3 tabs) + quote.
+- **Who you'll work with (04):** founder photo left, LOCKED quote "Software that
+  still works on day 100, not just on demo day.", name/role + LinkedIn, bio.
 - **Process:** six LOCKED steps; copy in "we" voice.
 - **FAQ, Contact:** Contact form has 4 fields (name, email, message, optional budget), replies "within 24 hours" (LOCKED).
 

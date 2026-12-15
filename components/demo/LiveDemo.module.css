@@ -1,4 +1,4 @@
-/* Always-light card: the How we work panel is dark in both themes, so a light
+/* Always-light card: the hero's demo panel is dark in both themes, so a light
    demo contrasts in either. Colours are local to the demo. */
 .demo {
   --d-bg: #f7f7f5;
@@ -14,7 +14,7 @@
   --d-warn: #9a4a0a;
   --d-warn-bg: #fdf0e1;
 
-  flex: 1 1 460px;
+  width: 100%;
   min-width: 0;
   margin: 0;
   background: var(--d-bg);

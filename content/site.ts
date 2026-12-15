@@ -6,7 +6,6 @@
  * PENDING = placeholder for an open decision (see comments).
  */
 
-export type Tone = "amber" | "green" | "light" | "ink";
 
 export const links = {
   booking: "https://calendly.com/shubhv2/30min",
@@ -39,85 +38,84 @@ export const site = {
   availability: "Taking new projects for January",
 
   seo: {
-    // DRAFT: page title.
-    title: "Forte · AI, automation, dashboards and websites", // DRAFT
-    // Matches the hero subline.
+    // DRAFT: page title and description match the hero.
+    title: "Forte · Custom software for small businesses and startups", // DRAFT
     description:
-      "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
+      "We build AI assistants, automations, dashboards and websites that save your team hours every week. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
   },
 
   hero: {
     eyebrow: "AI · Automation · Dashboards · Websites", // DRAFT
-    headline: "Software that moves your business forward.",
+    headline: "Custom software for small businesses and startups.", // DRAFT
     subline:
-      "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
+      "We build AI assistants, automations, dashboards and websites that save your team hours every week. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
     secondaryCta: { label: "See the work", href: "#work" }, // DRAFT
-    figLabel: "Fig. 01 — Operations, live", // DRAFT
-    // DRAFT: illustrative, made-up status chips. Each links to the matching
-    // service or case study; `detail` shows when the chip is hovered.
-    chips: [
-      { text: "Low stock · Location B", tone: "amber", pos: { top: "10%", right: "8%" }, detail: "Alerts before you run out", href: "/services/dashboards" },
-      { text: "AI summary ready", tone: "light", pos: { top: "42%", left: "8%" }, detail: "Daily AI briefs on your operations", href: "/services/ai" },
-      { text: "New order · #1042", tone: "green", pos: { top: "74%", right: "12%" }, detail: "Orders routed with no manual steps", href: "/services/automation" },
-    ] as { text: string; tone: Tone; pos: Record<string, string>; detail: string; href: string }[],
+    demoHint: "Try it: click a low-stock item, then open the AI agent tab.", // DRAFT
   },
 
-  howIWork: {
-    label: "How we work",
+  // Section 04: the founder. First person here only (it's Shubh's voice);
+  // the rest of the site stays "we".
+  team: {
+    label: "Who you'll work with", // DRAFT
     // LOCKED (decision 1: option B).
     quote: "Software that still works on day 100, not just on demo day.",
+    name: "Shubh Vashisht",
+    role: "Founder",
+    // Square photo. Until the file exists, a Placeholder renders instead.
+    photo: { src: "/team/shubh.webp", alt: "Shubh Vashisht, founder of Forte" }, // alt DRAFT
     // DRAFT
-    support:
-      "We build software your team can rely on long after launch. That's the bar for everything we build for you.", // DRAFT
+    bio: "I lead every Forte project myself, from the first call to handoff. Before Forte, I spent four years as a software engineer at Outrider, building the dashboards and tools operators relied on at live customer sites. I also built and launched Forte Resume, an AI app with paying customers.",
+  },
+
+  // Interactive demo shown in the hero (id="demo").
+  demo: {
     // DRAFT: illustrative interactive demo, made-up data. One story runs
     // through all three scenes: a low-stock item, a refund on that item, and
     // the automation the refund sets off.
-    demo: {
-      fig: "Fig. 02 — Dashboard → AI agent → Automation · illustrative",
-      tabs: ["Dashboard", "AI agent", "Automation"],
-      titles: ["Inventory · all locations", "Support agent", "Workflow · returns"],
-      dashboard: {
-        orders: "38",
-        rows: [
-          { name: "Trail Runner · Size 9", loc: "Location B", qty: 4, par: 10, perDay: 3, reorder: 24 },
-          { name: "Court Classic · Size 8", loc: "Location A", qty: 26, par: 12, perDay: 2, reorder: 0 },
-          { name: "Merino Crew · M", loc: "Location C", qty: 7, par: 10, perDay: 1, reorder: 12 },
-          { name: "Day Pack 20L", loc: "Location B", qty: 14, par: 8, perDay: 1, reorder: 0 },
-        ],
-      },
-      chat: {
-        ask: "Hi, can I get a refund on the Trail Runners from order #1042? They're too small.",
-        tools: [
-          { call: "lookup_order(#1042)", result: "Delivered 6 days ago · $129" },
-          { call: "check_return_policy()", result: "Inside 30-day window" },
-        ],
-        answer:
-          "Sorry they didn't fit. Order #1042 arrived 6 days ago, so it's inside the 30-day window. How would you like it handled?",
-        choices: [
-          {
-            label: "Refund to my card",
-            reply: "Done. $129 is on its way back to your card (3–5 days). A prepaid return label is in your inbox.",
-            trigger: "refund.approved",
-          },
-          {
-            label: "Swap for a size 10",
-            reply: "Size 10 is in stock at Location A. I've set up the exchange and emailed you a return label.",
-            trigger: "exchange.created",
-          },
-        ],
-      },
-      automation: {
-        name: "Returns handler",
-        steps: [
-          { label: "Restock Trail Runner · +1 Location B", ms: "0.3s" },
-          { label: "Sync inventory dashboard", ms: "0.2s" },
-          { label: "Email customer a return label", ms: "0.6s" },
-          { label: "Post summary to #ops on Slack", ms: "0.4s" },
-          { label: "Add to weekly returns report", ms: "0.2s" },
-        ],
-        total: "1.7s",
-      },
+    caption: "Illustrative demo · made-up data", // DRAFT
+    tabs: ["Dashboard", "AI agent", "Automation"],
+    titles: ["Inventory · all locations", "Support agent", "Workflow · returns"],
+    dashboard: {
+      orders: "38",
+      rows: [
+        { name: "Trail Runner · Size 9", loc: "Location B", qty: 4, par: 10, perDay: 3, reorder: 24 },
+        { name: "Court Classic · Size 8", loc: "Location A", qty: 26, par: 12, perDay: 2, reorder: 0 },
+        { name: "Merino Crew · M", loc: "Location C", qty: 7, par: 10, perDay: 1, reorder: 12 },
+        { name: "Day Pack 20L", loc: "Location B", qty: 14, par: 8, perDay: 1, reorder: 0 },
+      ],
+    },
+    chat: {
+      ask: "Hi, can I get a refund on the Trail Runners from order #1042? They're too small.",
+      tools: [
+        { call: "lookup_order(#1042)", result: "Delivered 6 days ago · $129" },
+        { call: "check_return_policy()", result: "Inside 30-day window" },
+      ],
+      answer:
+        "Sorry they didn't fit. Order #1042 arrived 6 days ago, so it's inside the 30-day window. How would you like it handled?",
+      choices: [
+        {
+          label: "Refund to my card",
+          reply: "Done. $129 is on its way back to your card (3–5 days). A prepaid return label is in your inbox.",
+          trigger: "refund.approved",
+        },
+        {
+          label: "Swap for a size 10",
+          reply: "Size 10 is in stock at Location A. I've set up the exchange and emailed you a return label.",
+          trigger: "exchange.created",
+        },
+      ],
+    },
+    automation: {
+      name: "Returns handler",
+      steps: [
+        { label: "Restock Trail Runner · +1 Location B", ms: "0.3s" },
+        { label: "Sync inventory dashboard", ms: "0.2s" },
+        { label: "Email customer a return label", ms: "0.6s" },
+        { label: "Post summary to #ops on Slack", ms: "0.4s" },
+        { label: "Add to weekly returns report", ms: "0.2s" },
+      ],
+      total: "1.7s",
     },
   },
 
@@ -146,6 +144,7 @@ export const site = {
           "Customer support and knowledge tools",
         ],
         output: "AI that works on your own data, inside your tools",
+        example: "e.g. an assistant that answers staff questions from your own handbook", // DRAFT
         explore: "Explore AI services",
         title: "AI for your product or business",
         desc: "Put your business data to work. Build intelligent applications and integrate AI into your existing products to help your team work faster and deliver better customer experiences.",
@@ -171,6 +170,7 @@ export const site = {
           "Less overhead, fewer errors",
         ],
         output: "Workflows that run without manual busywork",
+        example: "e.g. new orders logged, invoiced and confirmed with no retyping", // DRAFT
         explore: "Explore automation",
         title: "Business process automation",
         desc: "Spend less time on repetitive tasks. Connect your existing tools and automate everyday workflows so your team can focus on growing your business.",
@@ -196,6 +196,7 @@ export const site = {
           "Automated alerts and insights",
         ],
         output: "One live view of your operations",
+        example: "e.g. one live stock view across 3 stores", // DRAFT
         explore: "Explore dashboards & internal tools",
         title: "Operational visibility and control",
         desc: "Bring your data, people and processes into one place. Replace scattered spreadsheets and disconnected tools with software designed around how your business operates.",
@@ -221,6 +222,7 @@ export const site = {
           "Launch, docs and a walkthrough", // DRAFT
         ],
         output: "Turn your idea into a working product people can use", // DRAFT
+        example: "e.g. a booking app customers can sign up and pay in", // DRAFT
         explore: "Explore apps & custom software", // DRAFT
         title: "Apps & custom software", // DRAFT
         desc: "Turn your idea into a working product that real customers can use. From initial design to deployment, we take care of the engineering while you focus on building your business.",
@@ -246,6 +248,7 @@ export const site = {
           "A site you can update yourself",
         ],
         output: "A fast site you own that turns visitors into inquiries",
+        example: "e.g. a portfolio that turns visitors into booked calls", // DRAFT
         explore: "Explore websites",
         title: "Websites that bring in clients",
         desc: "Fast, good-looking websites for creators, realtors and local businesses, built to turn visitors into inquiries and bookings. You own the site and can update it yourself.",

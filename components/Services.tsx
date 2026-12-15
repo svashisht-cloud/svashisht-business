@@ -27,13 +27,13 @@ export function Services() {
           <li key={item.slug}>
             <Link href={`/services/${item.slug}`} className={s.card}>
               <span className={s.top}>
-                <span className={s.num}>{item.n.replace(".", "")}</span>
                 <span className={s.arrow} aria-hidden="true">
                   ↗
                 </span>
               </span>
-              <h3 className={s.title}>{item.title}</h3>
+              <h3 className={s.title}>{item.label}</h3>
               <p className={s.output}>{item.output}</p>
+              <p className={s.example}>{item.example}</p>
             </Link>
           </li>
         ))}

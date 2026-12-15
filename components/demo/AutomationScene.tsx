@@ -1,7 +1,7 @@
 import type { site } from "@/content/site";
 import s from "./LiveDemo.module.css";
 
-type Data = (typeof site)["howIWork"]["demo"]["automation"];
+type Data = (typeof site)["demo"]["automation"];
 
 /* Steps: 0 trigger fires · 1–5 step n running · 6 run complete. */
 export function AutomationScene({
