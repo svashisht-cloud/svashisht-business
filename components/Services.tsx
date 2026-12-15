@@ -4,6 +4,7 @@ import { Label } from "./Label";
 import { AiMock } from "./AiMock";
 import { SiteMock } from "./SiteMock";
 import s from "./Services.module.css";
+import { accent } from "./Accent";
 
 /** Illustrative mockup per service card (drawn in CSS, made-up data). */
 const mocks: Record<string, () => React.JSX.Element> = { ai: AiMock, websites: SiteMock };
@@ -14,10 +15,10 @@ export function Services() {
   return (
     <section id="services" className={s.section} aria-labelledby="services-title">
       <div className={`${s.side} on-dark spec`}>
-        <Label n="02" title={sv.label} tone="dark" />
+        <Label n="04" title={sv.label} tone="dark" />
         <div className={s.sideBody}>
           <h2 id="services-title" className={`${s.heading} reveal-mask`}>
-            {sv.heading}
+            {accent(sv.heading)}
           </h2>
           <div className={s.sideText}>
             <p className={s.intro}>{sv.intro}</p>
@@ -32,7 +33,7 @@ export function Services() {
           const Mock = mocks[item.slug] ?? AiMock;
           return (
             <li key={item.slug}>
-              <Link href={`/services/${item.slug}`} className={s.card}>
+              <Link href={`/services/${item.slug}`} className={s.card} data-slug={item.slug}>
                 {/* Illustrative visual on a dark stage (stays dark in both themes). */}
                 <div className={`${s.visual} on-dark`} aria-hidden="true">
                   <Mock />

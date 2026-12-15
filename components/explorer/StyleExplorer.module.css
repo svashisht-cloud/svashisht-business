@@ -1,0 +1,405 @@
+/* Section 02: controls on the left, the live mockup on a dark stage on the right. */
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 12px;
+  border-radius: var(--r-panel);
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+}
+.heading {
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.intro {
+  font-size: 17px;
+  color: var(--muted-1);
+  max-width: 460px;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.groupLabel {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+}
+
+/* Creator type: pill buttons with an icon */
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--chip-line);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: 500 15px var(--sans);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.type svg {
+  width: 16px;
+  height: 16px;
+}
+.type:hover {
+  border-color: var(--ink);
+}
+.type[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--warm-grad);
+  color: var(--on-warm);
+}
+
+/* Style: segmented control, each label previewing its own look */
+.styles {
+  align-self: flex-start;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--chip-line);
+  border-radius: 26px;
+}
+.style {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted-1);
+  font: 500 15px var(--sans);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.style[data-style="bold"] {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.style[data-style="editorial"] {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+}
+.style[data-style="neon"] {
+  font-family: var(--display);
+  font-weight: 600;
+  color: #b98bff;
+  text-shadow: 0 0 10px rgba(185, 139, 255, 0.7);
+}
+.style[data-style="playful"] {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--warm-text);
+}
+.style[data-style="brutalist"] {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.style:hover {
+  color: var(--ink);
+}
+.style[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--panel);
+}
+.type:focus-visible,
+.style:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+.styleText {
+  font-size: 15px;
+  color: var(--muted-2);
+}
+
+/* What the site does: numbered buttons matching the pins on the mockup,
+   and one line describing the active one. On the dark stage. */
+.features {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pinList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pinBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px 0 5px;
+  border: 1px solid var(--line-dark-2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted-dark-4);
+  font: 500 14px var(--sans);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pinBtn .pinN {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pinBtn:hover {
+  color: #fff;
+  border-color: var(--muted-dark-2);
+}
+.pinBtn[aria-pressed="true"] {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.pinBtn[aria-pressed="true"] .pinN {
+  background: linear-gradient(120deg, #ff7a59, #ff4fa0 55%, #b27bff);
+}
+.pinBtn:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 2px;
+}
+.featFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  min-height: 32px;
+}
+.caption {
+  flex: 1 1 280px;
+  font-size: 14px;
+  color: var(--muted-dark-4);
+  animation: featIn 0.35s ease both;
+}
+.hint {
+  color: var(--muted-dark-1);
+  animation: none;
+}
+.hintTap {
+  display: none;
+}
+@media (hover: none) {
+  .hintHover {
+    display: none;
+  }
+  .hintTap {
+    display: inline;
+  }
+}
+@keyframes featIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.real {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+.real:hover {
+  color: var(--warm-text);
+}
+.realBadge {
+  flex: none;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--warm-bg);
+  color: var(--warm-text);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Dark stage behind the mockup; its glow takes the creator type's colour. */
+.stage {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(18px, 3.5vw, 48px);
+  border-radius: var(--r-panel);
+  background: var(--darker);
+  --g: #f0745a;
+}
+.stage[data-type="youtuber"] {
+  --g: #ff3b30;
+}
+.stage[data-type="podcaster"] {
+  --g: #8b5cf6;
+}
+.stage[data-type="artist"] {
+  --g: #e0a10b;
+}
+.stage[data-type="streamer"] {
+  --g: #9146ff;
+}
+.stage[data-type="videographer"] {
+  --g: #e0884a;
+}
+.stage[data-type="fitness"] {
+  --g: #10b981;
+}
+.stage[data-type="realtor"] {
+  --g: #2b8fb3;
+}
+.glow {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 30% 80%, color-mix(in srgb, var(--g) 55%, transparent), transparent 70%),
+    radial-gradient(35% 30% at 80% 20%, rgba(178, 123, 255, 0.35), transparent 70%);
+  transition: background 0.6s ease;
+}
+.mock {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.note {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-4);
+}
+
+/* Stacked: the mockup comes right after the pickers, so a tap shows its effect. */
+@media (max-width: 1099px) {
+  .section {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .controls {
+    padding: 32px 22px;
+  }
+
+  .type {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .style {
+    padding: 0 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caption {
+    animation: none;
+  }
+}
+/* Fills the window on desktop like the other full-screen sections; the left
+   panel's top clears the floating navbar at the snap point. */
+@media (min-width: 900px) and (min-height: 560px) {
+  .section {
+    min-height: calc(100svh - 24px);
+  }
+  .controls {
+    justify-content: center;
+    gap: clamp(12px, 2.1vh, 20px);
+    padding-top: calc(var(--header-h) + 16px);
+    padding-bottom: clamp(24px, 4vh, 48px);
+  }
+  .heading {
+    font-size: clamp(38px, min(4.4vw, 8.5vh), 64px);
+  }
+  .intro {
+    font-size: clamp(15px, 2.4vh, 17px);
+  }
+  .type {
+    min-height: clamp(36px, 5.4vh, 44px);
+  }
+  .style {
+    min-height: clamp(32px, 5vh, 40px);
+  }
+  /* The stage fits the window: the mockup is sized by the height left over
+     after the navbar clearance, the note and the features row. */
+  .stage {
+    gap: 12px;
+    padding-top: calc(var(--header-h) + 16px);
+    padding-bottom: 24px;
+  }
+  .mock {
+    max-width: min(820px, calc((100svh - 335px) * 1.33));
+  }
+}
+@media (min-width: 1100px) and (min-height: 560px) and (max-height: 760px) {
+  /* Short windows: tighter pickers, so the left column fits on screen. */
+  .controls {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+  .types {
+    gap: 6px;
+  }
+  .type {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .pinBtn {
+    min-height: 32px;
+    font-size: 13px;
+  }
+  .pinBtn .pinN {
+    width: 22px;
+    height: 22px;
+  }
+}

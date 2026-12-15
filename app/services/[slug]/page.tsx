@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { bookingHref, linkProps, site } from "@/content/site";
+import { site } from "@/content/site";
 import { getServicePage, servicePages } from "@/content/servicePages";
 import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
+import { AiAssistantMock, AiDashboardMock } from "@/components/services/AiAppMocks";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
 import cs from "../../work/[slug]/page.module.css";
 import s from "./page.module.css";
@@ -46,7 +46,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const next = site.services.items[(index + 1) % site.services.items.length];
   const steps = site.process.steps;
   const works = site.work.items;
-  // Services without images can show a live site instead (e.g. Websites).
+  // Websites shows a live site; AI shows mockups of the apps.
   const Preview = "preview" in item ? diagrams[item.preview as DiagramKey] : undefined;
 
   return (
@@ -55,6 +55,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <header className={`${cs.panel} ${cs.head} spec`}>
           <nav aria-label="Breadcrumb" className={cs.barLinks}>
             <Link href="/#services">← All services</Link>
+            <Link href={`/services/${next.slug}`} className={cs.nextLink}>
+              Next: {next.label} <span aria-hidden="true">→</span>
+            </Link>
           </nav>
           <div className={`${cs.headBody} reveal`}>
             <Label n={pad2(index + 1)} title={`Service · ${item.label}`} />
@@ -63,27 +66,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </header>
 
-        {item.images.length === 0 && Preview && (
+        {Preview && (
           <section className={s.preview} aria-label="Example site">
             <Preview tag={item.label} />
           </section>
         )}
 
-        {item.images.length > 0 && (
-        <section className={`${s.images} ${item.images.length > 1 ? s.pair : ""}`} aria-label="Illustrations">
-          {item.images.map((img, i) => (
-            <Image
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              width={1400}
-              height={1050}
-              sizes="(max-width: 900px) 100vw, 60vw"
-              priority={i === 0}
-              className={s.img}
-            />
-          ))}
-        </section>
+        {"mockups" in item && (
+          <section className={s.mockups} aria-label="What the software looks like">
+            <div className={s.mockGrid}>
+              <AiDashboardMock />
+              <AiAssistantMock />
+            </div>
+            <p className={s.mockNote}>Illustrative · made-up data</p>
+          </section>
         )}
 
         <article className={`${cs.panel} ${cs.body} spec`}>
@@ -148,19 +144,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Row>
         </article>
 
-        <section className={`${cs.cta} on-dark spec`} aria-labelledby="cta-title">
-          <h2 id="cta-title" className={`${cs.ctaTitle} reveal`}>
-            {site.contact.heading}
-          </h2>
-          <a {...linkProps(bookingHref())} className={cs.ctaButton}>
-            {site.hero.cta} <span aria-hidden="true">↗</span>
-          </a>
-        </section>
-
-        <Link href={`/services/${next.slug}`} className={`${cs.panel} ${cs.next} spec`}>
-          <span className={cs.nextLabel}>Next service →</span>
-          <span className={cs.nextTitle}>{next.title}</span>
-        </Link>
       </main>
       <Footer />
     </div>

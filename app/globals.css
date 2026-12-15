@@ -41,8 +41,8 @@
   /* Radius */
   --r-panel: 28px;
   /* Navbar height: tall at the top of the page, compact once scrolled */
-  --header-h-top: 96px;
-  --header-h: 64px;
+  --header-h-top: 76px;
+  --header-h: 60px;
   --r-card: 20px;
   --r-console: 18px;
   --r-btn: 12px;
@@ -56,7 +56,18 @@
   --display: var(--font-space-grotesk), var(--sans);
   --brand: var(--font-sora), var(--sans);
   --mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: var(--font-instrument-serif), Georgia, serif;
   --focus: var(--deep);
+
+  /* Warm creator palette (coral → pink → violet). Periwinkle stays the brand
+     accent; warm marks creator-facing things and the accent word in headings. */
+  --warm-1: #ff8a5c;
+  --warm-2: #ff5fa2;
+  --warm-3: #b27bff;
+  --warm-text: #ff8fb8; /* solid warm text, AA on dark surfaces */
+  --warm-bg: rgba(255, 95, 162, 0.1);
+  --warm-grad: linear-gradient(100deg, var(--warm-1), var(--warm-2) 52%, var(--warm-3));
+  --on-warm: #0b0b0d; /* text on the warm gradient (AA) */
 }
 
 /* Light theme (toggle). Restores the original Direction D palette: light
@@ -82,6 +93,13 @@
   --muted-3: #6b6b74;
   --deep: #3947b3;
   --error: #b42318;
+  /* Warm palette, darkened for AA on light panels */
+  --warm-1: #c9431a;
+  --warm-2: #c2185b;
+  --warm-3: #6d3ad1;
+  --warm-text: #b0175a;
+  --warm-bg: rgba(194, 24, 91, 0.08);
+  --on-warm: #ffffff;
 }
 
 @media (max-width: 720px) {
@@ -188,8 +206,8 @@ section[id] {
 }
 @media (max-width: 720px) {
   :root {
-    --header-h-top: 72px;
-    --header-h: 60px;
+    --header-h-top: 64px;
+    --header-h: 56px;
   }
 }
 @media (min-width: 900px) and (min-height: 560px) {
@@ -346,4 +364,28 @@ section[id] {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Always-dark panels keep the bright warm palette in both themes. */
+.on-dark {
+  --on-warm: #0b0b0d;
+  --warm-1: #ff8a5c;
+  --warm-2: #ff5fa2;
+  --warm-3: #b27bff;
+  --warm-text: #ff8fb8;
+  --warm-bg: rgba(255, 95, 162, 0.1);
+}
+
+/* The one expressive word in a heading: serif italic in the warm gradient. */
+.accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: -0.015em;
+  padding-right: 0.06em; /* italic overhang */
+  background: var(--warm-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

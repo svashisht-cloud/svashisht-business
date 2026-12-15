@@ -6,6 +6,7 @@ import { getCaseStudy } from "@/content/caseStudies";
 import { diagrams, type DiagramKey } from "./work/diagrams";
 import sp from "./Split.module.css";
 import s from "./Work.module.css";
+import { accent } from "./Accent";
 
 export function Work() {
   const w = site.work;
@@ -13,12 +14,12 @@ export function Work() {
     <section id="work" className={sp.row} aria-labelledby="work-title">
       <div className={`${sp.pin} ${s.pin} spec`}>
         <div className={sp.pinTop}>
-          <Label n="03" title={w.label} />
+          <Label n="05" title={w.label} />
           <StepCounter trackId="work-track" total={w.items.length} className={`${sp.counter} ${s.counter}`} />
         </div>
         <div className={sp.pinBody}>
           <h2 id="work-title" className={`${s.heading} reveal-mask`}>
-            {w.heading}
+            {accent(w.heading)}
           </h2>
         </div>
       </div>

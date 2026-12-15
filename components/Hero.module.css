@@ -83,6 +83,71 @@
   background: var(--btn-hover);
 }
 
+/* Two doors: a switch at the top of the visual panel, choosing what it shows. */
+.doors {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0;
+  padding: 4px;
+  border: 1px solid var(--line-dark-2);
+  border-radius: 999px;
+  background: rgba(12, 12, 15, 0.72);
+  backdrop-filter: blur(8px);
+}
+.door {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted-dark-4);
+  white-space: nowrap;
+  cursor: pointer;
+  align-items: center;
+  transition: background 0.25s, color 0.25s;
+}
+.door:hover {
+  color: #fff;
+}
+.door:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 2px;
+}
+.doorWho {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+.doorWhat {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* Selected: periwinkle for AI, the warm gradient for creators. */
+.doorOn,
+.doorOn:hover {
+  background: var(--glow);
+  color: #fff;
+}
+.door[data-door="websites"].doorOn {
+  background: var(--warm-grad);
+  color: var(--on-warm);
+}
+.doorOn .doorWho {
+  opacity: 0.85;
+}
+
 /* Bottom strip of the intro panel: three figures. */
 .proof {
   padding-top: 24px;
@@ -159,6 +224,9 @@
 .visual {
   flex: 1 1 520px;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   position: relative;
   overflow: hidden;
   background: var(--darker);
@@ -172,6 +240,43 @@
   border-radius: 999px;
   background: radial-gradient(closest-side, var(--glow), transparent);
   pointer-events: none;
+}
+/* Periwinkle glow for AI; a warm sunset glow crossfades in for creators. */
+.glow {
+  transition: opacity 0.9s ease;
+}
+.warm {
+  background: radial-gradient(closest-side, #ff5fa2, transparent);
+  opacity: 0 !important;
+}
+.warmB {
+  background: radial-gradient(closest-side, #ff8a5c, transparent);
+}
+.visual[data-door="websites"] .glow:not(.warm) {
+  opacity: 0;
+}
+/* Larger than the periwinkle glows so the colour shows around the live site. */
+.warm {
+  width: 820px;
+  height: 460px;
+  left: -160px;
+  top: 52%;
+}
+.warmB {
+  width: 620px;
+  height: 340px;
+  left: auto;
+  right: -140px;
+  top: -6%;
+}
+.visual[data-door="websites"] .warm {
+  opacity: 0.95 !important;
+}
+.visual[data-door="websites"] .warmB {
+  opacity: 0.8 !important;
+}
+.visual[data-door="websites"] .cursorGlow {
+  background: radial-gradient(closest-side, rgba(255, 95, 162, 0.5), transparent);
 }
 .glowA {
   width: 520px;
@@ -196,12 +301,15 @@
 .visualInner {
   position: relative;
   z-index: 1;
-  height: 100%;
-  padding: clamp(20px, 3vw, 40px);
+  padding: 14px clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 18px;
+}
+
+.visualInner[hidden] {
+  display: none;
 }
 
 .hint {
@@ -280,6 +388,22 @@
   }
   .sub {
     font-size: 17px;
+  }
+  .doors {
+    align-self: stretch;
+    margin: 16px 16px 0;
+  }
+  .door {
+    flex-direction: column;
+    gap: 0;
+    min-height: 48px;
+    padding: 4px 10px;
+  }
+  .doorWho {
+    font-size: 10px;
+  }
+  .doorWhat {
+    font-size: 15px;
   }
   .hint {
     border-radius: 12px;

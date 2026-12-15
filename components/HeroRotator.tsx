@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { site } from "@/content/site";
+import { accent } from "./Accent";
+import { CreatorChip } from "./CreatorChip";
 import s from "./HeroRotator.module.css";
 
-const INTERVAL = 5000;
+const TOKEN = "{creators}";
+
+const INTERVAL = 15000;
 
 type Slide = { headline: string; subline: string };
 
@@ -24,7 +29,8 @@ export function HeroRotator({
   titleClass: string;
   subClass: string;
 }) {
-  const [active, setActive] = useState(0);
+  // `prev` is the slide leaving: it exits to the left while the next comes in from the right.
+  const [{ active, prev }, setState] = useState({ active: 0, prev: -1 });
   const n = slides.length;
 
   useEffect(() => {
@@ -35,10 +41,10 @@ export function HeroRotator({
     const start = () => {
       stop();
       if (mq.matches || document.hidden) return;
-      timer = window.setInterval(() => setActive((i) => (i + 1) % n), INTERVAL);
+      timer = window.setInterval(() => setState((st) => ({ active: (st.active + 1) % n, prev: st.active })), INTERVAL);
     };
     const onMotion = () => {
-      if (mq.matches) setActive(0);
+      if (mq.matches) setState({ active: 0, prev: -1 });
       start();
     };
     start();
@@ -51,7 +57,18 @@ export function HeroRotator({
     };
   }, [n]);
 
-  const cls = (i: number) => `${s.line} ${i === active ? s.on : ""} ${i < active ? s.past : ""}`;
+  const cls = (i: number) => `${s.line} ${i === active ? s.on : ""} ${i === prev ? s.past : ""}`;
+  const headline = (text: string, i: number) => {
+    if (!text.includes(TOKEN)) return accent(text);
+    const [before, after] = text.split(TOKEN);
+    return (
+      <>
+        {accent(before)}
+        <CreatorChip kinds={site.hero.creatorKinds} running={i === active} />
+        {after}
+      </>
+    );
+  };
   // Only the first slide is exposed to assistive tech (no live announcements).
   const hidden = (i: number) => (i === 0 ? undefined : true);
 
@@ -60,7 +77,7 @@ export function HeroRotator({
       <h1 id={titleId} className={`${titleClass} ${s.stack}`}>
         {slides.map((sl, i) => (
           <span key={sl.headline} className={cls(i)} aria-hidden={hidden(i)}>
-            {sl.headline}
+            {headline(sl.headline, i)}
           </span>
         ))}
       </h1>

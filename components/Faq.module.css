@@ -98,3 +98,128 @@
     padding: 0 0 24px;
   }
 }
+
+/* Two groups: for businesses, for creators. */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.groupTitle {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+}
+.groupTitle.warm {
+  color: var(--warm-text);
+}
+.groupTitle.warm::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 99px;
+  background: var(--warm-grad);
+  vertical-align: 0.1em;
+}
+
+/* Home FAQ: audience tabs, a short list, and a link to /faq. */
+.tabsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tabs {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--chip-line);
+  border-radius: 999px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted-1);
+  font: 500 15px var(--sans);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tabOn {
+  background: var(--ink);
+  color: var(--panel);
+}
+.tabOn:hover {
+  color: var(--panel);
+}
+.tab[data-warm].tabOn,
+.tab[data-warm].tabOn:hover {
+  background: var(--warm-grad);
+  color: var(--on-warm);
+}
+.tabCount {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.7;
+}
+.tab:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+.fade {
+  animation: faqIn 0.35s ease both;
+}
+@keyframes faqIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade {
+    animation: none;
+  }
+}
+.all {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--chip-line);
+  border-radius: var(--r-btn);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: border-color 0.2s, background 0.2s;
+}
+.all:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--edge);
+}
+.allCount {
+  color: var(--muted-2);
+}

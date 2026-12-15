@@ -1,11 +1,32 @@
-.images {
+/* AI: HTML/CSS mockups of the apps, on a dark stage with a periwinkle glow. */
+.mockups {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  padding: clamp(16px, 3.5vw, 48px);
+  background:
+    radial-gradient(60% 70% at 20% 0%, rgba(81, 97, 210, 0.4), transparent 70%),
+    radial-gradient(50% 60% at 100% 100%, rgba(81, 97, 210, 0.25), transparent 70%),
+    var(--darker);
+}
+.mockGrid {
+  max-width: 1240px;
+  margin: 0 auto;
   display: grid;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: stretch;
 }
-.pair {
-  grid-template-columns: 1.4fr 1fr;
+.mockNote {
+  max-width: 1240px;
+  margin: 16px auto 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-4);
 }
-/* Live example site in place of images (Websites) */
+/* Live example site (Websites) */
 .preview {
   border-radius: var(--r-panel);
   background: var(--dark);
@@ -14,14 +35,6 @@
 .preview > * {
   max-width: 1100px;
   margin: 0 auto;
-}
-.img {
-  width: 100%;
-  height: clamp(300px, 46vw, 640px);
-  object-fit: cover;
-  border-radius: var(--r-panel);
-  border: 1px solid var(--line-dark);
-  background: var(--dark);
 }
 .n {
   flex: none;
@@ -103,12 +116,8 @@
 .steps p {
   font-size: 16px;
 }
-@media (max-width: 900px) {
-  .pair {
+@media (max-width: 1000px) {
+  .mockGrid {
     grid-template-columns: 1fr;
-  }
-  .img {
-    height: auto;
-    aspect-ratio: 4 / 3;
   }
 }

@@ -1,13 +1,48 @@
 .pin {
   flex-basis: 600px; /* wider than the shared 420px pin, matches Services */
   color: var(--ink-on-dark);
-  background-color: var(--darker);
-  /* Dark gradient keeps the label (top) and heading + intro (bottom) readable */
-  background-image:
-    linear-gradient(180deg, rgba(12, 12, 15, 0.7) 0%, rgba(12, 12, 15, 0.15) 30%, rgba(12, 12, 15, 0.25) 55%, rgba(12, 12, 15, 0.92) 100%),
-    url("/process-satellite.webp");
-  background-size: cover;
-  background-position: center;
+  background-color: #0c0c10;
+  isolation: isolate;
+}
+/* Content sits above the gradient layers. */
+.pin > :not(.cool, .warm, .grain) {
+  position: relative;
+  z-index: 1;
+}
+.cool,
+.warm,
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Step 01: periwinkle night sky. */
+.cool {
+  background:
+    radial-gradient(70% 55% at 85% 10%, rgba(81, 97, 210, 0.75), transparent 70%),
+    radial-gradient(60% 50% at 10% 60%, rgba(91, 60, 200, 0.45), transparent 70%),
+    linear-gradient(180deg, rgba(12, 12, 16, 0) 45%, rgba(12, 12, 16, 0.9) 100%);
+}
+/* Step 06: warm sunset. Fades in with --progress (set by StepCounter). */
+.warm {
+  opacity: var(--progress, 0);
+  transition: opacity 0.9s ease;
+  background:
+    radial-gradient(70% 55% at 85% 10%, rgba(178, 123, 255, 0.6), transparent 70%),
+    radial-gradient(75% 60% at 15% 65%, rgba(255, 95, 162, 0.55), transparent 70%),
+    radial-gradient(60% 45% at 70% 95%, rgba(255, 138, 92, 0.5), transparent 70%),
+    linear-gradient(180deg, rgba(12, 12, 16, 0) 45%, rgba(12, 12, 16, 0.85) 100%);
+}
+/* Fine film grain so the gradient doesn't look flat. */
+.grain {
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  .warm {
+    transition: none;
+  }
 }
 .counter {
   color: var(--muted-dark-2);
@@ -52,12 +87,137 @@
   max-width: 560px;
 }
 
-/* Phones: the panel is short and the satellite sits behind the intro, so a
-   darker scrim keeps the heading and intro readable. */
-@media (max-width: 899px) {
-  .pin {
-    background-image:
-      linear-gradient(180deg, rgba(12, 12, 15, 0.78) 0%, rgba(12, 12, 15, 0.55) 40%, rgba(12, 12, 15, 0.92) 75%, rgba(12, 12, 15, 0.97) 100%),
-      url("/process-satellite.webp");
+/* A glowing path through the step numbers, cool at step 01, warm at step 06. */
+/* (Drawn as a background: .spec already uses ::before/::after for its ticks.) */
+.track {
+  --path: linear-gradient(180deg, rgba(154, 168, 255, 0.6), rgba(178, 123, 255, 0.6) 45%, rgba(255, 95, 162, 0.6) 75%, rgba(255, 138, 92, 0.6));
+  background:
+    var(--path) no-repeat 23px 64px / 2px calc(100% - 128px),
+    var(--card-dark);
+}
+.step .n {
+  position: relative;
+  color: color-mix(in oklab, #9aa8ff, #ff8fb8 calc(var(--t, 0) * 100%));
+}
+.step .n::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 99px;
+  background: currentColor;
+  box-shadow: 0 0 0 4px var(--card-dark), 0 0 14px currentColor;
+}
+@media (max-width: 720px) {
+  .track {
+    background:
+      var(--path) no-repeat 10px 48px / 2px calc(100% - 96px),
+      var(--card-dark);
+  }
+  .step .n::before {
+    left: -17px;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+  }
+}
+
+/* Timeline in the pinned panel: one dot per step on a line that fills as the
+   steps scroll by. --progress (0 → 1) comes from StepCounter. */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+  max-width: 460px;
+}
+.tlLabel,
+.tlNote {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-1);
+}
+.tlNote {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.tl {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+/* Track and fill run through the dot centres (half a column in from each end). */
+.tl::before,
+.tl::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(50% / var(--n));
+  height: 2px;
+  border-radius: 2px;
+}
+.tl::before {
+  right: calc(50% / var(--n));
+  background: rgba(255, 255, 255, 0.14);
+}
+.tl::after {
+  width: calc((100% - 100% / var(--n)) * var(--progress, 0));
+  background: linear-gradient(90deg, #9aa8ff, #b27bff 45%, #ff5fa2 75%, #ff8a5c);
+  background-size: calc(100% / max(var(--progress, 0), 0.001)) 100%;
+  transition: width 0.6s ease;
+}
+.tl li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  /* lit once progress reaches this step */
+  --lit: clamp(0, calc((var(--progress, 0) * (var(--n) - 1) - var(--i) + 1) * 100), 1);
+}
+.tlDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: color-mix(in oklab, #9aa8ff, #ff8fb8 calc(var(--i) / (var(--n) - 1) * 100%));
+  box-shadow: 0 0 0 3px #0c0c10;
+  opacity: calc(0.3 + var(--lit) * 0.7);
+  transform: scale(calc(0.8 + var(--lit) * 0.2));
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.tlWhen {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink-on-dark);
+  opacity: calc(0.45 + var(--lit) * 0.55);
+  transition: opacity 0.4s ease;
+}
+.when {
+  color: var(--muted-dark-1);
+}
+@media (max-width: 720px) {
+  .tlWhen {
+    font-size: 10px;
+    letter-spacing: -0.01em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl::after,
+  .tlDot,
+  .tlWhen {
+    transition: none;
   }
 }
