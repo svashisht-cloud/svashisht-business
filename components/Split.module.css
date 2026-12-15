@@ -75,12 +75,12 @@
      panel stays sticky whatever order the stylesheets load in. */
   .row .pin {
     position: sticky;
-    top: 12px;
+    top: calc(var(--header-h) + 12px);
     align-self: flex-start;
-    height: calc(100svh - 24px);
+    height: calc(100svh - var(--header-h) - 24px);
   }
   .item:not(.itemCompact) {
-    min-height: calc(100svh - 24px);
+    min-height: calc(100svh - var(--header-h) - 24px);
   }
   .counter {
     display: inline;

@@ -94,14 +94,14 @@
 }
 .ai {
   border-color: var(--glow);
-  box-shadow: 0 0 40px rgba(31, 175, 122, 0.25);
+  box-shadow: 0 0 40px rgba(81, 97, 210, 0.25);
   align-items: flex-start;
 }
 .spark {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: rgba(31, 175, 122, 0.15);
+  background: rgba(81, 97, 210, 0.15);
   color: var(--light);
   display: inline-flex;
   align-items: center;

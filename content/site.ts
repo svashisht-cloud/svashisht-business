@@ -15,7 +15,7 @@ export const links = {
   github: "https://github.com/svashisht-cloud",
   // International format, digits only.
   whatsappNumber: "14134099810",
-  whatsappMessage: "Hi Shubh, I'd like to talk about a project.", // DRAFT
+  whatsappMessage: "Hi Forte, I'd like to talk about a project.", // DRAFT
 };
 
 /** Booking link that works from any page (falls back to the home contact form). */
@@ -34,51 +34,42 @@ export function linkProps(href: string) {
 }
 
 export const site = {
-  name: "Shubh Vashisht",
+  name: "Forte",
+  // DRAFT: shown at the top of the menu drawer. Update it as your calendar changes.
+  availability: "Taking new projects for January",
 
   seo: {
     // DRAFT: page title.
-    title: "Shubh Vashisht · AI features, dashboards and MVPs",
+    title: "Forte · AI features, dashboards and MVPs",
     // Matches the hero subline.
     description:
       "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
   },
 
-  // DRAFT
-  nav: [
-    { n: "01", label: "Services", href: "#services" },
-    { n: "02", label: "Stack", href: "#stack" },
-    { n: "03", label: "Work", href: "#work" },
-    { n: "04", label: "Process", href: "#process" },
-    { n: "05", label: "Contact", href: "#contact" },
-  ],
-
   hero: {
-    eyebrow: "AI features · Dashboards · MVPs", // DRAFT
+    eyebrow: "AI features · Dashboards · MVPs · Websites", // DRAFT
     headline: "Software that moves your business forward.",
     subline:
       "Purpose-built technology that reduces complexity, improves efficiency and creates new opportunities.",
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
-    secondaryCta: { label: "Explore services", href: "#services" }, // DRAFT
+    secondaryCta: { label: "See the work", href: "#work" }, // DRAFT
     figLabel: "Fig. 01 — Operations, live", // DRAFT
     // DRAFT: illustrative, made-up status chips. Each links to the matching
     // service or case study; `detail` shows when the chip is hovered.
     chips: [
-      { text: "Low stock · Location B", tone: "amber", pos: { top: "4%", right: "8%" }, detail: "Alerts before you run out", href: "/services/dashboards" },
-      { text: "Dashboard synced · 2s ago", tone: "green", pos: { top: "24%", left: "6%" }, detail: "Live data from the tools you already use", href: "/work/yard-inventory" },
-      { text: "AI summary ready", tone: "light", pos: { top: "44%", right: "14%" }, detail: "Daily AI briefs on your operations", href: "/services/ai" },
-      { text: "New order · #1042", tone: "green", pos: { top: "64%", left: "10%" }, detail: "Orders routed with no manual steps", href: "/services/automation" },
-      { text: "Weekly report sent", tone: "light", pos: { top: "84%", right: "4%" }, detail: "Reports that send themselves", href: "/services/automation" },
+      { text: "Low stock · Location B", tone: "amber", pos: { top: "10%", right: "8%" }, detail: "Alerts before you run out", href: "/services/dashboards" },
+      { text: "AI summary ready", tone: "light", pos: { top: "42%", left: "8%" }, detail: "Daily AI briefs on your operations", href: "/services/ai" },
+      { text: "New order · #1042", tone: "green", pos: { top: "74%", right: "12%" }, detail: "Orders routed with no manual steps", href: "/services/automation" },
     ] as { text: string; tone: Tone; pos: Record<string, string>; detail: string; href: string }[],
   },
 
   howIWork: {
-    label: "How I work",
+    label: "How we work",
     // LOCKED (decision 1: option B).
     quote: "Software that still works on day 100, not just on demo day.",
     // DRAFT
     support:
-      "At Outrider I shipped tools that dispatchers relied on at live customer yards. That's the bar for everything I build for you.",
+      "Our team has shipped tools that dispatchers relied on at live customer yards. That's the bar for everything we build for you.",
     // DRAFT: illustrative interactive demo, made-up data. One story runs
     // through all three scenes: a low-stock item, a refund on that item, and
     // the automation the refund sets off.
@@ -132,12 +123,12 @@ export const site = {
 
   services: {
     label: "Services",
-    heading: "Four things, done properly.", // DRAFT (was "Three things…")
+    heading: "Six things, done properly.", // DRAFT (was "Four things…")
     intro: "Every project is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
-    deliverLabel: "What I deliver", // DRAFT
+    deliverLabel: "What we deliver", // DRAFT
     // Labels, titles, descriptions and bullets: your copy (LOCKED), with two
-    // approved edits (ownership bullet, "I" voice). rows/output/explore: DRAFT.
+    // approved edits (ownership bullet, "we" voice). rows/output/explore: DRAFT.
     items: [
       {
         n: "001.",
@@ -231,7 +222,7 @@ export const site = {
         output: "A working product real customers can use",
         explore: "Explore product development",
         title: "MVPs & custom software",
-        desc: "Turn your idea into a working product that real customers can use. From initial design to deployment, I take care of the engineering while you focus on building your business.",
+        desc: "Turn your idea into a working product that real customers can use. From initial design to deployment, we take care of the engineering while you focus on building your business.",
         bullets: [
           "End-to-end development of SaaS platforms and web applications.",
           "Intuitive, responsive and thoughtfully designed user experiences.",
@@ -239,31 +230,59 @@ export const site = {
           "Deployment, documentation and a walkthrough handoff.",
         ],
       },
-    ],
-  },
-
-  // LOCKED: list, heading and intro approved.
-  stack: {
-    label: "Stack",
-    heading: "Tools I build with.",
-    intro:
-      "Well-supported, widely used tools, picked to fit your project and easy for your team to keep running after handoff.",
-    // Expanded from your resume.
-    groups: [
-      { name: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "HTML", "CSS", "Three.js"] },
-      { name: "Backend", items: ["Node.js", "Python", "Go", "C++", "REST APIs", "gRPC", "WebSockets", "Kafka"] },
-      { name: "Databases", items: ["PostgreSQL", "pgvector", "Supabase", "Redis"] },
-      { name: "Cloud & infra", items: ["AWS", "Azure", "Vercel", "Docker", "Kubernetes", "Terraform"] },
-      { name: "AI & LLMs", items: ["OpenAI", "Claude", "RAG pipelines", "AI agents", "YOLO", "OCR"] },
-      { name: "Robotics / Ops", items: ["ROS", "Foxglove", "RViz", "LiDAR point clouds", "Grafana", "Linux"] },
-      { name: "Testing & tooling", items: ["Vitest", "Jest", "pytest", "Playwright", "Zod", "Bazel", "CI/CD"] },
+      // DRAFT: new service. Images TODO (screenshots of the photographer site, with permission).
+      {
+        n: "005.",
+        label: "Content Portfolios",
+        slug: "portfolios",
+        images: [] as { src: string; alt: string }[],
+        rows: [
+          "Fast, full-bleed galleries",
+          "A site you can update yourself",
+          "Inquiry and booking forms",
+          "SEO and social share previews",
+        ],
+        output: "A portfolio that books clients, on a site you own",
+        explore: "Explore content portfolios",
+        title: "Portfolio sites for creators",
+        desc: "Show your work the way it deserves to be seen. Fast, beautiful portfolio sites for photographers, videographers and content creators, built to turn visitors into bookings.",
+        bullets: [
+          "Full-bleed galleries with optimized images that load fast and stay sharp.",
+          "A site you can update yourself: add shoots, projects and pricing without a developer.",
+          "Inquiry and booking forms that land in your inbox, not your DMs.",
+          "Search-friendly pages and polished previews when your links are shared.",
+        ],
+      },
+      // DRAFT: new service. Images TODO (mockup of a listings site).
+      {
+        n: "006.",
+        label: "Real Estate Websites",
+        slug: "real-estate",
+        images: [] as { src: string; alt: string }[],
+        rows: [
+          "Listing search and property pages",
+          "Leads routed to you in seconds",
+          "Neighborhood pages that rank",
+          "Listing performance dashboards",
+        ],
+        output: "A listings site that turns visitors into showings",
+        explore: "Explore real estate websites",
+        title: "Websites that sell property",
+        desc: "Turn your website into your best agent. Fast listing search, property pages buyers want to share, and every inquiry routed to you in seconds.",
+        bullets: [
+          "Listing search with maps and filters, connected to your IDX feed or managed in-house.",
+          "Property pages with galleries, floor plans and virtual tours.",
+          "Showing requests, home-valuation forms and listing alerts, routed to your CRM or phone.",
+          "Neighborhood pages and listing dashboards that show what's working.",
+        ],
+      },
     ],
   },
 
   work: {
     label: "Selected work",
     heading: "Real systems, real users.", // DRAFT
-    whatsappLabel: "Text me on WhatsApp", // DRAFT
+    whatsappLabel: "Text us on WhatsApp", // DRAFT
     caseLink: "Read the case study", // DRAFT
     // Diagrams are illustrative mockups with made-up data — never real screenshots.
     items: [
@@ -273,6 +292,7 @@ export const site = {
         title: "Forte, an AI resume tailoring SaaS", // DRAFT
         line: "Built solo from idea to launch, with paying customers.", // LOCKED
         slug: "forte",
+        short: "Forte", // menu label
         diagram: "forte",
         // DRAFT, from your resume.
         bullets: [
@@ -287,6 +307,7 @@ export const site = {
         title: "Fleet operations dashboard", // DRAFT
         line: "Used by dispatchers at live customer sites to monitor and control autonomous trucks.", // LOCKED
         slug: "fleet-dashboard",
+        short: "Fleet dashboard", // menu label
         diagram: "fleet",
         // DRAFT, from your resume.
         bullets: [
@@ -301,12 +322,28 @@ export const site = {
         title: "Yard inventory accuracy", // DRAFT
         line: "Improved trailer-spot accuracy, including tricky slanted spots, in production at customer sites.", // LOCKED
         slug: "yard-inventory",
+        short: "Yard inventory", // menu label
         diagram: "yard",
         // DRAFT, from your resume.
         bullets: [
           "Raised slanted-spot accuracy from about 70% to 95–97% at a production customer yard.",
           "Traced the misreads to capture geometry and introduced offset-based capture.",
           "Isolated the remaining errors to the computer-vision model.",
+        ],
+      },
+      // DRAFT, from the live site (mridulpahwa.com).
+      {
+        n: "004 — Mridul Pahwa",
+        tag: "Portfolio",
+        title: "Portfolio site for a wedding and film photographer",
+        line: "A gallery-first site that shows the work and turns visitors into booked calls.",
+        slug: "photographer-portfolio",
+        short: "Mridul Pahwa", // menu label
+        diagram: "portfolio",
+        bullets: [
+          "Built fast category galleries, a filterable projects index and a homepage showreel.",
+          "Replaced Instagram and Pixieset with his own site and a custom dashboard for every project.",
+          "SEO and clear calls to action brought in new clients beyond his followers.",
         ],
       },
     ],
@@ -321,7 +358,7 @@ export const site = {
       {
         n: "Step 01",
         title: "A 30-minute call",
-        text: "Tell me what you need. I'll ask questions, understand your goals, and tell you honestly if I'm the right fit.",
+        text: "Tell us what you need. We'll ask questions, understand your goals, and tell you honestly if we're the right fit.",
       },
       {
         n: "Step 02",
@@ -346,20 +383,9 @@ export const site = {
       {
         n: "Step 06",
         title: "Launch, handoff and support",
-        text: "I'll handle deployment and provide source code, documentation, and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition.",
+        text: "We'll handle deployment and provide source code, documentation, and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition.",
       },
     ],
-  },
-
-  about: {
-    label: "About",
-    heading: "One engineer, start to finish.", // DRAFT
-    // DRAFT
-    paragraphs: [
-      "I spent nearly four years at Outrider building software for autonomous trucks: dashboards, data pipelines and inventory systems. I was on site at customer yards for rollouts, working with dispatchers and fixing issues in person.",
-      "I also built and launched Forte, an AI SaaS product, on my own, from the first line of code to paying customers.",
-    ],
-    photo: { src: "/shubh.jpg", alt: "Portrait of Shubh Vashisht" } as null | { src: string; alt: string }, // alt DRAFT
   },
 
   // Giant closing footer. LOCKED (your choice).
@@ -369,7 +395,6 @@ export const site = {
   },
 
   // Floating call-to-action shown below the hero. LOCKED (your wording).
-  floatingCta: "Book a free call",
 
   faq: {
     label: "FAQ",
@@ -386,7 +411,7 @@ export const site = {
       },
       {
         q: "Which AI models do you use?",
-        a: "OpenAI and Claude models, chosen per task. Where it fits, I build RAG pipelines so answers come from your own data, and AI agents for multi-step work.",
+        a: "OpenAI and Claude models, chosen per task. Where it fits, we build RAG pipelines so answers come from your own data, and AI agents for multi-step work.",
       },
       {
         q: "Can a dashboard pull from the tools we already use (spreadsheets, our database, Shopify…)?",
@@ -394,11 +419,11 @@ export const site = {
       },
       {
         q: "I have an idea but no product yet. Can you build the MVP?",
-        a: "Yes. We agree on the smallest version worth launching, I build it, including sign-up, payments and analytics where you need them, and hand it off with docs. I built Forte this way, solo from idea to launch, with paying customers.",
+        a: "Yes. We agree on the smallest version worth launching, we build it, including sign-up, payments and analytics where you need them, and hand it off with docs. We built Forte Resume this way, from idea to launch, with paying customers.",
       },
       {
         q: "Can you work inside our existing codebase or alongside our team?",
-        a: "Yes. I can pick up an existing codebase and work alongside your team, following your conventions and review process.",
+        a: "Yes. We can pick up an existing codebase and work alongside your team, following your conventions and review process.",
       },
       {
         q: "How is pricing worked out?",
@@ -410,7 +435,7 @@ export const site = {
       },
       {
         q: "Do you sign NDAs?",
-        a: "Yes. I'm happy to sign an NDA before we go into details.",
+        a: "Yes. We're happy to sign an NDA before we go into details.",
       },
       {
         q: "What happens after handoff? Do you offer ongoing support?",
@@ -421,8 +446,8 @@ export const site = {
 
   contact: {
     label: "Contact",
-    heading: "Tell me what you want built.", // DRAFT
-    intro: "Four quick fields. I reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
+    heading: "Tell us what you want built.", // DRAFT
+    intro: "Four quick fields. We reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
     callPrompt: "Prefer to talk first?", // DRAFT
     callLink: "Book a 30-min call", // LOCKED
     fields: {
@@ -435,7 +460,7 @@ export const site = {
     submit: "Send", // DRAFT
     // DRAFT: functional status messages.
     sending: "Sending…",
-    success: "Thanks, your message is in. I'll reply within 24 hours.",
-    error: "Something went wrong sending your message. Please try again, or email me directly.",
+    success: "Thanks, your message is in. We'll reply within 24 hours.",
+    error: "Something went wrong sending your message. Please try again, or email us directly.",
   },
 };

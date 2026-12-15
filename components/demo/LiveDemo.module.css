@@ -1,4 +1,4 @@
-/* Always-light card: the How I work panel is dark in both themes, so a light
+/* Always-light card: the How we work panel is dark in both themes, so a light
    demo contrasts in either. Colours are local to the demo. */
 .demo {
   --d-bg: #f7f7f5;
@@ -8,8 +8,8 @@
   --d-ink: #111114;
   --d-muted: #55555e;
   --d-faint: #8a8a94;
-  --d-accent: #0f3d2e;
-  --d-glow: #1faf7a;
+  --d-accent: #3947b3;
+  --d-glow: #5161d2;
   --d-accent-bg: #e3f4ec;
   --d-warn: #9a4a0a;
   --d-warn-bg: #fdf0e1;
@@ -23,7 +23,7 @@
   overflow: hidden;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 30px 80px -28px rgba(31, 175, 122, 0.45),
+    0 30px 80px -28px rgba(81, 97, 210, 0.45),
     0 18px 40px -20px rgba(0, 0, 0, 0.6);
   font-size: 13px;
   line-height: 1.4;
@@ -488,7 +488,7 @@ button.rowOn:hover {
 }
 @keyframes d-pulse {
   50% {
-    box-shadow: 0 0 0 4px rgba(31, 175, 122, 0.15);
+    box-shadow: 0 0 0 4px rgba(81, 97, 210, 0.15);
   }
 }
 
@@ -514,7 +514,7 @@ button.rowOn:hover {
   color: #f4f4f5;
 }
 .trigger code {
-  color: #6ee7b7;
+  color: #9aa8ff;
 }
 .bolt {
   font-size: 12px;

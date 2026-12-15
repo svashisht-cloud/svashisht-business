@@ -1,0 +1,476 @@
+/* Fixed navbar. Tall at the top of the page, compact once scrolled.
+   The body is padded by --header-h-top (globals.css) so nothing hides under it.
+   Type follows the site: Geist bold, tight tracking for names and links;
+   Geist Mono uppercase for small labels. */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: var(--ink);
+}
+
+.bar {
+  position: relative;
+  height: var(--header-h-top);
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  /* At the top the bar has no surface of its own: the hero starts right under it */
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition:
+    height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    max-width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    padding 0.4s,
+    border-radius 0.4s,
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+/* Once scrolled it becomes a floating capsule */
+.header[data-scrolled] .bar {
+  height: 52px;
+  max-width: min(980px, calc(100% - 24px));
+  transform: translateY(10px);
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--frame) 86%, transparent);
+  border-color: var(--line-light);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+/* While the menu is open the blur would trap the drawer in the bar's layer */
+.header[data-open] .bar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Left: social icons */
+.barSocials {
+  justify-self: start;
+  list-style: none;
+  margin: 0 0 0 -10px;
+  transition: margin 0.4s;
+  padding: 0;
+  display: flex;
+  gap: 2px;
+}
+.barSocials a,
+.socials a {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-2);
+  transition: color 0.2s;
+}
+.barSocials a:hover {
+  color: var(--deep);
+}
+.barSocials svg,
+.socials svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Center: F mark + Forte wordmark */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  font-size: clamp(20px, 2.2vw, 28px);
+  transition: font-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.wordmark:hover {
+  color: inherit;
+}
+/* "forte" in Sora 600, lowercase, as on forteresume.com */
+.wordmarkText {
+  font-family: var(--brand);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+.mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--frame);
+  font-family: var(--brand);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.35s, height 0.35s, border-radius 0.35s, font-size 0.35s;
+}
+.header[data-scrolled] .wordmark {
+  font-size: 17px;
+  gap: 10px;
+}
+.header[data-scrolled] .barSocials a {
+  width: 36px;
+  height: 36px;
+}
+.header[data-scrolled] .barSocials svg {
+  width: 16px;
+  height: 16px;
+}
+.header[data-scrolled] .mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+/* Right: theme toggle + round menu button (kept above the open drawer) */
+.actions {
+  justify-self: end;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toggle {
+  border-color: transparent;
+  color: inherit;
+}
+.menuButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ink);
+  color: var(--frame);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: width 0.35s, height 0.35s, transform 0.2s;
+}
+.menuButton:hover {
+  transform: scale(1.05);
+}
+.header[data-scrolled] .menuButton {
+  width: 40px;
+  height: 40px;
+}
+.header[data-open] .toggle {
+  color: var(--ink-on-dark);
+}
+.header[data-open] .menuButton {
+  background: var(--ink-on-dark);
+  color: var(--dark);
+}
+/* Three-line burger that turns into an × */
+.burger,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s, background 0.2s;
+}
+.burger {
+  position: relative;
+}
+.burger::before,
+.burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.burger::before {
+  top: -6px;
+}
+.burger::after {
+  top: 6px;
+}
+.header[data-open] .burger {
+  background: transparent;
+}
+.header[data-open] .burger::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.header[data-open] .burger::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Dimmed page behind the drawer; click to close */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: rgba(8, 8, 10, 0.6);
+  animation: fade-in 0.3s ease both;
+}
+
+/* Left drawer */
+.menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 3;
+  width: min(560px, 40vw);
+  overflow-y: auto;
+  background: var(--dark);
+  color: var(--ink-on-dark);
+  border-right: 1px solid var(--line-dark);
+  animation: slide-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.menu[hidden] {
+  display: none;
+}
+.menuInner {
+  min-height: 100%;
+  padding: 36px clamp(28px, 4vw, 56px) 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+/* Drawer intro: photo, name and availability */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-right: 64px; /* clear of the close button */
+  border-radius: var(--r-card);
+  border: 1px solid var(--line-dark-2);
+  background: rgba(255, 255, 255, 0.03);
+  animation: item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
+}
+.introName {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.status {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-3);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--light) 60%, transparent);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.links {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2.4vh, 24px);
+}
+.links > li {
+  animation: item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 40ms + 120ms);
+}
+.link {
+  position: relative;
+  display: inline-block;
+  color: var(--ink-on-dark);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transition: color 0.2s;
+}
+.link:hover,
+.link[aria-current="page"] {
+  color: var(--light);
+}
+/* Viewfinder brackets on the current page */
+.link[aria-current="page"]::before,
+.link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--light);
+}
+.link[aria-current="page"]::before {
+  top: -4px;
+  left: -12px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.link[aria-current="page"]::after {
+  bottom: -4px;
+  right: -12px;
+  border-left: 0;
+  border-top: 0;
+}
+
+
+.foot {
+  border-top: 1px solid var(--line-dark-2);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.footLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted-dark-3);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footLink:hover {
+  color: var(--light);
+}
+/* Theme label: says what the button switches to */
+.toDark {
+  display: none;
+}
+:global(:root[data-theme="light"]) .toDark {
+  display: inline;
+}
+:global(:root[data-theme="light"]) .toLight {
+  display: none;
+}
+
+.socials {
+  list-style: none;
+  margin: 0 0 0 -12px;
+  padding: 0;
+  display: flex;
+  gap: 2px;
+}
+.socials a {
+  color: var(--muted-dark-3);
+}
+.socials a:hover {
+  color: var(--light);
+}
+
+@media (max-width: 900px) {
+  .menu {
+    width: min(480px, 86vw);
+  }
+}
+@media (max-width: 720px) {
+  .toggle {
+    display: none;
+  }
+  .barSocials li:nth-child(n + 3) {
+    display: none;
+  }
+  .mark {
+    display: none;
+  }
+  .menuButton {
+    width: 42px;
+    height: 42px;
+  }
+  .header[data-scrolled] .menuButton {
+    width: 38px;
+    height: 38px;
+  }
+  .header[data-scrolled] .bar {
+    max-width: calc(100% - 16px);
+    transform: translateY(8px);
+    height: 50px;
+  }
+}
+@media (max-width: 420px) {
+  .barSocials {
+    display: none;
+  }
+  .bar {
+    grid-template-columns: 1fr auto;
+  }
+  .wordmark {
+    justify-self: start;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .backdrop,
+  .intro,
+  .dot,
+  .links > li {
+    animation: none;
+  }
+  .bar,
+  .barSocials,
+  .wordmark,
+  .mark,
+  .menuButton {
+    transition: none;
+  }
+}

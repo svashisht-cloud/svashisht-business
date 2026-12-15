@@ -80,6 +80,40 @@ export const servicePages: ServicePage[] = [
     ],
     tools: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel", "Playwright"],
   },
+  {
+    slug: "portfolios",
+    helps: [
+      "Your work lives on Instagram, which you don't own.",
+      "Your galleries load slowly or look compressed.",
+      "Booking inquiries arrive as DMs that get lost.",
+    ],
+    experience: [
+      {
+        text: "Mridul Pahwa: moved a wedding and film photographer off Instagram and Pixieset onto his own site, with a custom dashboard for his projects. Search visibility and clear calls to action brought him more clients.",
+        caseSlug: "photographer-portfolio",
+      },
+    ],
+    tools: ["Next.js", "React", "TypeScript", "Cloudflare", "Image CDN", "Calendly"],
+  },
+  {
+    slug: "real-estate",
+    helps: [
+      "Your leads come from portals you pay for every month.",
+      "Your site's listings are out of date or slow to load.",
+      "Inquiries sit in an inbox until someone checks it.",
+    ],
+    experience: [
+      {
+        text: "Built the fleet operations dashboard dispatchers relied on at live customer sites: the same real-time data and alerting behind listing dashboards and instant lead routing.",
+        caseSlug: "fleet-dashboard",
+      },
+      {
+        text: "Forte: shipped a full product solo, with accounts, billing and AI in production.",
+        caseSlug: "forte",
+      },
+    ],
+    tools: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Tailwind CSS", "Vercel", "REST APIs"],
+  },
 ];
 
 export function getServicePage(slug: string) {

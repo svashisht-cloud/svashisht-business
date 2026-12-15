@@ -10,11 +10,11 @@ type Props = {
   id?: string;
 };
 
-/** "(SV — 0N)" mono eyebrow with a title line beneath. */
+/** "(F — 0N)" mono eyebrow with a title line beneath. */
 export function Label({ n, title, tone = "light", className, as: Tag = "p", id }: Props) {
   return (
     <Tag id={id} className={`${s.label} ${tone === "dark" ? s.dark : ""} ${className ?? ""}`}>
-      <span className={s.index}>(SV — {n})</span>
+      <span className={s.index}>(F — {n})</span>
       <span>{title}</span>
     </Tag>
   );
