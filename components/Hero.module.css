@@ -4,13 +4,15 @@
   gap: 12px;
 }
 
-/* Full-screen hero: whole row on desktop, the intro panel on phones */
-@media (min-width: 900px) {
+/* Side by side (copy left, demo right) from 1100px, filling the window.
+   Below that the two panels stack at their natural height, so the copy panel
+   never stretches into empty space and the demo starts right after the CTAs. */
+@media (min-width: 1100px) {
   .row {
+    flex-wrap: nowrap;
     min-height: calc(100svh - var(--header-h-top) - 12px);
   }
 }
-/* Below 900px there's no full-screen min-height: the demo starts right after the CTAs. */
 
 /* Light intro panel */
 .intro {
@@ -278,3 +280,10 @@
   }
 }
 
+/* Stacked hero (see .row): each panel takes the full width. */
+@media (max-width: 1099px) {
+  .intro,
+  .visual {
+    flex-basis: 100%;
+  }
+}

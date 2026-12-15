@@ -157,7 +157,8 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   sizes). No chips. Hero copy is **top-aligned**, and the h1 is sized to its column
   (container query, `clamp(38px, 8.2cqi, 64px)`), so it stays at two lines side by side.
   Requirements: the CTA is fully visible at 1280×650, 1366×650, 1440×760 and 1536×730;
-  below 900px the hero has no full-screen min-height, so the demo follows the CTAs;
+  copy and demo sit side by side (filling the window) only from 1100px; below that
+  they stack at natural height (no full-screen min-height), so the demo follows the CTAs;
   at 390px no horizontal scroll. The OG image reads `site.hero.headline`.
 - **Services ("Five things, done properly."):** five services: `ai`, `automation`,
   `dashboards`, `product-development` (label "Apps & Custom Software") and
