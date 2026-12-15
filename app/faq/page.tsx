@@ -30,7 +30,7 @@ export default function FaqPage() {
             <Link href="/#faq">{f.page.back}</Link>
           </nav>
           <div className={`${cs.headBody} reveal`}>
-            <Label n="07" title={f.label} />
+            <Label n="08" title={f.label} />
             <h1 className={cs.title}>{accent(f.page.title)}</h1>
             <p className={cs.line}>{f.page.intro}</p>
             <nav aria-label="Jump to" className={s.jump}>

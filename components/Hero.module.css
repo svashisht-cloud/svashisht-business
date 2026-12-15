@@ -83,76 +83,69 @@
   background: var(--btn-hover);
 }
 
-/* Two doors: pick your path; each switches the visual panel. */
+/* Two doors: a switch at the top of the visual panel, choosing what it shows. */
 .doors {
-  display: grid;
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  max-width: 580px;
+  gap: 4px;
+  margin: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0;
+  padding: 4px;
+  border: 1px solid var(--line-dark-2);
+  border-radius: 999px;
+  background: rgba(12, 12, 15, 0.72);
+  backdrop-filter: blur(8px);
 }
 .door {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  min-height: 72px;
-  padding: 14px 18px;
-  text-align: left;
-  color: var(--ink);
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
   background: none;
-  border: 1px solid var(--chip-line);
-  border-radius: var(--r-btn);
+  color: var(--muted-dark-4);
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  align-items: center;
+  transition: background 0.25s, color 0.25s;
 }
 .door:hover {
-  border-color: var(--ink);
+  color: #fff;
 }
 .door:focus-visible {
-  outline: 2px solid var(--deep);
+  outline: 2px solid var(--light);
   outline-offset: 2px;
-}
-.doorOn,
-.doorOn:hover {
-  border-color: var(--deep);
-  background: var(--edge);
-  box-shadow: inset 0 0 0 1px var(--deep);
 }
 .doorWho {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--muted-2);
+  opacity: 0.75;
 }
 .doorWhat {
   font-family: var(--display);
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
-.doorWhat span {
-  display: inline-block;
-  transition: transform 0.2s;
+/* Selected: periwinkle for AI, the warm gradient for creators. */
+.doorOn,
+.doorOn:hover {
+  background: var(--glow);
+  color: #fff;
 }
-.doorOn .doorWhat {
-  color: var(--deep);
-}
-/* The creator door goes warm when selected. */
 .door[data-door="websites"].doorOn {
-  border-color: var(--warm-2);
-  background: var(--warm-bg);
-  box-shadow: inset 0 0 0 1px var(--warm-2);
+  background: var(--warm-grad);
+  color: var(--on-warm);
 }
-.door[data-door="websites"].doorOn .doorWhat {
-  color: var(--warm-text);
-}
-.door[data-door="websites"].doorOn .doorWho {
-  color: var(--warm-text);
-}
-.door:hover .doorWhat span,
-.doorOn .doorWhat span {
-  transform: translateX(3px);
+.doorOn .doorWho {
+  opacity: 0.85;
 }
 
 /* Bottom strip of the intro panel: three figures. */
@@ -231,6 +224,9 @@
 .visual {
   flex: 1 1 520px;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   position: relative;
   overflow: hidden;
   background: var(--darker);
@@ -305,8 +301,7 @@
 .visualInner {
   position: relative;
   z-index: 1;
-  height: 100%;
-  padding: clamp(20px, 3vw, 40px);
+  padding: 14px clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -394,14 +389,21 @@
   .sub {
     font-size: 17px;
   }
+  .doors {
+    align-self: stretch;
+    margin: 16px 16px 0;
+  }
   .door {
-    padding: 12px 14px;
+    flex-direction: column;
+    gap: 0;
+    min-height: 48px;
+    padding: 4px 10px;
   }
   .doorWho {
-    font-size: 11px;
+    font-size: 10px;
   }
   .doorWhat {
-    font-size: 18px;
+    font-size: 15px;
   }
   .hint {
     border-radius: 12px;

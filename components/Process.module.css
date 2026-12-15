@@ -124,3 +124,100 @@
     margin-top: -5px;
   }
 }
+
+/* Timeline in the pinned panel: one dot per step on a line that fills as the
+   steps scroll by. --progress (0 → 1) comes from StepCounter. */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+  max-width: 460px;
+}
+.tlLabel,
+.tlNote {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-1);
+}
+.tlNote {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.tl {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+/* Track and fill run through the dot centres (half a column in from each end). */
+.tl::before,
+.tl::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(50% / var(--n));
+  height: 2px;
+  border-radius: 2px;
+}
+.tl::before {
+  right: calc(50% / var(--n));
+  background: rgba(255, 255, 255, 0.14);
+}
+.tl::after {
+  width: calc((100% - 100% / var(--n)) * var(--progress, 0));
+  background: linear-gradient(90deg, #9aa8ff, #b27bff 45%, #ff5fa2 75%, #ff8a5c);
+  background-size: calc(100% / max(var(--progress, 0), 0.001)) 100%;
+  transition: width 0.6s ease;
+}
+.tl li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  /* lit once progress reaches this step */
+  --lit: clamp(0, calc((var(--progress, 0) * (var(--n) - 1) - var(--i) + 1) * 100), 1);
+}
+.tlDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: color-mix(in oklab, #9aa8ff, #ff8fb8 calc(var(--i) / (var(--n) - 1) * 100%));
+  box-shadow: 0 0 0 3px #0c0c10;
+  opacity: calc(0.3 + var(--lit) * 0.7);
+  transform: scale(calc(0.8 + var(--lit) * 0.2));
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.tlWhen {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink-on-dark);
+  opacity: calc(0.45 + var(--lit) * 0.55);
+  transition: opacity 0.4s ease;
+}
+.when {
+  color: var(--muted-dark-1);
+}
+@media (max-width: 720px) {
+  .tlWhen {
+    font-size: 10px;
+    letter-spacing: -0.01em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl::after,
+  .tlDot,
+  .tlWhen {
+    transition: none;
+  }
+}

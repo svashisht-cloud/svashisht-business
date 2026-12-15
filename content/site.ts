@@ -208,6 +208,27 @@ export const site = {
     ],
   },
 
+  // Section 03: a custom site vs a website builder. DRAFT. Keep every claim
+  // true for Squarespace, Wix and Pixieset; `tie` marks rows where both match.
+  compare: {
+    label: "Own it",
+    heading: "Own your site, don't *rent* it.",
+    intro: "Website builders are a fine start. Here's what changes when the site is built for you and belongs to you.",
+    us: "A Forte site",
+    them: "Website builders",
+    themNote: "Squarespace, Wix, Pixieset",
+    rows: [
+      { label: "Design", us: "Designed around you and your work", them: "A template other people use too" },
+      { label: "Running cost", us: "Your domain, about $15 a year", them: "A monthly plan to use your own domain" },
+      { label: "Ownership", us: "Yours: the domain, your content and the site itself", them: "Lives on their platform and is hard to take with you" },
+      { label: "Bookings", us: "Inquiry and booking forms set up for how you work", them: "General form blocks you set up yourself" },
+      { label: "Who builds it", us: "We do, with a demo every week", them: "You do, in your spare time" },
+      { label: "Time to launch", us: "2–4 weeks", them: "An afternoon, if a template is enough" },
+      { label: "Updates", us: "You can update it yourself", them: "You can update it yourself", tie: true },
+    ],
+    note: "Prices and features of other platforms change; this compares the usual setup.",
+  },
+
   // Section 04: customer reviews. Customers' own voice, so they keep "I".
   // PENDING: these are FICTIONAL placeholders. Replace them with real reviews
   // (with permission) before this goes live on fortesolutions.in.
@@ -396,34 +417,43 @@ export const site = {
     label: "Process",
     heading: "From first call to *handoff*.", // copy LOCKED; *…* only styles the word
     intro: "A straightforward process. No surprises, no unnecessary meetings, and no guessing about progress.",
+    // DRAFT: when each step happens on a typical creator site (2–4 weeks).
+    timelineLabel: "A typical creator site",
+    timelineNote: "AI projects vary; your proposal sets the dates.",
     steps: [
       {
         n: "Step 01",
+        when: "Day 1",
         title: "A 30-minute call",
         text: "Tell us what you need. We'll ask questions, understand your goals, and tell you honestly if we're the right fit.",
       },
       {
         n: "Step 02",
+        when: "Days 2–3",
         title: "A clear proposal",
         text: "Scope, deliverables, milestones, timeline, and a fixed price in writing, before any work starts.",
       },
       {
         n: "Step 03",
+        when: "Week 1",
         title: "Design and alignment",
         text: "We'll agree on how the product should look, feel, and function before development begins.",
       },
       {
         n: "Step 04",
+        when: "Weeks 2–3",
         title: "Build and weekly demos",
         text: "See your product take shape through weekly demos. Share feedback and make adjustments as we go, rather than waiting until the end.",
       },
       {
         n: "Step 05",
+        when: "Week 4",
         title: "Final review and refinement",
         text: "Explore the completed product, test its functionality, and request final refinements within the agreed scope before launch.",
       },
       {
         n: "Step 06",
+        when: "Launch",
         title: "Launch, handoff and support",
         // LOCKED (change approved in site review): code ownership is an add-on.
         text: "We'll handle deployment and provide documentation and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition. Full source-code ownership is available as an add-on.",

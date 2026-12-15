@@ -9,7 +9,7 @@ export function Reviews() {
   const r = site.reviews;
   return (
     <section id="reviews" className={`${s.section} screen on-dark spec`} aria-labelledby="reviews-title">
-      <Label n="05" title={r.label} tone="dark" />
+      <Label n="06" title={r.label} tone="dark" />
       <div className={s.body}>
         <h2 id="reviews-title" className={`${s.heading} reveal-mask`}>
           {accent(r.heading)}

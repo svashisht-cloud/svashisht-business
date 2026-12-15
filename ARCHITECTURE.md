@@ -24,7 +24,7 @@ service detail pages and case-study pages. Contact form emails enquiries.
 | `content/site.ts` | **All home-page copy and data** (`links`, `site.*`). Edit copy here, not in components. Comments mark copy LOCKED (approved), DRAFT, PENDING. |
 | `content/servicePages.ts` | Extra copy for `/services/[slug]` (service basics come from `site.services.items`). |
 | `content/caseStudies.ts` | Copy for `/work/[slug]` case studies. `null` fields render a visible placeholder. |
-| `app/page.tsx` | Home section order: Hero, StyleExplorer, Services, Work, Reviews, Process, Faq, Contact, then Footer. |
+| `app/page.tsx` | Home section order: Hero, StyleExplorer, Compare, Services, Work, Reviews, Process, Faq, Contact, then Footer. |
 | `app/layout.tsx` | Fonts, metadata, favicons, pre-paint theme script, `SiteHeader`. |
 | `app/services/[slug]`, `app/work/[slug]` | Detail pages + their `opengraph-image.tsx`. |
 | `app/faq` | Full FAQ page (every question, both audiences). The home FAQ shows the first few per tab. |
@@ -135,8 +135,8 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   section is a rounded panel (`--r-panel` 28px). Cards `--r-card` 20px, buttons `--r-btn` 12px.
 - `.spec` adds corner tick marks; `.on-dark.spec` adds the ruler ticks at the bottom.
 - **Section labels:** `<Label n="0N" title=…>` renders "(F — 0N)". Home order and numbers:
-  01 Hero · 02 For creators (Find your style) · 03 Services · 04 Work · 05 Kind words (Reviews) ·
-  06 Process · 07 FAQ · 08 Contact. (`/faq` uses 07.)
+  01 Hero · 02 For creators (Find your style) · 03 Own it (Compare) · 04 Services · 05 Work ·
+  06 Kind words (Reviews) · 07 Process · 08 FAQ · 09 Contact. (`/faq` uses 08.)
   Renumber if sections change.
 - **Decorative labels, toned down:** keep "(F — 0N)" section labels, Work tags,
   Process "Step 0N" and the 001 / 00N counters. No numbers on service cards and
@@ -201,8 +201,9 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   height never changes and the doors/CTAs never move. Only the first slide is read by
   screen readers (the chip reads as "creators"), shown without JS and with reduced
   motion, and used by the OG image (token replaced by "creators.") (`site.seo` matches the pair).
-  Under the rotator, **two doors** (`site.hero.doors`, a tablist, independent of the
-  rotation), creators first and **selected by default**: "I'm a creator → Websites"
+  **Two doors** (`site.hero.doors`, a tablist, independent of the
+  rotation) sit as a pill switch **at the top of the dark visual panel**, above what they switch
+  (moved out of the copy column to lighten it; warm when creator is selected, periwinkle for AI), creators first and **selected by default**: "I'm a creator → Websites"
   shows the **live Mridul Pahwa site** (`PortfolioPreview`), "I run a business → AI
   software" shows the **interactive LiveDemo** (also selected when the URL hash is
   `#demo`, e.g. from the AI service page) in the dark visual panel (`id="demo"`, dot grid, periwinkle glow, pointer layer).
@@ -258,6 +259,11 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   The Realtor's `Building3D` is CSS 3D (no library): five floors that slowly turn (paused on
   hover, still with reduced motion); hover/tap a floor or legend row to pull it out and show its
   size. Made-up floor data.
+- **Own it / "Own your site, don't rent it." (03, `Compare`):** a table comparing a Forte
+  site with website builders (Squarespace, Wix, Pixieset) for creators: design, running cost,
+  ownership, bookings, who builds it, time to launch (builders win: "an afternoon") and updates
+  (a tie). Forte column is a warm-edged card. Data in `site.compare` (DRAFT); keep every claim
+  about the builders true and general, no competitor prices. Rows become cards on phones.
 - **Services ("Two things, done properly."):** two services, websites first.
   - `ai`, "AI Solutions": merges the old AI, Automation, Dashboards & Internal Tools
     and Apps & Custom Software. `/services/automation`, `/dashboards`, `/product-development`
@@ -294,7 +300,10 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   "read all reviews" links (they'd be made-up claims or dead links).
   **The current reviews are fictional placeholders (PENDING): replace them with
   real, permitted reviews before deploying to production.**
-- **Process:** six LOCKED steps; copy in "we" voice.
+- **Process:** six LOCKED steps; copy in "we" voice. Each step has a `when` (Day 1, Days 2–3,
+  Week 1, Weeks 2–3, Week 4, Launch; DRAFT, a typical 2–4-week creator site) shown after its
+  number, and a timeline in the pinned panel lights up step by step with `--progress`.
+  "AI projects vary; your proposal sets the dates." 
 - **FAQ:** on the home page, **tabs** "Creators | Businesses" show the first
   `site.faq.homeCount` (5) questions of one group, plus "See all questions (17) →" to
   **`/faq`**, which lists every question in both groups. The tab follows the hero

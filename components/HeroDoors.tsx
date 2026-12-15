@@ -14,9 +14,9 @@ type DoorId = (typeof doors)[number]["id"];
 const NEED: Record<DoorId, string> = { ai: "AI software", websites: "A website" };
 
 /**
- * The hero row: copy panel with two "doors" (creator → websites, business →
- * AI software) and the dark visual panel they switch between: the interactive demo
- * or the live Mridul Pahwa site. Both visuals stay mounted, so switching back
+ * The hero row: the copy panel, and the dark visual panel with two "doors" at its
+ * top (creator → websites, business → AI software) that switch it between the
+ * live Mridul Pahwa site and the interactive demo. Both visuals stay mounted, so switching back
  * keeps the demo's state and doesn't reload the site.
  */
 export function HeroDoors({ intro, ctas, proof }: { intro: ReactNode; ctas: ReactNode; proof: ReactNode }) {
@@ -58,30 +58,6 @@ export function HeroDoors({ intro, ctas, proof }: { intro: ReactNode; ctas: Reac
       <section className={`${s.intro} spec`} aria-labelledby="hero-title">
         <div className={s.body}>
           {intro}
-          <div className={s.doors} role="tablist" aria-label={site.hero.doorsLabel} onKeyDown={onKey}>
-            {doors.map((d, i) => (
-              <button
-                key={d.id}
-                ref={(el) => {
-                  refs.current[i] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`${uid}-door-${d.id}`}
-                aria-selected={i === active}
-                aria-controls={`${uid}-visual-${d.id}`}
-                tabIndex={i === active ? 0 : -1}
-                className={`${s.door} ${i === active ? s.doorOn : ""}`}
-                data-door={d.id}
-                onClick={() => pick(i)}
-              >
-                <span className={s.doorWho}>{d.who}</span>
-                <span className={s.doorWhat}>
-                  {d.what} <span aria-hidden="true">→</span>
-                </span>
-              </button>
-            ))}
-          </div>
           {ctas}
         </div>
         {proof}
@@ -96,6 +72,29 @@ export function HeroDoors({ intro, ctas, proof }: { intro: ReactNode; ctas: Reac
         {/* Warm sunset glow, shown while the creator door is selected. */}
         <div className={`${s.glow} ${s.glowA} ${s.warm}`} aria-hidden="true" />
         <div className={`${s.glow} ${s.glowB} ${s.warm} ${s.warmB}`} aria-hidden="true" />
+        {/* The two doors, as a switch at the top of the panel they control. */}
+        <div className={s.doors} role="tablist" aria-label={site.hero.doorsLabel} onKeyDown={onKey}>
+          {doors.map((d, i) => (
+            <button
+              key={d.id}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`${uid}-door-${d.id}`}
+              aria-selected={i === active}
+              aria-controls={`${uid}-visual-${d.id}`}
+              tabIndex={i === active ? 0 : -1}
+              className={`${s.door} ${i === active ? s.doorOn : ""}`}
+              data-door={d.id}
+              onClick={() => pick(i)}
+            >
+              <span className={s.doorWho}>{d.who}</span>
+              <span className={s.doorWhat}>{d.what}</span>
+            </button>
+          ))}
+        </div>
         {doors.map((d, i) => (
           <div
             key={d.id}
