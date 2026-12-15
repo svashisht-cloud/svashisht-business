@@ -19,42 +19,16 @@ export const servicePages: ServicePage[] = [
     slug: "ai",
     helps: [
       "Your team keeps searching the same documents for answers.",
-      "Support answers the same questions every day.",
-      "You want AI inside your product, not a separate demo.",
-    ],
-    experience: [
-      {
-        text: "Forte Resume: an AI app that tailors a resume to each job without inventing experience. We cut its AI cost per resume by 80% by sending simpler steps to cheaper AI models.",
-        caseSlug: "forte",
-      },
-      { text: "It also matches users to fresh job listings pulled from thousands of company career pages." },
-    ],
-    tools: ["OpenAI", "Anthropic Claude", "Python", "Next.js", "PostgreSQL"],
-  },
-  {
-    slug: "automation",
-    helps: [
       "Someone retypes the same data between two systems.",
-      "Approvals and notifications run on email and memory.",
+      "Stock, orders or bookings live in five different spreadsheets.",
       "Reports take hours to put together every week.",
+      "You have an idea for an app and need a working version customers can try.",
     ],
     experience: [
       {
-        text: "Forte Resume: from upload to a tailored, downloadable resume, every step runs on its own, along with sign-ups, payments and usage tracking.",
+        text: "Forte Resume: an AI app we took from idea to launch, with 1,000+ signups, about 100 active users and 15 paying customers. We cut its AI cost per resume by 80% by sending simpler steps to cheaper AI models, and every step from upload to download runs on its own.",
         caseSlug: "forte",
       },
-      { text: "New job listings are pulled in automatically and matched to the right users." },
-    ],
-    tools: ["Node.js", "Python", "PostgreSQL", "Docker", "AWS"],
-  },
-  {
-    slug: "dashboards",
-    helps: [
-      "Stock, orders or bookings live in five different spreadsheets.",
-      "Problems are found after customers notice them.",
-      "Your team needs a tool built around how you actually work.",
-    ],
-    experience: [
       {
         text: "An interactive demo on our home page: a live stock dashboard, an AI support agent and the automation behind them, with made-up data.",
         href: "/#demo",
@@ -65,29 +39,14 @@ export const servicePages: ServicePage[] = [
         caseSlug: "photographer-portfolio",
       },
     ],
-    tools: ["React", "TypeScript", "Next.js", "PostgreSQL", "Supabase"],
-  },
-  {
-    slug: "product-development",
-    helps: [
-      "You have an idea and need a working version customers can try.",
-      "You want to test demand before a bigger investment.",
-      "You need it built, launched and handed off properly.",
-    ],
-    experience: [
-      {
-        text: "Forte Resume: taken from idea to launch, with 1,000+ signups, about 100 active users and 15 paying customers. Accounts, payments, AI and downloads all live.",
-        caseSlug: "forte",
-      },
-    ],
-    tools: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
+    tools: ["OpenAI", "Anthropic Claude", "Python", "Next.js", "TypeScript", "PostgreSQL", "Supabase", "AWS"],
   },
   {
     slug: "websites",
     helps: [
-      "Your work or listings live on Instagram or paid portals you don't own.",
+      "Your work lives on Instagram or paid platforms you don't own.",
       "Your site is slow, out of date or hard to update.",
-      "Inquiries arrive as DMs or emails that get lost.",
+      "Inquiries arrive as DMs that get lost.",
     ],
     experience: [
       {

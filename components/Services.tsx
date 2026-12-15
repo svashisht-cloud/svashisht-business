@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { linkProps, links, site } from "@/content/site";
 import { Label } from "./Label";
+import { AiMock } from "./AiMock";
+import { SiteMock } from "./SiteMock";
 import s from "./Services.module.css";
 
-/** Services overview: a short intro, then one card per service linking to its page. */
+/** Illustrative mockup per service card (drawn in CSS, made-up data). */
+const mocks: Record<string, () => React.JSX.Element> = { ai: AiMock, websites: SiteMock };
+
+/** Services overview: a dark intro band, then one large visual card per service. */
 export function Services() {
   const sv = site.services;
   return (
@@ -23,20 +28,38 @@ export function Services() {
         </div>
       </div>
       <ul className={`${s.grid} spec reveal-seq`}>
-        {sv.items.map((item) => (
-          <li key={item.slug}>
-            <Link href={`/services/${item.slug}`} className={s.card}>
-              <span className={s.top}>
-                <span className={s.arrow} aria-hidden="true">
-                  ↗
-                </span>
-              </span>
-              <h3 className={s.title}>{item.label}</h3>
-              <p className={s.output}>{item.output}</p>
-              <p className={s.example}>{item.example}</p>
-            </Link>
-          </li>
-        ))}
+        {sv.items.map((item) => {
+          const Mock = mocks[item.slug] ?? AiMock;
+          return (
+            <li key={item.slug}>
+              <Link href={`/services/${item.slug}`} className={s.card}>
+                {/* Illustrative visual on a dark stage (stays dark in both themes). */}
+                <div className={`${s.visual} on-dark`} aria-hidden="true">
+                  <Mock />
+                  <span className={s.shade} />
+                  <span className={s.arrow}>↗</span>
+                </div>
+                <div className={s.text}>
+                  <h3 className={s.title}>{item.label}</h3>
+                  <p className={s.output}>{item.output}</p>
+                  <span className={s.chips}>
+                    {item.highlights.map((h) => (
+                      <span key={h} className={s.chip}>
+                        {h}
+                      </span>
+                    ))}
+                  </span>
+                  <span className={s.foot}>
+                    <span className={s.example}>{item.example}</span>
+                    <span className={s.explore}>
+                      {sv.explore} <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

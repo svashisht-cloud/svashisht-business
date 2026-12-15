@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { linkProps, links, site } from "@/content/site";
 import { Label } from "./Label";
 import { HeroPointer } from "./HeroPointer";
+import { HeroRotator } from "./HeroRotator";
 import { LiveDemo } from "./demo/LiveDemo";
 import s from "./Hero.module.css";
 
@@ -12,10 +12,7 @@ export function Hero() {
       <section className={`${s.intro} spec`} aria-labelledby="hero-title">
         <div className={s.body}>
           <Label n="01" title={h.eyebrow} />
-          <h1 id="hero-title" className={s.title}>
-            {h.headline}
-          </h1>
-          <p className={s.sub}>{h.subline}</p>
+          <HeroRotator slides={h.slides} titleId="hero-title" titleClass={s.title} subClass={s.sub} />
 
           <div className={s.ctas}>
             <a {...linkProps(links.booking)} className={s.primary}>
@@ -27,15 +24,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Bottom strip: who you'd work with + proof (fills the panel next to the demo). */}
+        {/* Bottom strip: three figures (fills the panel next to the demo). */}
         <div className={s.proof}>
-          <div className={s.founder}>
-            <Image src={site.team.photo.src} alt="" width={88} height={88} className={s.avatar} />
-            <p>
-              <b>{h.founder.title}</b>
-              <span>{h.founder.line}</span>
-            </p>
-          </div>
           {h.stats.map((st) => (
             <p key={st.value} className={s.stat}>
               <b>{st.value}</b>

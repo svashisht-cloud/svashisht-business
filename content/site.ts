@@ -41,39 +41,77 @@ export const site = {
 
   seo: {
     // DRAFT: page title and description match the hero.
-    title: "Forte · Custom software for small businesses and startups", // DRAFT
+    title: "Forte · AI software for small businesses and websites for creators", // DRAFT
     description:
-      "We build AI assistants, automations, dashboards and websites that save your team hours every week. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
+      "We build AI-powered software that saves small businesses hours every week, and custom websites that help creators grow their brand. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
   },
 
   hero: {
-    eyebrow: "AI · Automation · Dashboards · Websites", // DRAFT
-    headline: "Custom software for small businesses and startups.", // DRAFT
-    subline:
-      "We build AI assistants, automations, dashboards and websites that save your team hours every week. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
+    eyebrow: "AI solutions · Websites for creators", // DRAFT
+    // DRAFT: the hero rotates through these, one per service: headline and
+    // subline change together. The first slide is what screen readers, no-JS
+    // visitors, reduced-motion visitors and the share image get.
+    slides: [
+      {
+        headline: "AI-powered software that makes your business more efficient.",
+        subline:
+          "AI assistants, automations and dashboards that save your team hours every week. Fixed price, weekly demos, and a reply within 24 hours.",
+      },
+      {
+        headline: "Custom websites for creators looking to grow their brand.",
+        subline:
+          "Fast, good-looking websites that show off your work and turn your audience into clients. Fixed price, weekly demos, and a reply within 24 hours.",
+      },
+    ],
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
     secondaryCta: { label: "See the work", href: "#work" }, // DRAFT
     demoHint: "Try it: click a low-stock item, then open the AI agent tab.", // DRAFT
-    // Strip at the bottom of the hero panel: who you'd work with + proof. DRAFT
-    founder: { title: "You work with the founder", line: "Shubh leads every project, from the first call to handoff." }, // DRAFT
+    // Strip at the bottom of the hero panel: three figures we can back. DRAFT
     stats: [
+      { value: "24/7", label: "software support, with issues fixed in minutes, not hours" }, // DRAFT
       { value: "1,000+", label: "signups on Forte Resume, the AI app we built and run" }, // DRAFT
       { value: "24h", label: "reply to every enquiry, with weekly demos once we start" }, // DRAFT
     ],
   },
 
-  // Section 04: the founder. First person here only (it's Shubh's voice);
-  // the rest of the site stays "we".
-  team: {
-    label: "Who you'll work with", // DRAFT
-    // LOCKED (decision 1: option B).
-    quote: "Software that still works on day 100, not just on demo day.",
-    name: "Shubh Vashisht",
-    role: "Founder",
-    // Square photo. Until the file exists, a Placeholder renders instead.
-    photo: { src: "/team/shubh.webp", alt: "Shubh Vashisht, founder of Forte" }, // alt DRAFT
-    // DRAFT
-    bio: "I lead every Forte project myself, from the first call to handoff. Before Forte, I spent four years as a software engineer at Outrider, building the dashboards and tools operators relied on at live customer sites. I also built and launched Forte Resume, an AI app with paying customers.",
+  // Section 04: customer reviews. Customers' own voice, so they keep "I".
+  // PENDING: these are FICTIONAL placeholders. Replace them with real reviews
+  // (with permission) before this goes live on fortesolutions.in.
+  reviews: {
+    label: "Kind words", // DRAFT
+    heading: { lead: "In their", accent: "words" }, // DRAFT
+    items: [
+      {
+        quote: "We used to count stock in three spreadsheets every Monday. Now one dashboard shows it live, and reorders go out on their own.",
+        name: "Priya M.",
+        role: "Boutique owner · Toronto",
+      },
+      {
+        quote: "My audience lived on YouTube and I had nowhere to send them. Six months after launch, site visits are up 3x and twice as many brands fill in my collab form.",
+        name: "Jordan L.",
+        role: "Content creator · Toronto",
+      },
+      {
+        quote: "The showreel loads instantly now and the ‘Check my dates’ button is right where people look. Inquiries went from about 4 a month to 11.",
+        name: "Ethan P.",
+        role: "Videographer · Brampton",
+      },
+      {
+        quote: "Our old site got traffic but nobody got in touch. After the rebuild, 2.5x more visitors book a discovery call, and organic traffic is up 60% in a quarter.",
+        name: "Sofia G.",
+        role: "Owner, media agency · Ottawa",
+      },
+      {
+        quote: "My new site finally looks like my work. Couples find me on Google now, not just Instagram, and the inquiries come straight to my inbox.",
+        name: "Aisha R.",
+        role: "Wedding photographer · Mississauga",
+      },
+      {
+        quote: "Weekly demos meant I always knew where things stood. Clients now book and pay for sessions on my site without a single back-and-forth email.",
+        name: "Marcus T.",
+        role: "Fitness coach · Calgary",
+      },
+    ],
   },
 
   // Interactive demo shown in the hero (id="demo").
@@ -129,142 +167,52 @@ export const site = {
 
   services: {
     label: "Services",
-    heading: "Five things, done properly.", // DRAFT (five services after the Websites merge; approved)
+    heading: "Two things, done properly.", // DRAFT (two offers: AI solutions and websites)
     intro: "Every project is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
     deliverLabel: "What we deliver", // DRAFT
-    // Labels, titles, descriptions and bullets: your copy (LOCKED), with approved
-    // edits ("we" voice, plain-language pass, Websites merge). Edited lines are
-    // marked DRAFT. rows/output/explore/example: DRAFT.
+    explore: "Explore", // DRAFT (card link: "Explore AI Solutions")
+    // DRAFT: two services. AI Solutions merges the old AI, Automation,
+    // Dashboards & Internal Tools and Apps & Custom Software services (their
+    // approved lines reused where possible); their URLs redirect to /services/ai.
     items: [
       {
-        n: "001.",
-        label: "Artificial Intelligence",
+        label: "AI Solutions",
         slug: "ai",
         images: [
           { src: "/services/ai.webp", alt: "Phone and laptop showing an AI assistant chat and an AI workflow" },
-          { src: "/services/ai-2.webp", alt: "Tablet showing an AI image-generation workspace" },
+          { src: "/services/dashboards-1.webp", alt: "Laptop showing an operations analytics dashboard" },
         ],
-        rows: [
-          "AI assistants for your documents and data",
-          "Intelligent search and summaries",
-          "AI features in your existing software",
-          "Customer support and knowledge tools",
-        ],
-        output: "AI that works on your own data, inside your tools",
-        example: "e.g. an assistant that answers staff questions from your own handbook", // DRAFT
-        explore: "Explore AI services",
-        title: "AI for your product or business",
-        desc: "Put your business data to work. Build intelligent applications and integrate AI into your existing products to help your team work faster and deliver better customer experiences.",
+        output: "AI-powered software that takes busywork off your team",
+        highlights: ["AI assistants", "Automations", "Dashboards", "Custom apps"], // DRAFT (card chips)
+        example: "e.g. an assistant that answers staff questions from your own handbook, or one live stock view across 3 stores",
+        title: "AI software that runs your business more efficiently",
+        desc: "Put your business data to work. We build AI assistants, automations, dashboards and custom apps around how your business actually runs, so your team spends less time on repetitive work and more on customers.",
         bullets: [
           "AI assistants that understand your business documents and data.",
           "Intelligent search, document analysis and automatic summaries.",
-          "AI-powered features integrated into your existing software.",
-          "Customer support and knowledge management solutions.",
+          "Automate manual data entry, document processing, approvals and notifications.",
+          "Connect the apps and tools you already use so they share data automatically.",
+          "Real-time dashboards for inventory, orders and operations, with alerts when something needs attention.",
+          "Custom internal tools and web apps, built from first design to launch, with docs and a walkthrough handoff.",
         ],
       },
+      // No images: the detail page shows the live Mridul Pahwa site instead (`preview`).
       {
-        n: "002.",
-        label: "Automation",
-        slug: "automation",
-        images: [
-          { src: "/services/automation.webp", alt: "Laptop showing an automated workflow pipeline with status steps" },
-          { src: "/services/automation-2.webp", alt: "Tablet showing an automation workflow with an AI step and alerts" },
-        ],
-        rows: [
-          "Data entry, document and report automation",
-          "Your apps and tools, connected", // DRAFT
-          "Onboarding, approvals and notifications",
-          "Less overhead, fewer errors",
-        ],
-        output: "Workflows that run without manual busywork",
-        example: "e.g. new orders logged, invoiced and confirmed with no retyping", // DRAFT
-        explore: "Explore automation",
-        title: "Business process automation",
-        desc: "Spend less time on repetitive tasks. Connect your existing tools and automate everyday workflows so your team can focus on growing your business.",
-        bullets: [
-          "Automate manual data entry, document processing and reporting.",
-          "Connect the apps and tools you already use so they share data automatically.", // DRAFT
-          "Automate customer onboarding, approvals and notifications.",
-          "Reduce operational overhead and human errors.",
-        ],
-      },
-      {
-        n: "003.",
-        label: "Dashboards & Internal Tools",
-        slug: "dashboards",
-        images: [
-          { src: "/services/dashboards-1.webp", alt: "Laptop showing an operations analytics dashboard" },
-          { src: "/services/dashboards-2.webp", alt: "Tablet showing a warehouse inventory dashboard" },
-        ],
-        rows: [
-          "Real-time inventory, orders and operations monitoring", // DRAFT
-          "Analytics and performance dashboards",
-          "Custom internal tools",
-          "Automated alerts and insights",
-        ],
-        output: "One live view of your operations",
-        example: "e.g. one live stock view across 3 stores", // DRAFT
-        explore: "Explore dashboards & internal tools",
-        title: "Operational visibility and control",
-        desc: "Bring your data, people and processes into one place. Replace scattered spreadsheets and disconnected tools with software designed around how your business operates.",
-        bullets: [
-          "Real-time inventory, orders and operations monitoring.", // DRAFT
-          "Centralized business analytics and performance dashboards.",
-          "Custom internal tools for managing everyday operations.",
-          "Automated alerts and actionable business insights.",
-        ],
-      },
-      {
-        n: "004.",
-        label: "Apps & Custom Software", // DRAFT
-        slug: "product-development",
-        images: [
-          { src: "/services/product-2.webp", alt: "Laptop showing a web app dashboard" },
-          { src: "/services/product-1.webp", alt: "Phone showing a mobile product dashboard" },
-        ],
-        rows: [
-          "Web apps and online platforms", // DRAFT
-          "Responsive, thoughtful user experience",
-          "Quick prototypes to test an idea", // DRAFT
-          "Launch, docs and a walkthrough", // DRAFT
-        ],
-        output: "Turn your idea into a working product people can use", // DRAFT
-        example: "e.g. a booking app customers can sign up and pay in", // DRAFT
-        explore: "Explore apps & custom software", // DRAFT
-        title: "Apps & custom software", // DRAFT
-        desc: "Turn your idea into a working product that real customers can use. From initial design to deployment, we take care of the engineering while you focus on building your business.",
-        bullets: [
-          "Web apps and online platforms, built from first design to launch.", // DRAFT
-          "Intuitive, responsive and thoughtfully designed user experiences.",
-          "Quick prototypes to test an idea before you invest more.", // DRAFT
-          "Deployment, documentation and a walkthrough handoff.",
-        ],
-      },
-      // DRAFT: merged Portfolio + Real Estate. No images: the detail page shows
-      // the live Mridul Pahwa site instead (`preview`).
-      {
-        n: "005.",
-        label: "Websites",
+        label: "Custom Websites",
         slug: "websites",
         images: [] as { src: string; alt: string }[],
         preview: "portfolio",
-        rows: [
-          "Galleries for photographers and creators",
-          "Listing search and property pages for agents",
-          "Inquiry, booking and showing forms",
-          "A site you can update yourself",
-        ],
-        output: "A fast site you own that turns visitors into inquiries",
+        output: "A fast site that grows your brand and turns followers into clients",
+        highlights: ["Portfolios & galleries", "Booking & inquiry forms", "Found on Google", "Easy to update"], // DRAFT (card chips)
         example: "e.g. a portfolio that turns visitors into booked calls", // DRAFT
-        explore: "Explore websites",
-        title: "Websites that bring in clients",
-        desc: "Fast, good-looking websites for creators, realtors and local businesses, built to turn visitors into inquiries and bookings. You own the site and can update it yourself.",
+        title: "Custom websites for creators",
+        desc: "Fast, good-looking websites for photographers, filmmakers, artists and coaches, built to show your work at its best and turn visitors into inquiries and bookings. You can update it yourself.",
         bullets: [
-          "Full-bleed galleries for photographers and creators that load fast and stay sharp.",
-          "Listing search and property pages for real estate agents, with maps, filters and photo galleries.",
-          "Inquiry, booking and showing-request forms routed to your inbox, phone or CRM (the system you keep client details in).",
-          "A site you can update yourself: add projects, listings and prices without a developer.",
+          "Full-bleed galleries and showreels that load fast and stay sharp.",
+          "A site designed around your brand, not a template everyone else uses.",
+          "Inquiry and booking forms routed to your inbox or phone.",
+          "A site you can update yourself: add projects, packages and prices without a developer.",
           "Search-friendly pages and polished previews when your links are shared.",
         ],
       },

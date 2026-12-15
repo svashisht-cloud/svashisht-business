@@ -6,8 +6,9 @@ every decision made so far, so you rarely need to re-read the whole codebase.
 
 ## What this is
 
-Marketing site for **Forte**, a small software studio for small businesses and
-startups (AI, automation, dashboards, apps, websites). One home page, plus
+Marketing site for **Forte**, a small software studio with two offers: **AI
+solutions** for small businesses (AI, automation, dashboards, apps) and **custom
+websites for creators**. One home page, plus
 service detail pages and case-study pages. Contact form emails enquiries.
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript. Next 16 differs from
@@ -23,14 +24,16 @@ service detail pages and case-study pages. Contact form emails enquiries.
 | `content/site.ts` | **All home-page copy and data** (`links`, `site.*`). Edit copy here, not in components. Comments mark copy LOCKED (approved), DRAFT, PENDING. |
 | `content/servicePages.ts` | Extra copy for `/services/[slug]` (service basics come from `site.services.items`). |
 | `content/caseStudies.ts` | Copy for `/work/[slug]` case studies. `null` fields render a visible placeholder. |
-| `app/page.tsx` | Home section order: Hero, Services, Work, HowIWork, Process, Faq, Contact, then Footer. |
+| `app/page.tsx` | Home section order: Hero, Services, Work, Reviews, Process, Faq, Contact, then Footer. |
 | `app/layout.tsx` | Fonts, metadata, favicons, pre-paint theme script, `SiteHeader`. |
 | `app/services/[slug]`, `app/work/[slug]` | Detail pages + their `opengraph-image.tsx`. |
 | `app/opengraph-image.tsx` | Home share image (drawn in JSX with inline styles). |
 | `app/api/contact/route.ts` + `lib/contact.ts` + `lib/email.ts` | Contact form: size limit, honeypot (`company` field), validation, Resend send. |
 | `components/` | One component per section, each with its own `.module.css`. |
 | `components/demo/` | Interactive demo (Dashboard → AI agent → Automation), shown in the hero. Data in `site.demo`. |
-| `components/Team.tsx` | Section 04 "Who you'll work with" (founder). Data in `site.team`. |
+| `components/Reviews.tsx` + `ReviewsCarousel.tsx` | Section 04 "Kind words" (customer reviews carousel). Data in `site.reviews`. |
+| `components/AiMock.tsx`, `SiteMock.tsx` | Illustrative mockups (CSS only) on the AI Solutions and Websites service cards. |
+| `components/HeroRotator.tsx` | Hero h1 + subline that rotate together through `site.hero.slides`. |
 | `components/work/` | Work visuals: `diagrams.ts` maps `item.diagram` (or a service's `preview`) → component. `SitePreview` = live iframe in a browser frame. `ForteDiagram` is an unused illustrative mockup. |
 | `components/Split.module.css` | Shared sticky-split layout (pinned left panel + scrolling right track) used by Work and Process. |
 | `public/brand/` | Forte favicons copied from forteresume.com. |
@@ -49,11 +52,11 @@ must use a domain verified in Resend. The old gaming Gmail address must never re
 - Brand is **Forte** (`site.name`). It feeds header, drawer, footer, metadata and all OG images.
 - Voice is **"we / us / our"** (a studio), never "I / me". Text in someone else's
   voice keeps its "I" (FAQ questions, demo customer messages, the prefilled WhatsApp text "Hi Forte, I'd like…").
-- **Founder block, not an About page.** Section 04 "Who you'll work with" shows
-  Shubh Vashisht, Founder: square photo (`public/team/shubh.webp`, 800px square crop, no EXIF; a visible
-  Placeholder renders if the file is missing), LinkedIn link, and a short bio.
-  The bio is the **only first-person copy** on the site (it's Shubh's voice);
-  everything else stays "we". The bio is also the only place Outrider is named.
+- **No founder section, no About page.** The founder appears only in the hero
+  proof strip (avatar `public/team/shubh.webp` via `site.hero.founder.photo`).
+  The old "Who you'll work with" block (LOCKED quote, bio naming Outrider) was
+  replaced by Reviews; Outrider is now not named anywhere on the site.
+- Customer reviews are in the customer's voice and keep their "I".
 - Goal for the home page: within 5 seconds a non-technical small-business owner
   understands what Forte builds, who it's for, and who they'd work with.
 - The resume app (forteresume.com) is always called **"Forte Resume"** wherever it
@@ -102,14 +105,14 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 
 - **Dark by default**; light via toggle (`<html data-theme="light">`, saved in
   localStorage, applied before paint by the inline script in `layout.tsx`).
-  Some panels stay dark in both themes (`.on-dark`: hero demo panel, Who you'll work with, Services band, Process, Contact, footer).
+  Some panels stay dark in both themes (`.on-dark`: hero demo panel, Reviews, Services band, Process, Contact, footer).
 - Token names are historical: `--panel` = main surface, `--ink` = primary text,
   `--frame` = page background behind panels. Always use tokens, not raw hex.
 - **Layout:** the page is a `.frame` with 12px padding and 12px gaps; every
   section is a rounded panel (`--r-panel` 28px). Cards `--r-card` 20px, buttons `--r-btn` 12px.
 - `.spec` adds corner tick marks; `.on-dark.spec` adds the ruler ticks at the bottom.
 - **Section labels:** `<Label n="0N" title=…>` renders "(F — 0N)". Home order and numbers:
-  01 Hero · 02 Services · 03 Work · 04 Who you'll work with · 05 Process · 06 FAQ · 07 Contact.
+  01 Hero · 02 Services · 03 Work · 04 Kind words (Reviews) · 05 Process · 06 FAQ · 07 Contact.
   Renumber if sections change.
 - **Decorative labels, toned down:** keep "(F — 0N)" section labels, Work tags,
   Process "Step 0N" and the 001 / 00N counters. No numbers on service cards and
@@ -153,40 +156,60 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 
 ## Section specifics
 
-- **Hero:** headline "Custom software for small businesses and startups.",
-  subline (what we build, fixed price, weekly demos, 24-hour reply; `site.seo`
-  matches), single main CTA "Book a 30-min call" (LOCKED), secondary "See the work".
+- **Hero:** `HeroRotator` rotates the h1 **and the subline together** (~5s, fade +
+  slide), one slide per service (`site.hero.slides`): "AI-powered software that
+  makes your business more efficient." / "Custom websites for creators looking to
+  grow their brand.", each with its own subline ending "Fixed price, weekly demos,
+  and a reply within 24 hours." Each block stacks its lines in one grid cell so the
+  CTAs never move (a shorter headline sits on the subline). Only the first slide is
+  read by screen readers, shown without JS and with reduced motion, and used by the
+  OG image (`site.seo` matches the pair), single main CTA "Book a 30-min call" (LOCKED), secondary "See the work".
   Right side: the **interactive LiveDemo** (`id="demo"`) on the dark dot-grid
   panel with periwinkle glow and pointer layer, under the hint "Try it: click a
   low-stock item, then open the AI agent tab." (sentence case, body font, both
-  sizes). No chips. The copy panel ends with a **proof strip** (`site.hero.founder`
-  + `site.hero.stats`): founder avatar ("You work with the founder"), 1,000+ Forte
-  Resume signups, 24h reply. The copy is centred in the space above the strip, so a
+  sizes). No chips. The copy panel ends with a **proof strip** of three figures (`site.hero.stats`):
+  24/7 software support (issues fixed in minutes, not hours), 1,000+ Forte Resume
+  signups, 24h reply. No founder photo or founder line in the hero. The copy is centred in the space above the strip, so a
   tall side-by-side panel never shows an empty block under the CTAs. The h1 is sized to its column
   (container query, `clamp(38px, 8.2cqi, 64px)`), so it stays at two lines side by side.
   Requirements: the CTA is fully visible at 1280×650, 1366×650, 1440×760 and 1536×730;
   copy and demo sit side by side (filling the window) only from 1100px; below that
   they stack at natural height (no full-screen min-height), so the demo follows the CTAs;
-  at 390px no horizontal scroll. The OG image reads `site.hero.headline`.
-- **Services ("Five things, done properly."):** five services: `ai`, `automation`,
-  `dashboards`, `product-development` (label "Apps & Custom Software") and
-  `websites` ("Websites that bring in clients", for creators, realtors and local
-  businesses; merged from the old Portfolio and Real Estate services, whose URLs
-  redirect to `/services/websites`). Websites has no images: its detail page
-  shows the live Mridul Pahwa site via the item's `preview` key and never an empty image slot.
-  Service-page "Relevant work": AI, Automation, Apps → Forte Resume; Dashboards →
-  the interactive demo (`/#demo`) + the photographer's custom project dashboard;
-  Websites → Mridul Pahwa. A "Relevant work" entry links with `caseSlug` or `href` + `linkLabel`.
-  **Service cards:** title = the plain `label`, subline = `output`, then one
-  `example` line ("e.g. …"). No card numbers. Grid: three across, then two wider cards.
+  at 390px no horizontal scroll. The OG image reads `site.hero.slides[0].headline`.
+- **Services ("Two things, done properly."):** two services.
+  - `ai`, "AI Solutions": merges the old AI, Automation, Dashboards & Internal Tools
+    and Apps & Custom Software. `/services/automation`, `/dashboards`, `/product-development`
+    redirect to `/services/ai` (as do the older Portfolio/Real Estate → `/services/websites`).
+  - `websites`, "Custom Websites" / "Custom websites for creators": creators only
+    (photographers, filmmakers, artists, coaches), no realtors or local businesses.
+    No images: its detail page shows the live Mridul Pahwa site via `preview`.
+  Service-page "Relevant work": AI Solutions → Forte Resume + the interactive demo
+  (`/#demo`) + the photographer's project dashboard; Websites → Mridul Pahwa. An entry
+  links with `caseSlug` or `href` + `linkLabel`.
+  **Layout:** on desktop the whole section (compact dark band + cards) fills the
+  window (`100svh - 24px`); the card visuals take the spare height. Cards use a
+  shared subgrid row so both visuals end on the same line. Stacked below 900px
+  (visual 16:10).
+  **Service cards:** an illustrative mockup on a dark stage, drawn in CSS with
+  made-up data, never a real screenshot (AI: `AiMock`, an ops assistant + the
+  automation it runs; Websites: `SiteMock`, a creator site). Both share one frame,
+  glow and badge style. (Service detail pages still use the photos in `images`.), then title =
+  the plain `label`, subline = `output`, `highlights` chips, one `example` line
+  ("e.g. …") and "Explore →". No card numbers.
 - **Work ("Real systems, real users."):** two items: Forte Resume
   (`/work/forte`) and the Mridul Pahwa portfolio. Counter reads 001 / 002. Card layout is a 2-column grid:
   **summary (number, title, line, case link) top-left, visual/live preview top-right,
   "What we built" bullets below the summary** (thin top border). Stacks
   summary → visual → bullets below 1100px. Live sites (Forte, portfolio) use
   `SitePreview` (iframe rendered at 1440px and scaled). Diagrams are illustrative, never real screenshots.
-- **Who you'll work with (04):** founder photo left, LOCKED quote "Software that
-  still works on day 100, not just on demo day.", name/role + LinkedIn, bio.
+- **Reviews / Kind words (04):** dark `screen` panel, centred "IN THEIR *WORDS*"
+  (accent word italic in `--light`), five stars, crossfading quote (all slides in
+  one grid cell), initials avatar + name + "Role · City", ← dots → controls.
+  Autoplays every 7s while on screen; stops once the visitor uses a control, pauses on
+  hover/focus, never autoplays with reduced motion. No "Trusted by" logos or
+  "read all reviews" links (they'd be made-up claims or dead links).
+  **The current reviews are fictional placeholders (PENDING): replace them with
+  real, permitted reviews before deploying to production.**
 - **Process:** six LOCKED steps; copy in "we" voice.
 - **FAQ, Contact:** Contact form has 4 fields (name, email, message, optional budget), replies "within 24 hours" (LOCKED).
   "Text us on WhatsApp" sits in Contact next to "Prefer to talk first?" (and in the
