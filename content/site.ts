@@ -54,6 +54,12 @@ export const site = {
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
     secondaryCta: { label: "See the work", href: "#work" }, // DRAFT
     demoHint: "Try it: click a low-stock item, then open the AI agent tab.", // DRAFT
+    // Strip at the bottom of the hero panel: who you'd work with + proof. DRAFT
+    founder: { title: "You work with the founder", line: "Shubh leads every project, from the first call to handoff." }, // DRAFT
+    stats: [
+      { value: "1,000+", label: "signups on Forte Resume, the AI app we built and run" }, // DRAFT
+      { value: "24h", label: "reply to every enquiry, with weekly demos once we start" }, // DRAFT
+    ],
   },
 
   // Section 04: the founder. First person here only (it's Shubh's voice);

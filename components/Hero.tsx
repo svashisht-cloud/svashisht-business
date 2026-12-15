@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { linkProps, links, site } from "@/content/site";
 import { Label } from "./Label";
 import { HeroPointer } from "./HeroPointer";
@@ -24,6 +25,23 @@ export function Hero() {
               {h.secondaryCta.label} <span aria-hidden="true">↓</span>
             </a>
           </div>
+        </div>
+
+        {/* Bottom strip: who you'd work with + proof (fills the panel next to the demo). */}
+        <div className={s.proof}>
+          <div className={s.founder}>
+            <Image src={site.team.photo.src} alt="" width={88} height={88} className={s.avatar} />
+            <p>
+              <b>{h.founder.title}</b>
+              <span>{h.founder.line}</span>
+            </p>
+          </div>
+          {h.stats.map((st) => (
+            <p key={st.value} className={s.stat}>
+              <b>{st.value}</b>
+              <span>{st.label}</span>
+            </p>
+          ))}
         </div>
       </section>
 

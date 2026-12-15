@@ -154,7 +154,10 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   Right side: the **interactive LiveDemo** (`id="demo"`) on the dark dot-grid
   panel with periwinkle glow and pointer layer, under the hint "Try it: click a
   low-stock item, then open the AI agent tab." (sentence case, body font, both
-  sizes). No chips. Hero copy is **top-aligned**, and the h1 is sized to its column
+  sizes). No chips. The copy panel ends with a **proof strip** (`site.hero.founder`
+  + `site.hero.stats`): founder avatar ("You work with the founder"), 1,000+ Forte
+  Resume signups, 24h reply. The copy is centred in the space above the strip, so a
+  tall side-by-side panel never shows an empty block under the CTAs. The h1 is sized to its column
   (container query, `clamp(38px, 8.2cqi, 64px)`), so it stays at two lines side by side.
   Requirements: the CTA is fully visible at 1280×650, 1366×650, 1440×760 and 1536×730;
   copy and demo sit side by side (filling the window) only from 1100px; below that
