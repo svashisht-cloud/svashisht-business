@@ -34,6 +34,8 @@ export function linkProps(href: string) {
 
 export const site = {
   name: "Forte",
+  // Navbar button (short form of the hero CTA). DRAFT
+  nav: { book: "Book a call" },
   // DRAFT: shown at the top of the menu drawer. Update it as your calendar changes.
   availability: "Taking new projects for January",
 

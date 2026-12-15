@@ -51,3 +51,13 @@
   color: var(--muted-dark-1);
   max-width: 560px;
 }
+
+/* Phones: the panel is short and the satellite sits behind the intro, so a
+   darker scrim keeps the heading and intro readable. */
+@media (max-width: 899px) {
+  .pin {
+    background-image:
+      linear-gradient(180deg, rgba(12, 12, 15, 0.78) 0%, rgba(12, 12, 15, 0.55) 40%, rgba(12, 12, 15, 0.92) 75%, rgba(12, 12, 15, 0.97) 100%),
+      url("/process-satellite.webp");
+  }
+}

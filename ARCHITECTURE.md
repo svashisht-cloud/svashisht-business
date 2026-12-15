@@ -89,8 +89,10 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   Light theme: `--deep` `#3947b3`. Glows/shadows use `rgba(81, 97, 210, a)`.
   `--light` is for text on always-dark panels, so it stays light in both themes.
   `--amber`, `--green`, `--error` are status colours only (chips, demo), not brand.
-- Background images: `services-bg.webp` was hue-shifted green → periwinkle;
-  `process-satellite.webp` was already blue and left alone. New imagery should be dark with periwinkle/blue light.
+- Background images: `services-bg.webp` and all `public/services/*.webp` were
+  hue-shifted green → periwinkle (CoreImage `CIHueAdjust`, about 100°, re-encoded
+  with `cwebp -q 82`); `process-satellite.webp` was already blue and left alone.
+  New imagery should be dark with periwinkle/blue light.
 
 ## Design system
 
@@ -115,9 +117,18 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 ## Layout and scroll behaviour
 
 - **Navbar** (`SiteHeader`): large and open at the top (`--header-h-top` 96px),
-  becomes a floating capsule once scrolled (`--header-h` 64px). Left: socials,
-  centre: logo, right: theme toggle + menu button that opens a left drawer
-  (shows wordmark + `site.availability`, menu links, socials).
+  becomes a floating capsule once scrolled (`--header-h` 64px).
+  - **Desktop (≥1100px):** inline links Services, Work, Process, FAQ, Contact on
+    the left; logo centred; theme toggle + solid "Book a call" (`site.nav.book`)
+    on the right. No menu button. **No socials in the bar** (they live in the
+    drawer and the footer).
+  - **Below 1100px:** logo left; compact "Book a call" + round menu button that
+    opens a left drawer (wordmark + `site.availability`, links Home, Services,
+    Work, Process, FAQ, Contact, booking/theme row, socials).
+  - The capsule is more opaque in the light theme (`--panel` at 97%).
+- **Snap-point clearance:** content at every snap point clears the capsule
+  (capsule ends ~62px down). `.screen` panels, the Services band and the first
+  item of the Work/Process tracks get `padding-top` ≥ header height + 20px.
 - **Full-window sections:** on desktop (`min-width: 900px` and `min-height: 560px`)
   `.screen` sections fill the window (`100svh - 24px`); the floating navbar sits
   over their top padding (`padding-top` ≥ header height + 20px).
@@ -126,6 +137,10 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   sections (Services, Work, Process, FAQ) scroll freely inside. Off for reduced motion and on phones.
   Gentle (`proximity`) on purpose; `mandatory` was considered too heavy for long sections.
 - **Sticky split** (Work, Process): left panel is sticky; right track items are sized to their content (56px padding), never forced to a full screen.
+- **Footer:** giant "Let's build it." link uses `--display` (it's an `<a>`, so it
+  doesn't inherit the heading font), balanced wrapping and a smaller size on
+  phones so "it." never sits alone; footer links wrap instead of clipping.
+- **Process on phones:** a darker scrim over the satellite image keeps the intro readable.
 
 ## Section specifics
 

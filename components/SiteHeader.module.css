@@ -1,7 +1,7 @@
 /* Fixed navbar. Tall at the top of the page, compact once scrolled.
    The body is padded by --header-h-top (globals.css) so nothing hides under it.
-   Type follows the site: Geist bold, tight tracking for names and links;
-   Geist Mono uppercase for small labels. */
+   Desktop (≥1100px): inline links | centred logo | toggle + "Book a call".
+   Below 1100px: logo | "Book a call" (compact) + menu button (drawer). */
 .header {
   position: fixed;
   inset: 0 0 auto;
@@ -37,15 +37,21 @@
 /* Once scrolled it becomes a floating capsule */
 .header[data-scrolled] .bar {
   height: 52px;
-  max-width: min(980px, calc(100% - 24px));
+  max-width: min(1180px, calc(100% - 24px));
   transform: translateY(10px);
   padding: 0 6px 0 14px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--frame) 86%, transparent);
+  background: color-mix(in srgb, var(--frame) 88%, transparent);
   border-color: var(--line-light);
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+/* Light theme: a more solid capsule so text behind it doesn't show through */
+:global(:root[data-theme="light"]) .header[data-scrolled] .bar {
+  background: color-mix(in srgb, var(--panel) 97%, transparent);
+  border-color: var(--chip-line);
+  box-shadow: 0 10px 30px -14px rgba(17, 17, 20, 0.25);
 }
 /* While the menu is open the blur would trap the drawer in the bar's layer */
 .header[data-open] .bar {
@@ -53,30 +59,44 @@
   -webkit-backdrop-filter: none;
 }
 
-/* Left: social icons */
-.barSocials {
+/* Left (desktop): inline section links */
+.inline {
   justify-self: start;
+  margin-left: -10px;
+}
+.inline ul {
   list-style: none;
-  margin: 0 0 0 -10px;
-  transition: margin 0.4s;
+  margin: 0;
   padding: 0;
   display: flex;
   gap: 2px;
 }
-.barSocials a,
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--muted-1);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 0.2s, background 0.2s;
+}
+.inlineLink:hover,
+.inlineLink[aria-current="page"] {
+  color: var(--ink);
+  background: var(--edge);
+}
 .socials a {
   width: 44px;
   height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--muted-2);
   transition: color 0.2s;
 }
-.barSocials a:hover {
-  color: var(--deep);
-}
-.barSocials svg,
 .socials svg {
   width: 18px;
   height: 18px;
@@ -125,14 +145,6 @@
   font-size: 17px;
   gap: 10px;
 }
-.header[data-scrolled] .barSocials a {
-  width: 36px;
-  height: 36px;
-}
-.header[data-scrolled] .barSocials svg {
-  width: 16px;
-  height: 16px;
-}
 .header[data-scrolled] .mark {
   width: 28px;
   height: 28px;
@@ -140,7 +152,7 @@
   font-size: 17px;
 }
 
-/* Right: theme toggle + round menu button (kept above the open drawer) */
+/* Right: theme toggle + "Book a call" + round menu button (kept above the open drawer) */
 .actions {
   justify-self: end;
   position: relative;
@@ -152,6 +164,33 @@
 .toggle {
   border-color: transparent;
   color: inherit;
+}
+.book {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--frame);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: background 0.2s, min-height 0.35s;
+}
+.book:hover {
+  color: var(--frame);
+  background: var(--btn-hover);
+}
+.header[data-scrolled] .book {
+  min-height: 40px;
+}
+.header[data-open] .book {
+  visibility: hidden;
 }
 .menuButton {
   width: 48px;
@@ -393,6 +432,32 @@
   color: var(--light);
 }
 
+/* Desktop: inline links replace the drawer button */
+@media (min-width: 1100px) {
+  .menuButton {
+    display: none;
+  }
+}
+/* Below 1100px: no inline links; logo left, actions right */
+@media (max-width: 1099px) {
+  .inline {
+    display: none;
+  }
+  .bar {
+    grid-template-columns: 1fr auto;
+  }
+  .wordmark {
+    justify-self: start;
+  }
+  .header[data-scrolled] .bar {
+    max-width: min(760px, calc(100% - 24px));
+  }
+  .book {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 11px;
+  }
+}
 @media (max-width: 900px) {
   .menu {
     width: min(480px, 86vw);
@@ -400,9 +465,6 @@
 }
 @media (max-width: 720px) {
   .toggle {
-    display: none;
-  }
-  .barSocials li:nth-child(n + 3) {
     display: none;
   }
   .mark {
@@ -423,14 +485,12 @@
   }
 }
 @media (max-width: 420px) {
-  .barSocials {
+  .book {
+    padding: 0 12px;
+    letter-spacing: 0.04em;
+  }
+  .book span {
     display: none;
-  }
-  .bar {
-    grid-template-columns: 1fr auto;
-  }
-  .wordmark {
-    justify-self: start;
   }
 }
 
@@ -467,7 +527,6 @@
     animation: none;
   }
   .bar,
-  .barSocials,
   .wordmark,
   .mark,
   .menuButton {

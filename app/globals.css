@@ -215,6 +215,15 @@ section[id] {
   section[id] {
     scroll-margin-top: 12px;
   }
+  /* Content at every snap point clears the floating capsule (12px snap gap +
+     capsule ending ~62px down). Full-screen panels get it via .screen above. */
+  #services > :first-child {
+    padding-top: max(var(--pad-y), calc(var(--header-h) + 20px));
+  }
+  #work-track > :first-child,
+  #process-track > :first-child {
+    padding-top: calc(var(--header-h) + 20px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
