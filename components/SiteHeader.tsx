@@ -54,6 +54,35 @@ export function SiteHeader() {
     };
   }, []);
 
+  // Logo on the home page: scroll back to the top (Next skips same-page links)
+  // and drop any #section from the URL.
+  const toTop = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (pathname !== "/") return;
+      e.preventDefault();
+      history.replaceState(null, "", "/");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    },
+    [pathname],
+  );
+
+  // Arriving on the home page from another page (logo / Home) lands at the very
+  // top; Next otherwise stops just under the tall header. #section links are left alone.
+  useEffect(() => {
+    if (pathname !== "/" || location.hash) return;
+    const raf = requestAnimationFrame(() => window.scrollTo(0, 0));
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
+
+  // A refresh always starts at the top (no restored position, no #section jump).
+  useEffect(() => {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type !== "reload") return;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }, []);
+
   // Lock page scroll and make everything outside the header inert while open.
   const setLocked = useCallback((locked: boolean) => {
     document.documentElement.style.overflow = locked ? "hidden" : "";
@@ -105,7 +134,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <Link href="/" className={s.wordmark} inert={open}>
+        <Link href="/" className={s.wordmark} inert={open} onClick={toTop}>
           <span className={s.mark} aria-hidden="true">
             F
           </span>

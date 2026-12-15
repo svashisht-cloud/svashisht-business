@@ -55,6 +55,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
           }}
         />
+        {/* A refresh starts at the top: no restored scroll position, and no jump to a
+            #section left in the URL. Links shared with a #section still work. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}}catch(e){}`,
+          }}
+        />
       </head>
       <body>
         <SiteHeader />

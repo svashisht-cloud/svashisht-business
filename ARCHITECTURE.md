@@ -130,6 +130,11 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
     opens a left drawer (wordmark + `site.availability`, links Home, Services,
     Work, Process, FAQ, Contact, booking/theme row, socials).
   - The capsule is more opaque in the light theme (`--panel` at 97%).
+- **Back to top:** the logo always lands at the very top of the home page (on the
+  home page it smooth-scrolls up and clears any `#section` from the URL). A
+  refresh always starts at the top, even with a `#section` in the URL (inline
+  script in `layout.tsx` + effect in `SiteHeader`); opening a shared `/#section`
+  link and the Back button still behave normally.
 - **Snap-point clearance:** content at every snap point clears the capsule
   (capsule ends ~62px down). `.screen` panels, the Services band and the first
   item of the Work/Process tracks get `padding-top` ≥ header height + 20px.
