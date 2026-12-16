@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { accent } from "./Accent";
 import { InViewFlag } from "./InViewFlag";
 import { Label } from "./Label";
+import { OwnStack } from "./OwnStack";
 import s from "./Compare.module.css";
 
 /** Section 03: a Forte site vs a website builder, for creators. */
@@ -15,6 +16,7 @@ export function Compare() {
           {accent(c.heading)}
         </h2>
         <p className={s.intro}>{c.intro}</p>
+        <OwnStack />
       </div>
 
       <div className={s.tableWrap}>

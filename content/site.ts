@@ -231,6 +231,52 @@ export const site = {
     ],
   },
 
+  // "Get discovered": a globe on which a made-up brand in Berlin searches,
+  // flies to a made-up creator's site (Kai Rivers, the hero's YouTuber) and
+  // sends a collab request. Shows how discovery works; never promise results.
+  // DRAFT
+  discover: {
+    label: "Get discovered",
+    heading: "Brands search. They find *you*.",
+    intro: "Sponsors look for creators before they reach out. Your own site gives them one place to see your work and get in touch.",
+    steps: [
+      {
+        title: "A brand goes looking",
+        text: "They search for creators in your niche. A site on your own domain gives search engines something to find.",
+      },
+      {
+        title: "They land on your site",
+        text: "Your best videos, your audience and your media kit, in one place that looks like you.",
+      },
+      {
+        title: "They get in touch",
+        text: "A collab form sends the request straight to your inbox, with the details you need to reply.",
+      },
+    ],
+    scene: {
+      brand: "Alpine Gear Co.",
+      brandCity: "Berlin",
+      query: "outdoor hiking creator",
+      results: [
+        { title: "Kai Rivers · Hiking films", url: "kairivers.com" },
+        { title: "Trail lists and gear guides", url: "" },
+      ],
+      creator: "Kai Rivers",
+      domain: "kairivers.com",
+      niche: "Hiking & outdoor films",
+      audience: "214K subscribers",
+      mediaKit: "Media kit",
+      mediaKitDone: "Downloaded",
+      workWithMe: "Work with me",
+      notification: {
+        app: "Mail",
+        time: "now",
+        title: "New collab request from your website",
+        text: "“Alpine Gear Co. · Spring hiking line, 2 videos.”",
+      },
+    },
+  },
+
   // Section 03: a custom site vs a website builder. DRAFT. Keep every claim
   // true for Squarespace, Wix and Pixieset; `tie` marks rows where both match.
   compare: {
@@ -250,6 +296,34 @@ export const site = {
       { label: "Updates", us: "You can update it yourself", them: "You can update it yourself", tie: true },
     ],
     note: "Prices and features of other platforms change; this compares the usual setup.",
+    // The exploded stack under the heading: what a site is made of, and who
+    // owns each layer. Same claims as the rows above, kept general. DRAFT
+    stack: {
+      label: "What's inside your site",
+      views: { us: "A Forte site", them: "Website builder" },
+      layers: [
+        {
+          name: "Your domain",
+          us: { text: "kairivers.com, registered in your name", tag: "Yours" },
+          them: { text: "Connected through their monthly plan", tag: "On their plan" },
+        },
+        {
+          name: "The design",
+          us: { text: "Designed around you and your work", tag: "Yours" },
+          them: { text: "A template other people use too", tag: "Rented" },
+        },
+        {
+          name: "Your content",
+          us: { text: "Photos, videos and words, yours to keep", tag: "Yours" },
+          them: { text: "Yours, but hard to take with you", tag: "Locked in" },
+        },
+        {
+          name: "Hosting",
+          us: { text: "Runs on Cloudflare's free plan", tag: "$0" },
+          them: { text: "Their platform, paid every month", tag: "Rented" },
+        },
+      ],
+    },
   },
 
   // Section 04: customer reviews. Customers' own voice, so they keep "I".

@@ -44,6 +44,19 @@
     transition: none;
   }
 }
+/* The body fills the pinned panel so the building site gets the spare height. */
+@media (min-width: 900px) and (min-height: 560px) {
+  .pinBody {
+    flex: 1;
+    min-height: 0;
+  }
+}
+/* Short windows: the building site takes the intro's place, so it has room. */
+@media (min-width: 900px) and (min-height: 560px) and (max-height: 879px) {
+  .pinBody .intro {
+    display: none;
+  }
+}
 .counter {
   color: var(--muted-dark-2);
 }

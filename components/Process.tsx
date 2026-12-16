@@ -6,6 +6,7 @@ import sp from "./Split.module.css";
 import s from "./Process.module.css";
 import { accent } from "./Accent";
 import { Fold } from "./Fold";
+import { ProcessBuild } from "./ProcessBuild";
 
 export function Process() {
   const p = site.process;
@@ -21,11 +22,13 @@ export function Process() {
           <Label title={p.label} tone="dark" />
           <StepCounter trackId="process-track" total={p.steps.length} className={`${sp.counter} ${s.counter}`} />
         </div>
-        <div className={sp.pinBody}>
+        <div className={`${sp.pinBody} ${s.pinBody}`}>
           <h2 id="process-title" className={`${s.heading} reveal-mask`}>
             {accent(p.heading)}
           </h2>
           <p className={s.intro}>{p.intro}</p>
+          {/* A site that builds itself, one stage per step. */}
+          <ProcessBuild domain="kairivers.com" />
           {/* When each step happens; lights up as the steps scroll by (--progress). */}
           <div className={s.timeline}>
             <p className={s.tlLabel}>{p.timelineLabel}</p>

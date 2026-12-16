@@ -1,5 +1,6 @@
 import { Hero } from "@/components/Hero";
 import { StyleExplorer } from "@/components/explorer/StyleExplorer";
+import { Discover } from "@/components/Discover";
 import { Compare } from "@/components/Compare";
 import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
@@ -17,6 +18,7 @@ export default function Home() {
       <main>
         <Hero />
         <StyleExplorer />
+        <Discover />
         <Compare />
         <Services />
         <Work />
