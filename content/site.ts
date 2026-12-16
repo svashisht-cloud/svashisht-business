@@ -199,6 +199,7 @@ export const site = {
           { title: "Projects with credits", text: "Each film with the client, your role and the story behind it." },
           { title: "A “Check my dates” form", text: "Clients send the date, location and budget in one go." },
         ],
+        real: { label: "See a real one: BoujeeWorks", href: "/work/boujeeworks" },
       },
       {
         id: "fitness",
@@ -469,6 +470,37 @@ export const site = {
           "Built fast category galleries, a filterable projects index and a homepage showreel.",
           "Replaced Instagram and Pixieset with his own site and a custom dashboard for every project.",
           "Search visibility and clear calls to action brought in new clients beyond his followers.", // DRAFT
+        ],
+      },
+      // DRAFT, from the live site (boujeeworks.com) and the owner's figures.
+      {
+        n: "BoujeeWorks",
+        tag: "Website", // DRAFT
+        title: "Custom website for a YouTube video editor",
+        line: "Replaced a Canva site with their own, and grew leads by 60%.",
+        slug: "boujeeworks",
+        short: "BoujeeWorks", // menu label
+        diagram: "boujee",
+        bullets: [
+          "Moved off a Canva website onto a custom site on their own domain.",
+          "Their edits play right on the page, sorted into long videos, Shorts and 3D effects, beside the channels' real results.",
+          "Overall lead generation up 60%: the site now brings them new clients.",
+        ],
+      },
+      // DRAFT, from the live site (arcfield-autonomy.vercel.app). The owner's own platform.
+      // Our copy names no past employer and none of its figures.
+      {
+        n: "Arcfield · our own product",
+        tag: "Dashboard · Website", // DRAFT
+        title: "Arcfield, fleet software for robotics teams",
+        line: "Our own site for selling fleet software, with a live dashboard robotics teams can try.",
+        slug: "arcfield",
+        short: "Arcfield", // menu label
+        diagram: "arcfield",
+        bullets: [
+          "A live, simulated fleet dashboard: robots move on a map while their telemetry and service logs update as they go.",
+          "Three scenarios (a truck yard, a warehouse and a city) show the same tools at work in different settings.",
+          "A terminal-style design that robotics engineers feel at home in, with one next step: book a 30-minute call.",
         ],
       },
       {

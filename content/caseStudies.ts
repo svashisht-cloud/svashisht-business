@@ -123,6 +123,98 @@ export const caseStudies: CaseStudy[] = [
       outcome: "",
     },
   },
+  {
+    slug: "boujeeworks",
+    fig: "Video editor website",
+    role: "Designed and built the site end to end, and moved it to their own domain",
+    stack: ["HTML", "CSS", "JavaScript", "YouTube embeds", "Vercel"],
+    status: "Live",
+    url: "https://boujeeworks.com/",
+    // DRAFT: the Canva switch and the 60% figure are the owner's; the rest is from the live site.
+    problem: [
+      "Boujee, a YouTube video editor, had a website built in Canva: a template that didn't live up to their editing.",
+      "They needed a site that shows the edits and the results behind them, and turns visiting creators into leads.",
+    ],
+    built: [
+      {
+        title: "Results up front",
+        text: "The page opens on the numbers channels care about (views on edited videos, the biggest episode, creators worked with), with every figure taken from public YouTube counts.",
+      },
+      {
+        title: "Work that plays in place",
+        text: "Long-form, Shorts and 3D/VFX edits grouped by type, each one playing from YouTube right on the page, with a call to action under every group.",
+      },
+      {
+        title: "Case studies by channel",
+        text: "Each client channel gets its own story: the before, the after, its top videos with view counts and the editing skills behind them.",
+      },
+      {
+        title: "Two clear offers",
+        text: "Per-video editing and an end-to-end channel partnership, side by side, with a free test edit to lower the risk of saying yes.",
+      },
+      {
+        title: "Always one tap from a chat",
+        text: "A “Let's chat” button in the header, after every section and floating on screen, leading to a short inquiry form.",
+      },
+    ],
+    how: [
+      { title: "Land", text: "Creators arrive on the headline numbers and the guarantee." },
+      { title: "Watch", text: "They play real edits and see the results for channels like theirs." },
+      { title: "Choose", text: "They pick editing or the full partnership, or start with a free test edit." },
+      { title: "Chat", text: "One tap opens the inquiry form; Boujee replies personally." },
+    ],
+    outcome: [
+      "Off Canva and onto a custom site on their own domain.",
+      "Overall lead generation up 60% with the new site.",
+    ],
+    prompts: { role: "", stack: "", problem: "", built: "", how: "", outcome: "" },
+  },
+  {
+    slug: "arcfield",
+    fig: "Arcfield fleet dashboard",
+    role: "Our own platform: product, design, code and launch",
+    stack: ["HTML", "CSS", "JavaScript", "SVG animation", "Vercel"],
+    status: "Live",
+    url: "https://arcfield-autonomy.vercel.app/",
+    // DRAFT, from the live site. Names no past employer and none of its figures.
+    problem: [
+      "Robotics teams need fleet software (ops dashboards, live telemetry, log pipelines), but every hour their autonomy engineers spend on it is an hour away from autonomy.",
+      "We wanted a site that sells that software to them by letting them try it, not by describing it.",
+    ],
+    built: [
+      {
+        title: "A live fleet simulation",
+        text: "Robots move on a map in real time: they reserve lanes, yield, stop for obstacles and charge, all simulated in the browser.",
+      },
+      {
+        title: "Three scenarios",
+        text: "A truck yard, a warehouse with mobile robots and a city with robotaxis, each with its own map, vehicles and events.",
+      },
+      {
+        title: "Telemetry and logs beside the map",
+        text: "A telemetry panel (speed, position, battery, sensor health, task) and a log panel streaming messages from every service, updating from the same simulation.",
+      },
+      {
+        title: "Fleet tooling case studies",
+        text: "Past projects in operations dashboards, field data capture, reliability tooling and 3D visualization, each with the problem, what was built and the stack.",
+      },
+      {
+        title: "Built for engineers",
+        text: "A terminal-style design with keyboard navigation through the case studies, and one clear next step: book a 30-minute call.",
+      },
+    ],
+    how: [
+      { title: "Land", text: "Robotics teams see the fleet dashboard running on the first screen." },
+      { title: "Explore", text: "They read the case studies and switch between the yard, warehouse and city scenarios." },
+      { title: "Inspect", text: "They watch one vehicle's telemetry and logs update live." },
+      { title: "Book", text: "One step to a 30-minute call." },
+    ],
+    outcome: [
+      "Live, with a working demo visitors can try before they get in touch.",
+      "The kind of dashboard a robotics team would hire us to build, shown running instead of described.",
+    ],
+    prompts: { role: "", stack: "", problem: "", built: "", how: "", outcome: "" },
+  },
 ];
 
 export function getCaseStudy(slug: string) {

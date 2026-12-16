@@ -64,6 +64,10 @@ export const ai = {
         text: "Mridul Pahwa: a custom project dashboard where the photographer adds and manages every project and edits his site's text without touching code.",
         caseSlug: "photographer-portfolio",
       },
+      {
+        text: "Arcfield: our own fleet software for robotics teams, with a live dashboard showing robots on a map, their readings and their logs updating as they move.",
+        caseSlug: "arcfield",
+      },
     ] as { text: string; caseSlug?: string; href?: string; linkLabel?: string }[],
     tools: ["OpenAI", "Anthropic Claude", "Python", "Next.js", "TypeScript", "PostgreSQL", "Supabase", "AWS"],
     howLabel: "How we'll work",
