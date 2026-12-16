@@ -1,7 +1,7 @@
 // Shared contact-form schema and validation (used by the form and the route handler).
 
-// DRAFT (site review): the visitor picks what they need first; the budget
-// options follow that answer.
+// What the visitor needs comes from the page they're on (hidden field): a
+// website on the main site, AI software on /solutions/ai. Budget options follow it.
 export const NEED_OPTIONS = ["A website", "AI software"] as const;
 export type Need = (typeof NEED_OPTIONS)[number];
 

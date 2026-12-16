@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { links } from "./content/site";
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -9,10 +10,14 @@ const nextConfig: NextConfig = {
       // Portfolio and Real Estate merged into one Websites service.
       { source: "/services/portfolios", destination: "/services/websites", permanent: true },
       { source: "/services/real-estate", destination: "/services/websites", permanent: true },
-      // Automation, Dashboards and Apps merged into AI Solutions.
-      { source: "/services/automation", destination: "/services/ai", permanent: true },
-      { source: "/services/dashboards", destination: "/services/ai", permanent: true },
-      { source: "/services/product-development", destination: "/services/ai", permanent: true },
+      // AI software moved off the main (creators) site to its own landing page;
+      // Automation, Dashboards and Apps were merged into it earlier.
+      { source: "/services/ai", destination: "/solutions/ai", permanent: true },
+      { source: "/services/automation", destination: "/solutions/ai", permanent: true },
+      { source: "/services/dashboards", destination: "/solutions/ai", permanent: true },
+      { source: "/services/product-development", destination: "/solutions/ai", permanent: true },
+      // Branded booking link (links.booking); points at the booking tool.
+      { source: links.booking, destination: links.calendly, permanent: false },
     ];
   },
 };

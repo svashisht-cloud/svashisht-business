@@ -75,6 +75,114 @@ function Icon({ path }: { path: string }) {
   );
 }
 
+/** A made-up person: head and shoulders, in one of four looks (`tone`). */
+function Person({ tone = 0, className = "" }: { tone?: number; className?: string }) {
+  return <i className={`${s.person} ${className}`} data-tone={tone % 4} />;
+}
+
+/** A round avatar with a made-up person in it. */
+function Avatar({ tone = 0, className = "" }: { tone?: number; className?: string }) {
+  return (
+    <i className={`${s.avatar} ${className}`} data-tone={tone % 4}>
+      <Person tone={tone} />
+    </i>
+  );
+}
+
+/** A video thumbnail: a scene, the creator, big title text, a duration and (optionally) how much was watched. */
+function Thumb({ v, tone, text, mark, duration, watched, big }: { v: number; tone: number; text: string; mark?: string; duration: string; watched?: number; big?: boolean }) {
+  return (
+    <span className={`${s.video} ${big ? s.videoBig : ""}`}>
+      <Pic v={v} className={s.thumbScene} />
+      <Person tone={tone} className={s.thumbPerson} />
+      <b className={s.thumbText}>
+        {text}
+        {mark && <em>{mark}</em>}
+      </b>
+      {big && <i className={s.play}>▶</i>}
+      <small className={s.duration}>{duration}</small>
+      {watched != null && <i className={s.watched} style={{ "--w": `${watched}%` } as React.CSSProperties} />}
+    </span>
+  );
+}
+
+/** Podcast cover art: a table setting seen from above, the show's name, the episode. */
+function CoverArt({ v = 0, ep, mini }: { v?: number; ep?: string; mini?: boolean }) {
+  return (
+    <span className={`${s.coverArt} ${mini ? s.coverMini : ""}`} data-v={v % 3}>
+      <i className={s.plate} />
+      <i className={s.fork} />
+      <i className={s.knife} />
+      {!mini && <b className={s.coverTitle}>The Long Table</b>}
+      {ep && <small className={s.epBadge}>{ep}</small>}
+    </span>
+  );
+}
+
+/** A made-up painting: river, herons, fog or dusk, on paper. */
+function Art({ kind, className = "" }: { kind: "river" | "herons" | "fog" | "dusk"; className?: string }) {
+  return (
+    <span className={`${s.pic} ${s.art} ${className}`} data-art={kind}>
+      {kind === "river" && (
+        <>
+          <i className={s.ridge} />
+          <i className={s.river} />
+          <i className={`${s.river} ${s.riverB}`} />
+        </>
+      )}
+      {kind === "herons" && (
+        <>
+          <i className={s.water} />
+          <i className={s.heron} />
+          <i className={`${s.heron} ${s.heronB}`} />
+        </>
+      )}
+      {kind === "fog" && (
+        <>
+          <i className={`${s.trees} ${s.treesFar}`} />
+          <i className={s.trees} />
+        </>
+      )}
+      {kind === "dusk" && (
+        <>
+          <i className={s.sun} />
+          <i className={s.water} />
+        </>
+      )}
+    </span>
+  );
+}
+
+/** A film still: sky, sun, hills and small figures. v0 dusk (a couple), v1 morning, v2 night. */
+function Film({ v = 0, className = "" }: { v?: number; className?: string }) {
+  return (
+    <span className={`${s.pic} ${s.film} ${className}`} data-film={v % 3}>
+      <i className={s.filmSun} />
+      <i className={s.far} />
+      <i className={s.near} />
+      <i className={s.figure} />
+      {v % 3 === 0 && <i className={`${s.figure} ${s.figureB}`} />}
+    </span>
+  );
+}
+
+/** A platform game in progress, for the stream. */
+function Game() {
+  return (
+    <span className={`${s.pic} ${s.game}`}>
+      <i className={s.stars} />
+      <i className={s.ground} />
+      <i className={s.plat} style={{ left: "16%", bottom: "30%", width: "16%" }} />
+      <i className={s.plat} style={{ left: "40%", bottom: "46%", width: "12%" }} />
+      <i className={s.plat} style={{ left: "60%", bottom: "28%", width: "18%" }} />
+      <i className={s.coin} style={{ left: "44%", bottom: "58%" }} />
+      <i className={s.coin} style={{ left: "48%", bottom: "58%" }} />
+      <i className={s.coin} style={{ left: "66%", bottom: "38%" }} />
+      <i className={s.runner} />
+    </span>
+  );
+}
+
 /* Centred logo, links split either side, full-bleed hero, packages, masonry gallery. */
 function Photographer() {
   return (
@@ -141,7 +249,7 @@ function Photographer() {
 }
 
 /* A creator's own homepage: portrait avatar + Subscribe, featured video beside its
-   title, latest videos that update themselves, a brand strip. */
+   title and chapters, latest videos that update themselves, a brand strip. */
 function YouTuber() {
   return (
     <>
@@ -163,15 +271,22 @@ function YouTuber() {
       </div>
       <div className={s.flow}>
         <div className={s.featured}>
-          <span className={s.video}>
-            <Pic v={1} />
-            <i className={s.play}>▶</i>
-            <small className={s.duration}>18:42</small>
-          </span>
+          <Thumb v={1} tone={0} text="10 days," mark="on foot" duration="18:42" watched={34} big />
           <span className={s.featuredText}>
             <small className={s.kicker}>New every Friday</small>
             <b className={s.headline}>I hiked the whole coast in 10 days</b>
-            <small>1.2M views · 3 days ago</small>
+            <small>1.2M views · 3 days ago · 48K likes</small>
+            <span className={s.chapters}>
+              <small>
+                <b>0:00</b> The plan
+              </small>
+              <small>
+                <b>3:12</b> Day 1: fog and 30 km
+              </small>
+              <small>
+                <b>11:40</b> The hardest climb
+              </small>
+            </span>
             <span className={s.row2}>
               <span className={s.btn}>Watch now</span>
               <span className={`${s.btnGhost} ${s.pinHost}`}>
@@ -188,17 +303,14 @@ function YouTuber() {
         <div className={`${s.latest} ${s.pinHost}`}>
           <Pin n={1} />
           {[
-            ["Packing for 10 days", "88K views"],
-            ["Best budget tent?", "120K views"],
-            ["Lost on day 3", "64K views"],
-          ].map(([title, views], i) => (
-            <span key={title} className={s.thumb}>
-              <span className={s.video}>
-                <Pic v={i + 2} />
-                <i className={s.playSm}>▶</i>
-              </span>
-              <b>{title}</b>
-              <small>{views}</small>
+            { title: "Packing for 10 days", meta: "88K views · 1 week ago", text: "What I", mark: "packed", d: "12:08", tone: 0, w: 100 },
+            { title: "Best budget tent?", meta: "120K views · 2 weeks ago", text: "$40 vs", mark: "$400", d: "16:55", tone: 0 },
+            { title: "Lost on day 3", meta: "64K views · 3 weeks ago", text: "We got", mark: "lost", d: "9:31", tone: 1 },
+          ].map((x, i) => (
+            <span key={x.title} className={s.thumb}>
+              <Thumb v={i + 2} tone={x.tone} text={x.text} mark={x.mark} duration={x.d} watched={x.w} />
+              <b>{x.title}</b>
+              <small>{x.meta}</small>
             </span>
           ))}
         </div>
@@ -206,6 +318,11 @@ function YouTuber() {
           <span>
             <b>Brands: work with me</b>
             <small>Send your budget and dates in one form.</small>
+          </span>
+          <span className={s.brands}>
+            <i>RIDGELINE</i>
+            <i>Camp&amp;Co</i>
+            <i>northpaw</i>
           </span>
           <span className={s.btn}>Start a collab</span>
         </div>
@@ -216,7 +333,8 @@ function YouTuber() {
 
 const WAVE = [4, 7, 5, 9, 6, 10, 8, 5, 7, 11, 9, 6, 8, 5, 9, 7, 10, 6, 4, 7, 9, 5, 8, 6, 10, 7, 5, 8, 6, 4];
 
-/* Round cover mark, "Listen on" icons, centred episode hero with waveform, numbered list. */
+/* Round cover mark, "Listen on" icons, the episode beside its cover art (guest, player,
+   show notes), and an episode list with small covers. */
 function Podcaster() {
   return (
     <>
@@ -246,34 +364,54 @@ function Podcaster() {
         </span>
       </div>
       <div className={s.flow}>
-        <div className={s.centreHero}>
+        <div className={s.epHero}>
           <span className={s.cover}>
-            <Pic v={2} />
-            <b className={s.coverTitle}>The Long Table</b>
+            <CoverArt ep="EP 48" />
           </span>
-          <small className={s.kicker}>Episode 48 · with chef Dana Ruiz</small>
-          <b className={s.headline}>Building a business from your kitchen</b>
-          <span className={`${s.player} ${s.pinHost}`}>
-            <Pin n={1} />
-            <i className={s.playRound}>▶</i>
-            <span className={s.wave}>
-              {WAVE.map((h, i) => (
-                <i key={i} style={{ height: `${h * 9}%` }} data-on={i < 9 || undefined} />
-              ))}
+          <span className={s.epText}>
+            <small className={s.kicker}>New episode · June 12</small>
+            <b className={s.headline}>Building a business from your kitchen</b>
+            <span className={s.guest}>
+              <Avatar tone={1} />
+              <span>
+                <b>Dana Ruiz</b>
+                <small>Chef and owner, Casa Ruiz</small>
+              </span>
             </span>
-            <small>14:05 / 52:00</small>
+            <span className={`${s.player} ${s.pinHost}`}>
+              <Pin n={1} />
+              <i className={s.playRound}>▶</i>
+              <span className={s.wave}>
+                {WAVE.map((h, i) => (
+                  <i key={i} style={{ height: `${h * 9}%` }} data-on={i < 9 || undefined} />
+                ))}
+              </span>
+              <small>14:05 / 52:00</small>
+              <small className={s.speed}>1×</small>
+            </span>
+            <span className={s.epLinks}>
+              <small>Show notes</small>
+              <small>Transcript</small>
+              <small>Timestamps</small>
+              <small className={s.rating}>★★★★★ 4.9 · 1.2K ratings</small>
+            </span>
           </span>
         </div>
         <div className={`${s.list} ${s.pinHost}`}>
           <Pin n={3} />
           {[
-            ["47", "Why we stopped chasing downloads", "41 min"],
-            ["46", "Hosting a dinner for 200", "58 min"],
-            ["45", "Your first ten listeners", "36 min"],
-          ].map(([n, title, d]) => (
+            ["47", "Why we stopped chasing downloads", "with Theo Park", "Jun 5", "41 min"],
+            ["46", "Hosting a dinner for 200", "with Amara Osei", "May 29", "58 min"],
+            ["45", "Your first ten listeners", "solo episode", "May 22", "36 min"],
+          ].map(([n, title, guest, date, d], i) => (
             <span key={n} className={s.listRow}>
               <b className={s.epN}>{n}</b>
-              <b>{title}</b>
+              <CoverArt v={i + 1} mini />
+              <span>
+                <b>{title}</b>
+                <small>{guest}</small>
+              </span>
+              <small>{date}</small>
               <small>{d}</small>
               <i className={s.playMini}>▶</i>
             </span>
@@ -291,7 +429,8 @@ function Podcaster() {
   );
 }
 
-/* Left sidebar like a gallery wall label, an offset hero artwork, prints hung at different heights. */
+/* Left sidebar like a gallery wall label (with a newsletter), an offset hero artwork with
+   edition and sizes, prints hung at different heights. */
 function Artist() {
   return (
     <div className={s.sidebarLayout}>
@@ -306,6 +445,12 @@ function Artist() {
           </small>
           <small>About</small>
         </span>
+        <span className={s.notes}>
+          <b>Studio notes</b>
+          <small>New work and print drops, once a month.</small>
+          <span className={s.chatInput}>Your email</span>
+        </span>
+        <small className={s.handle}>@inkwell.studio</small>
         <small className={s.openNote}>
           <i /> Commissions open
         </small>
@@ -314,24 +459,38 @@ function Artist() {
         <div className={s.offset}>
           <span className={`${s.artwork} ${s.pinHost}`}>
             <Pin n={3} corner="in" />
-            <Pic v={3} />
+            <Art kind="river" />
           </span>
           <span className={s.caption}>
             <small className={s.kicker}>New series · 2026</small>
             <b className={s.headline}>Quiet Rivers</b>
-            <small>Ink and watercolour on cotton paper.</small>
+            <small>Ink and watercolour on cotton paper. Limited edition of 50, signed and numbered.</small>
+            <span className={s.sizes}>
+              <small data-on="">A4 · $55</small>
+              <small>A3 · $85</small>
+              <small>A2 · $140</small>
+            </span>
             <span className={s.btn}>Shop prints</span>
           </span>
         </div>
         <div className={`${s.hung} ${s.pinHost}`}>
           <Pin n={1} />
-          {[
-            ["River at dusk", "$65"],
-            ["Two herons", "$80"],
-            ["Morning fog", "$55"],
-          ].map(([title, price], i) => (
+          {(
+            [
+              ["River at dusk", "$65", "dusk", ""],
+              ["Two herons", "$80", "herons", "3 left"],
+              ["Morning fog", "$55", "fog", "Sold out"],
+            ] as const
+          ).map(([title, price, kind, note]) => (
             <span key={title} className={s.hangItem}>
-              <Pic v={i} className={s.print} />
+              <span className={s.printWrap}>
+                <Art kind={kind} className={s.print} />
+                {note && (
+                  <small className={s.printNote} data-sold={note === "Sold out" || undefined}>
+                    {note}
+                  </small>
+                )}
+              </span>
               <small>
                 {title} <b className={s.tag}>{price}</b>
               </small>
@@ -343,12 +502,14 @@ function Artist() {
   );
 }
 
-const CHAT = [
-  ["mossy", "that jump was insane"],
-  ["kai_02", "first time here, hi!"],
-  ["lunabyte", "gifted 5 subs"],
-  ["tomtom", "clip it clip it"],
-  ["ren", "GG"],
+/* [user, message, badge colour, kind]: kind "alert" highlights a gifted-subs line, "emote" adds one. */
+const CHAT: [string, string, string, string?][] = [
+  ["mossy", "that jump was insane", "#ff9f1c", "emote"],
+  ["kai_02", "first time here, hi!", "#2ec4b6"],
+  ["lunabyte", "gifted 5 subs!", "#e71d36", "alert"],
+  ["tomtom", "clip it clip it", "#9146ff", "emote"],
+  ["ren", "GG, PB pace?", "#3a86ff"],
+  ["fern.irl", "the cat is back", "#ff5fa2"],
 ];
 const SCHEDULE = [
   ["Mon", "7 pm", "Speedruns"],
@@ -360,7 +521,7 @@ const SCHEDULE = [
   ["Sun", "", ""],
 ];
 
-/* Live badge in the nav, stream + chat hero, weekly schedule, merch strip. */
+/* Live badge in the nav, stream (game, split timer, webcam) + chat, stream info, weekly schedule, merch strip. */
 function Streamer() {
   return (
     <>
@@ -384,22 +545,51 @@ function Streamer() {
       <div className={s.flow}>
         <div className={s.streamRow}>
           <span className={s.video}>
-            <Pic v={2} />
+            <Game />
             <Pin n={1} corner="tr" flip />
             <small className={s.onAir}>
               <i /> Live · 2,431 watching
             </small>
+            <span className={s.hud}>
+              <b>41:12.4</b>
+              <small>
+                Forest <em data-good="">−0.4</em>
+              </small>
+              <small>
+                Caves <em>+1.1</em>
+              </small>
+              <small>Summit —</small>
+            </span>
+            <span className={s.cam}>
+              <Person tone={3} className={s.camPerson} />
+            </span>
             <small className={s.streamTitle}>Speedrun practice, any% · day 41</small>
           </span>
           <span className={s.chat}>
             <small className={s.kicker}>Stream chat</small>
-            {CHAT.map(([u, m]) => (
-              <small key={u}>
-                <b>{u}</b> {m}
+            {CHAT.map(([u, m, c, kind]) => (
+              <small key={u} className={kind === "alert" ? s.alert : undefined}>
+                <i className={s.chatBadge} style={{ background: c }} />
+                <b style={kind === "alert" ? undefined : { color: c }}>{u}</b> {m}
+                {kind === "emote" && <i className={s.emote} />}
               </small>
             ))}
             <span className={s.chatInput}>Send a message</span>
           </span>
+        </div>
+        <div className={s.streamInfo}>
+          <Avatar tone={3} />
+          <span>
+            <b>Pixel Den</b>
+            <small>Speedrunning a cosy platformer, one death at a time</small>
+          </span>
+          <span className={s.chips}>
+            <small>Speedrun</small>
+            <small>English</small>
+            <small>Chill</small>
+          </span>
+          <small className={s.followers}>48.2K followers</small>
+          <span className={s.btn}>Follow</span>
         </div>
         <div className={s.secHeadPlain}>
           <b>This week</b>
@@ -427,7 +617,7 @@ function Streamer() {
   );
 }
 
-/* Menu-only nav, letterboxed showreel, projects listed like film credits. */
+/* Menu-only nav, letterboxed showreel (timecode, scrubber, festival laurel), films listed like credits. */
 function Videographer() {
   return (
     <>
@@ -443,28 +633,42 @@ function Videographer() {
       </div>
       <div className={s.flow}>
         <div className={s.reel}>
-          <Pic v={0} />
+          <Film v={0} />
           <Pin n={1} corner="in" />
+          <small className={s.timecode}>● 00:00:14:08 · 4K</small>
           <span className={s.reelText}>
             <small className={s.kicker}>Showreel 2026 · 1:32</small>
             <b className={s.headline}>Films that feel like the day did.</b>
           </span>
+          <span className={s.laurel}>
+            <small>Official selection</small>
+            <b>Northern Shorts 2025</b>
+          </span>
           <i className={s.reelPlay}>▶</i>
+          <i className={s.scrub} />
         </div>
         <div className={s.secHeadPlain}>
           <b>Selected films</b>
-          <small>Weddings · Brands · Music videos</small>
+          <span className={s.filters}>
+            <small data-on="">All</small>
+            <small>Weddings</small>
+            <small>Brands</small>
+            <small>Music videos</small>
+          </span>
         </div>
         <div className={`${s.credits} ${s.pinHost}`}>
           <Pin n={2} />
           {[
-            ["Ana & Theo", "Wedding film", "Director, editor", "2026"],
-            ["Field Coffee", "Brand film", "Director of photography", "2026"],
-            ["Low Tide", "Music video", "Director", "2025"],
-          ].map(([title, kind, role, year], i) => (
+            ["Ana & Theo", "Wedding film · 6:20", "Director, editor", "2026", ""],
+            ["Field Coffee", "Brand film · 1:45", "Director of photography", "2026", ""],
+            ["Low Tide", "Music video · 3:58", "Director", "2025", "Festival pick"],
+          ].map(([title, kind, role, year, award], i) => (
             <span key={title} className={s.creditRow}>
-              <Pic v={i + 1} className={s.creditPic} />
-              <b>{title}</b>
+              <Film v={i} className={s.creditPic} />
+              <b>
+                {title}
+                {award && <em className={s.award}>★ {award}</em>}
+              </b>
               <small>{kind}</small>
               <small>{role}</small>
               <small>{year}</small>
@@ -644,16 +848,26 @@ const LAYOUTS: Record<CreatorType, () => React.JSX.Element> = {
 const CLICKABLE = [
   s.navBtn, s.btn, s.btnGhost, s.subscribe, s.textLink, s.card, s.thumb, s.print, s.listRow,
   s.video, s.reel, s.listen,
-].map((c) => `.${c}`).concat([`.${s.links} > small`, `.${s.sideLinks} > *`, `.${s.secHeadPlain} small`]).join(", ");
+].map((c) => `.${c}`).concat([
+  `.${s.links} > small`, `.${s.sideLinks} > *`, `.${s.secHeadPlain} small`, `.${s.sizes} > small`, `.${s.epLinks} > small`,
+]).join(", ");
 
-export function CreatorSiteMock({ type, style, pins }: { type: CreatorType; style: SiteStyle; pins?: Pins }) {
+export type Device = "desktop" | "mobile";
+
+/**
+ * device "mobile" draws the same site on a phone: the page is laid out as a
+ * container 2.5× the screen's width and only its first 40% (`.site`) shows, so
+ * every cqi size grows 2.5× relative to the screen, like real mobile type; the
+ * `[data-device="mobile"]` rules in the CSS then restack each layout.
+ */
+export function CreatorSiteMock({ type, style, pins, device = "desktop" }: { type: CreatorType; style: SiteStyle; pins?: Pins; device?: Device }) {
   const Layout = LAYOUTS[type];
   // Clicking something that looks clickable shows a note there: it's only a mockup.
   const [note, setNote] = useState<{ x: number; y: number; id: number } | null>(null);
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!note) return;
-    const t = setTimeout(() => setNote(null), 2200);
+    const t = setTimeout(() => setNote(null), 3000);
     return () => clearTimeout(t);
   }, [note]);
   const onClick = (e: MouseEvent) => {
@@ -664,15 +878,28 @@ export function CreatorSiteMock({ type, style, pins }: { type: CreatorType; styl
   };
 
   return (
-    <div ref={frame} className={s.frame} data-type={type} data-style={style} aria-hidden="true" onClick={onClick}>
-      <div className={s.chrome}>
-        <span className={s.dots}>
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className={s.url}>{URLS[type]}</span>
-      </div>
+    <div ref={frame} className={s.frame} data-type={type} data-style={style} data-device={device} aria-hidden="true" onClick={onClick}>
+      {device === "mobile" ? (
+        <div className={s.status}>
+          <b>9:41</b>
+          <i className={s.island} />
+          <span className={s.signal}>
+            <i />
+            <i />
+            <i />
+            <i className={s.battery} />
+          </span>
+        </div>
+      ) : (
+        <div className={s.chrome}>
+          <span className={s.dots}>
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={s.url}>{URLS[type]}</span>
+        </div>
+      )}
       <div className={s.page}>
         {/* key: replays the fade when the type changes */}
         <div key={type} className={s.site}>
@@ -681,6 +908,11 @@ export function CreatorSiteMock({ type, style, pins }: { type: CreatorType; styl
           </PinCtx.Provider>
         </div>
       </div>
+      {device === "mobile" && (
+        <div className={s.mobileBar}>
+          <span>{URLS[type]}</span>
+        </div>
+      )}
       {note && (
         <span
           key={note.id}

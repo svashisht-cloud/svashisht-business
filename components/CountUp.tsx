@@ -2,22 +2,26 @@
 
 import { useLayoutEffect, useRef } from "react";
 
+/** One number with optional text around it ("$15/yr", "1,000+", "24h"). Ranges
+ * and ratios ("2–4 wks", "24/7") have two numbers, so they don't count. */
+const FIGURE = /^(\D*?)(\d[\d,]*)(\D*)$/;
+
 /**
- * Shows a figure like "1,000+" and counts up to it the first time it comes into
- * view. The server and no-JS render show the final value; reduced motion skips the
- * count. A hidden copy of the final value keeps the width fixed while it counts.
+ * Shows a figure like "1,000+" and counts up to it once, when the page loads (the
+ * hero is in view then). The server and no-JS render show the final value; reduced
+ * motion skips the count. A hidden copy of the final value keeps the width fixed.
  */
 export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const m = value.match(/^([\d,]+)(.*)$/);
+  const m = value.match(FIGURE);
 
   useLayoutEffect(() => {
-    const m = value.match(/^([\d,]+)(.*)$/);
+    const m = value.match(FIGURE);
     const el = ref.current;
     if (!el || !m || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const target = Number(m[1].replace(/,/g, ""));
-    const suffix = m[2];
-    const fmt = (n: number) => Math.round(n).toLocaleString("en-US") + suffix;
+    const [, prefix, digits, suffix] = m;
+    const target = Number(digits.replace(/,/g, ""));
+    const fmt = (n: number) => prefix + Math.round(n).toLocaleString("en-US") + suffix;
     el.textContent = fmt(0);
     let raf = 0;
     const run = () => {

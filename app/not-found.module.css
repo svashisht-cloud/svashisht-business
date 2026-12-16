@@ -1,0 +1,23 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--head-gap);
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+}
+.title {
+  margin-top: 8px;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 0.96;
+  letter-spacing: -0.048em;
+  font-weight: 700;
+}
+.text {
+  max-width: 520px;
+  margin-bottom: var(--space-5);
+  font-size: 18px;
+  color: var(--muted-1);
+}

@@ -2,22 +2,19 @@ import Link from "next/link";
 import { Spotlight } from "./Spotlight";
 import { linkProps, links, site } from "@/content/site";
 import { Label } from "./Label";
-import { AiMock } from "./AiMock";
 import { SiteMock } from "./SiteMock";
 import s from "./Services.module.css";
 import { accent } from "./Accent";
 
-/** Illustrative mockup per service card (drawn in CSS, made-up data). */
-const mocks: Record<string, () => React.JSX.Element> = { ai: AiMock, websites: SiteMock };
-
-/** Services overview: a dark intro band, then one large visual card per service. */
+/** Services overview: a dark intro band, then one wide card for the service
+ * (an illustrative creator site drawn in CSS beside the summary). */
 export function Services() {
   const sv = site.services;
   return (
     <section id="services" className={s.section} aria-labelledby="services-title">
       <div className={`${s.side} on-dark spec`}>
         <Spotlight />
-        <Label n="04" title={sv.label} tone="dark" />
+        <Label title={sv.label} tone="dark" />
         <div className={s.sideBody}>
           <h2 id="services-title" className={`${s.heading} reveal-mask`}>
             {accent(sv.heading)}
@@ -32,13 +29,12 @@ export function Services() {
       </div>
       <ul className={`${s.grid} spec reveal-seq`}>
         {sv.items.map((item) => {
-          const Mock = mocks[item.slug] ?? AiMock;
           return (
             <li key={item.slug}>
               <Link href={`/services/${item.slug}`} className={s.card} data-slug={item.slug}>
                 {/* Illustrative visual on a dark stage (stays dark in both themes). */}
                 <div className={`${s.visual} on-dark`} aria-hidden="true">
-                  <Mock />
+                  <SiteMock />
                   <span className={s.shade} />
                   <span className={s.arrow}>↗</span>
                 </div>

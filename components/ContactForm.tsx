@@ -1,39 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { links, site } from "@/content/site";
-import { onNeed } from "@/lib/need";
-import { BUDGET_OPTIONS, NEED_OPTIONS, isNeed, type ContactErrors, type Need } from "@/lib/contact";
+import { BUDGET_OPTIONS, type ContactErrors, type Need } from "@/lib/contact";
 import s from "./ContactForm.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function ContactForm() {
+/**
+ * Four fields. What the visitor needs comes from the page they're on (a website
+ * on the main site, AI software on /solutions/ai) and is sent as a hidden field.
+ */
+export function ContactForm({ need }: { need: Need }) {
   const f = site.contact.fields;
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [need, setNeed] = useState<Need | "">("");
   const [budget, setBudget] = useState("");
-
-  // The hero door a visitor picks pre-selects "What do you need?", until they
-  // choose in the form themselves.
-  const chosen = useRef(false);
-  useEffect(
-    () =>
-      onNeed((n) => {
-        if (!chosen.current && isNeed(n)) {
-          setNeed(n);
-          setBudget("");
-        }
-      }),
-    [],
-  );
-
-  const pickNeed = (n: Need) => {
-    chosen.current = true;
-    setNeed(n);
-    setBudget("");
-  };
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,9 +31,7 @@ export function ContactForm() {
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: ContactErrors };
       if (res.ok && json.ok) {
         form.reset();
-        setNeed("");
         setBudget("");
-        chosen.current = false;
         setStatus("sent");
       } else if (json.errors) {
         setErrors(json.errors);
@@ -80,22 +60,7 @@ export function ContactForm() {
 
   return (
     <form className={s.form} onSubmit={onSubmit}>
-      <fieldset
-        className={s.needs}
-        aria-invalid={errors.need ? true : undefined}
-        aria-describedby={errors.need ? "contact-need-error" : undefined}
-      >
-        <legend>{f.need.label}</legend>
-        <div className={s.needRow}>
-          {NEED_OPTIONS.map((o) => (
-            <label key={o} className={s.need} data-need={o === "A website" ? "website" : "ai"}>
-              <input type="radio" name="need" value={o} required checked={need === o} onChange={() => pickNeed(o)} />
-              <span>{o}</span>
-            </label>
-          ))}
-        </div>
-        {err("need")}
-      </fieldset>
+      <input type="hidden" name="need" value={need} />
       <div className={s.field}>
         <label htmlFor="contact-name">{f.name.label}</label>
         <input {...field("name")} type="text" autoComplete="name" required maxLength={100} placeholder={f.name.placeholder} />
@@ -108,14 +73,14 @@ export function ContactForm() {
       </div>
       <div className={s.field}>
         <label htmlFor="contact-message">{f.message.label}</label>
-        <textarea {...field("message")} rows={4} required minLength={10} maxLength={5000} placeholder={(need && f.message.placeholders[need]) || f.message.placeholder} />
+        <textarea {...field("message")} rows={4} required minLength={10} maxLength={5000} placeholder={f.message.placeholders[need] || f.message.placeholder} />
         {err("message")}
       </div>
       <div className={s.field}>
         <label htmlFor="contact-budget">{f.budget.label}</label>
-        <select {...field("budget")} value={budget} onChange={(e) => setBudget(e.target.value)} disabled={!need}>
-          <option value="">{need ? f.budget.placeholder : "Choose what you need first"}</option>
-          {(need ? BUDGET_OPTIONS[need] : []).map((o) => (
+        <select {...field("budget")} value={budget} onChange={(e) => setBudget(e.target.value)}>
+          <option value="">{f.budget.placeholder}</option>
+          {BUDGET_OPTIONS[need].map((o) => (
             <option key={o} value={o}>
               {o}
             </option>

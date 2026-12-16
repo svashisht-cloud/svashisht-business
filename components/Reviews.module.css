@@ -5,7 +5,7 @@
   padding: var(--pad-y) var(--pad-x);
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--section-gap);
 }
 .body {
   flex: 1;

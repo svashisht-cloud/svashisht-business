@@ -8,7 +8,10 @@
 
 
 export const links = {
-  booking: "https://calendly.com/shubhv2/30min",
+  // Branded booking link: /book redirects to `calendly` (next.config.ts), so the
+  // address people see and share is ours, and the booking tool can change later.
+  booking: "/book",
+  calendly: "https://calendly.com/shubhv2/30min",
   email: "mailto:shubh@fortesolutions.in",
   linkedin: "https://www.linkedin.com/in/shubh-vashisht/",
   github: "https://github.com/svashisht-cloud",
@@ -27,15 +30,19 @@ export function whatsappHref() {
   return `https://wa.me/${links.whatsappNumber}?text=${encodeURIComponent(links.whatsappMessage)}`;
 }
 
-/** Props for a link: external URLs open in a new tab. */
+/** Props for a link: external URLs (and the booking redirect) open in a new tab. */
 export function linkProps(href: string) {
-  return /^https?:\/\//.test(href) ? { href, target: "_blank", rel: "noopener noreferrer" } : { href };
+  return /^https?:\/\//.test(href) || href === links.booking
+    ? { href, target: "_blank", rel: "noopener noreferrer" }
+    : { href };
 }
 
 export const site = {
   name: "Forte",
   /** Shown on hover over a live site preview (Work, service pages). */
   previewCue: "Scroll inside to explore",
+  /** Button over a site screenshot; clicking loads the live site. DRAFT */
+  previewLoad: "Explore the live site",
   // Navbar button (short form of the hero CTA). DRAFT
   nav: { book: "Book a call" },
   // DRAFT: shown at the top of the menu drawer. Update it as your calendar changes.
@@ -43,31 +50,26 @@ export const site = {
 
   seo: {
     // DRAFT: page title and description match the hero.
-    title: "Forte · Websites for creators and AI software for small businesses", // DRAFT
+    title: "Forte · Custom websites for creators", // DRAFT
     description:
-      "We build custom websites that help creators grow their brand, and AI-powered software that saves small businesses hours every week. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
+      "Custom websites for photographers, YouTubers, podcasters, artists and realtors: fast, yours to own, and built to turn your audience into clients. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
   },
 
   hero: {
-    eyebrow: "Websites for creators · AI solutions", // DRAFT
-    // DRAFT: the hero rotates through these, one per service: headline and
-    // subline change together. The first slide is what screen readers, no-JS
-    // visitors, reduced-motion visitors and the share image get.
+    eyebrow: "Websites for creators", // DRAFT
+    // One headline (the site is for creators; AI software has its own page,
+    // /solutions/ai). Kept as a list for HeroRotator, which rotates only when
+    // there's more than one slide.
     slides: [
       {
         // "{creators}" becomes a chip that cycles through `creatorKinds`.
         // It sits last, so shorter kinds leave space at the end of the line, not mid-sentence.
         headline: "Custom websites that grow your *brand*, made for {creators}",
         subline:
-          "Fast, good-looking websites that show off your work and turn your audience into clients. Fixed price, weekly demos, and a reply within 24 hours.",
-      },
-      {
-        headline: "AI-powered software that makes your business more efficient.",
-        subline:
-          "AI assistants, automations and dashboards that save your team hours every week. Fixed price, weekly demos, and a reply within 24 hours.",
+          "Fast, good-looking websites that show off your work and turn your audience into clients, for a fixed price.",
       },
     ],
-    // DRAFT: kinds of creator shown in the rotating chip on the creator slide,
+    // DRAFT: kinds of creator shown in the rotating chip,
     // in their platform's colours (icon from simple-icons; "camera" is our own).
     creatorKinds: [
       { label: "YouTubers", icon: "youtube" },
@@ -78,29 +80,16 @@ export const site = {
       { label: "Streamers", icon: "twitch" },
       { label: "Realtors", icon: "home" },
     ],
-    // DRAFT: the two "doors". Each switches the visual on the right.
-    doorsLabel: "Which one are you?",
-    doors: [
-      {
-        id: "websites",
-        who: "I'm a creator",
-        what: "Websites",
-        hint: "A live site we built: scroll and click around.",
-      },
-      {
-        id: "ai",
-        who: "I run a business",
-        what: "AI software",
-        hint: "Try it: click a low-stock item, then open the AI agent tab.",
-      },
-    ],
+    // Above the site preview in the hero visual. DRAFT
+    hint: "A real site we built. Click to explore it live.",
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
     secondaryCta: { label: "See the work", href: "#work" }, // DRAFT
-    // Strip at the bottom of the hero panel: three figures we can back. DRAFT
+    // Strip at the bottom of the hero panel: three figures we can back (they
+    // match the FAQ and Compare). Numbers count up once on load. DRAFT
     stats: [
-      { value: "24/7", label: "software support, with issues fixed in minutes, not hours" }, // DRAFT
-      { value: "1,000+", label: "signups on Forte Resume, the AI app we built and run" }, // DRAFT
-      { value: "24h", label: "reply to every enquiry, with weekly demos once we start" }, // DRAFT
+      { value: "2–4 wks", label: "to launch" },
+      { value: "$15/yr", label: "to run it" },
+      { value: "24h", label: "to reply" },
     ],
   },
 
@@ -115,10 +104,13 @@ export const site = {
     stylesLabel: "Style",
     featuresLabel: "What this site does for you",
     note: "Illustrative designs · made-up names",
+    // Desktop only: switch the mockup between its desktop and phone view (phones always show the phone view).
+    deviceLabel: "Preview on",
+    devices: { desktop: "Desktop", mobile: "Mobile" },
     // Shown under the mockup until a feature button is hovered or tapped. DRAFT
     pinHint: { hover: "Hover a point to see it on the site.", tap: "Tap a point to see it on the site." },
     // Shown where a visitor clicks a button or link inside the mockup. DRAFT
-    mockClick: "Just a preview: this won't take you anywhere.",
+    mockClick: "Just a preview. Book a call and we'll build the real one for you.",
     types: [
       {
         id: "photographer",
@@ -326,14 +318,13 @@ export const site = {
 
   services: {
     label: "Services",
-    heading: "Two things, done *properly*.", // DRAFT (two offers: websites for creators and AI solutions)
-    intro: "Every project is scoped on a call and quoted as a fixed proposal.", // DRAFT
+    heading: "One thing, done *properly*.", // DRAFT (the site offers creator websites; AI software lives on /solutions/ai)
+    intro: "Every site is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
     deliverLabel: "What we deliver", // DRAFT
-    explore: "Explore", // DRAFT (card link: "Explore AI Solutions")
-    // DRAFT: two services. AI Solutions merges the old AI, Automation,
-    // Dashboards & Internal Tools and Apps & Custom Software services (their
-    // approved lines reused where possible); their URLs redirect to /services/ai.
+    explore: "Explore", // DRAFT (card link: "Explore Websites for creators")
+    // DRAFT: one service on the main site. AI software has its own landing page
+    // (content/ai.ts, /solutions/ai).
     items: [
       // The detail page shows the live Mridul Pahwa site (`preview`).
       {
@@ -355,25 +346,6 @@ export const site = {
           "Optional AI assistant (add-on) that answers pricing and availability questions, sorts inquiries and sends follow-ups.", // DRAFT
         ],
       },
-      {
-        label: "AI Solutions",
-        slug: "ai",
-        // Detail page shows HTML/CSS mockups of the apps we build (made-up data).
-        mockups: "ai",
-        output: "AI-powered software that takes busywork off your team",
-        highlights: ["AI assistants", "Automations", "Dashboards", "Custom apps"], // DRAFT (card chips)
-        example: "e.g. an assistant that answers staff questions from your own handbook, or one live stock view across 3 stores",
-        title: "AI software that runs your business more efficiently",
-        desc: "Put your business data to work. We build AI assistants, automations, dashboards and custom apps around how your business actually runs, so your team spends less time on repetitive work and more on customers.",
-        bullets: [
-          "AI assistants that understand your business documents and data.",
-          "Intelligent search, document analysis and automatic summaries.",
-          "Automate manual data entry, document processing, approvals and notifications.",
-          "Connect the apps and tools you already use so they share data automatically.",
-          "Real-time dashboards for inventory, orders and operations, with alerts when something needs attention.",
-          "Custom internal tools and web apps, built from first design to launch, with docs and a walkthrough handoff.",
-        ],
-      },
     ],
   },
 
@@ -385,7 +357,7 @@ export const site = {
     items: [
       // DRAFT, from the live site (mridulpahwa.com).
       {
-        n: "001 — Mridul Pahwa",
+        n: "Mridul Pahwa",
         tag: "Website", // DRAFT
         title: "Portfolio site for a wedding and film photographer",
         line: "A gallery-first site that shows the work and turns visitors into booked calls.",
@@ -399,7 +371,7 @@ export const site = {
         ],
       },
       {
-        n: "002 — Forte Resume",
+        n: "Forte Resume · our own product",
         tag: "AI · App", // DRAFT
         title: "Forte Resume, an AI resume tailoring app",
         line: "Built solo from idea to launch, with paying customers.", // LOCKED
@@ -423,7 +395,7 @@ export const site = {
     intro: "A straightforward process. No surprises, no unnecessary meetings, and no guessing about progress.",
     // DRAFT: when each step happens on a typical creator site (2–4 weeks).
     timelineLabel: "A typical creator site",
-    timelineNote: "AI projects vary; your proposal sets the dates.",
+    timelineNote: "Your proposal sets the exact dates.",
     steps: [
       {
         n: "Step 01",
@@ -459,10 +431,19 @@ export const site = {
         n: "Step 06",
         when: "Launch",
         title: "Launch, handoff and support",
-        // LOCKED (change approved in site review): code ownership is an add-on.
-        text: "We'll handle deployment and provide documentation and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition. Full source-code ownership is available as an add-on.",
+        // LOCKED (last sentence changed with approval when the site went creators-only:
+        // creator sites are fully the creator's; the AI page keeps the add-on wording).
+        text: "We'll handle deployment and provide documentation and a walkthrough so your team can confidently run the product. Post-launch support helps ensure a smooth transition. The domain, the content and the site itself are all yours.",
       },
     ],
+  },
+
+  // 404 page. DRAFT
+  notFound: {
+    label: "Error 404",
+    heading: "This page doesn't *exist*.",
+    text: "The link may be old or mistyped. Head back to the home page, or book a call and tell us what you were looking for.",
+    home: "Back to home",
   },
 
   // Giant closing footer. LOCKED (your choice).
@@ -471,22 +452,19 @@ export const site = {
     giant: "Let's build it.",
   },
 
-  // Floating call-to-action shown below the hero. LOCKED (your wording).
-
   faq: {
     label: "FAQ",
     heading: "Common *questions*.", // DRAFT
-    // Home shows the first few per tab; /faq shows them all. DRAFT
+    // Home shows the first few; /faq shows them all. DRAFT
     homeCount: 5,
-    tabsLabel: "Questions for",
     allLink: "See all questions",
     page: {
       title: "Every *question*, answered.",
-      intro: "Everything creators and business owners ask us before we start. Can't find yours? Ask us on a call.",
+      intro: "Everything creators ask us before we start. Can't find yours? Ask us on a call.",
       back: "← Back to home",
     },
-    // Two groups: business questions (LOCKED list, answers DRAFT) and creator
-    // questions (DRAFT, added in the site review).
+    // Creator questions (DRAFT, added in the site review). Business questions
+    // live on the AI page (content/ai.ts).
     groups: [
       {
         id: "creators",
@@ -525,66 +503,19 @@ export const site = {
           },
         ],
       },
-      {
-        id: "businesses",
-        title: "For businesses",
-        tab: "Businesses",
-        items: [
-          {
-            q: "How is pricing worked out?",
-            a: "Every project starts with a 30-minute call. After that you get a clear proposal with scope, deliverables and a fixed price in writing, before any work starts.",
-          },
-          {
-            q: "I have an idea but no product yet. Can you build a first version?", // DRAFT (plain language)
-            a: "Yes. We agree on the smallest version worth launching, we build it, including sign-up, payments and visitor stats where you need them, and hand it off with docs. We built Forte Resume this way, from idea to launch, with paying customers.", // DRAFT
-          },
-          {
-            q: "What kinds of AI features can you add to my product?",
-            a: "Chat over your own docs and data, smart search, automatic summaries and report generation, built into the tools your team already uses.",
-          },
-          {
-            q: "Can the AI work with our own documents and data? Is it kept private?",
-            a: "Yes. Your data stays in your own accounts, and it's never used to train AI models.",
-          },
-          {
-            q: "Do I own the software?", // DRAFT (AI software only; creator sites are fully theirs)
-            a: "By default, we host and maintain the software for you and you have full use of it. If you'd rather own the source code outright, that's available as an add-on, priced in your proposal.",
-          },
-          {
-            q: "Which AI models do you use?",
-            a: "OpenAI and Anthropic's Claude, picking the right one for each job. When the AI needs to answer from your own documents, we connect it to them, so answers come from your data instead of guesses.", // DRAFT
-          },
-          {
-            q: "Can a dashboard pull from the tools we already use (spreadsheets, our database, Shopify…)?",
-            a: "Yes. Dashboards connect to where your data already lives, whether that's spreadsheets, a database or the tools you run your business on, so your team gets one live view instead of five spreadsheets.",
-          },
-          {
-            q: "Can you work on software we already have, alongside our team?", // DRAFT (plain language)
-            a: "Yes. We can pick up your existing software and work alongside your team, following the way they already work.", // DRAFT
-          },
-          {
-            q: "Do you sign NDAs?",
-            a: "Yes. We're happy to sign an NDA before we go into details.",
-          },
-          {
-            q: "What happens after handoff? Do you offer ongoing support?",
-            a: "Every project includes a free stabilization period after launch. Beyond that, ongoing care plans cover monitoring, updates, security patches, backups, and a monthly block of improvement hours.",
-          },
-        ],
-      },
     ],
   },
 
   contact: {
     label: "Contact",
     heading: "Tell us what you want *built*.", // DRAFT
-    intro: "Five quick fields. We reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
+    intro: "Four quick fields. We reply within 24 hours with questions or a time to talk.", // DRAFT (24h LOCKED)
     callPrompt: "Prefer to talk first?", // DRAFT
     callLink: "Book a 30-min call", // LOCKED
     whatsappLabel: "Text us on WhatsApp", // DRAFT (moved here from the Work panel)
     fields: {
-      // Field set LOCKED, plus "need" (added in the site review, DRAFT).
-      need: { label: "What do you need?" },
+      // Field set LOCKED. "What we need" comes from the page (hidden field):
+      // a website on the main site, AI software on /solutions/ai.
       name: { label: "Name", placeholder: "Your name" },
       email: { label: "Email", placeholder: "you@company.com" },
       message: {

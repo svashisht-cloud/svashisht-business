@@ -3,21 +3,27 @@ import { Spotlight } from "./Spotlight";
 import { linkProps, links, site, whatsappHref } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 import { Label } from "./Label";
+import type { Need } from "@/lib/contact";
 import s from "./Contact.module.css";
 import { accent } from "./Accent";
 
-export function Contact() {
+/** Contact section. The main site asks about a website; /solutions/ai passes its own need and copy. */
+export function Contact({
+  need = "A website",
+  heading = site.contact.heading,
+  intro = site.contact.intro,
+}: { need?: Need; heading?: string; intro?: string } = {}) {
   const c = site.contact;
   const wa = whatsappHref();
   return (
     <section id="contact" className={`${s.section} screen on-dark spec`} aria-labelledby="contact-title">
       <Spotlight />
       <div className={s.copy}>
-        <Label n="09" title={c.label} tone="dark" />
+        <Label title={c.label} tone="dark" />
         <h2 id="contact-title" className={`${s.heading} reveal-mask`}>
-          {accent(c.heading)}
+          {accent(heading)}
         </h2>
-        <p className={s.intro}>{c.intro}</p>
+        <p className={s.intro}>{intro}</p>
         <p className={s.call}>
           {c.callPrompt}{" "}
           <a {...linkProps(links.booking)} className={s.callLink}>
@@ -36,7 +42,7 @@ export function Contact() {
           )}
         </p>
       </div>
-      <ContactForm />
+      <ContactForm need={need} />
     </section>
   );
 }

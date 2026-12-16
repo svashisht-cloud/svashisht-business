@@ -6,10 +6,12 @@ every decision made so far, so you rarely need to re-read the whole codebase.
 
 ## What this is
 
-Marketing site for **Forte**, a small software studio with two offers: **AI
-solutions** for small businesses (AI, automation, dashboards, apps) and **custom
-websites for creators**. One home page, plus
-service detail pages and case-study pages. Contact form emails enquiries.
+Marketing site for **Forte**, a small software studio. **The main site is for
+creators only: custom websites.** A second offer, **AI software** for small
+businesses (AI, automation, dashboards, apps), has its own standalone landing page,
+`/solutions/ai`, linked from the footer and not from the navigation. One home page,
+plus the websites service page, case studies, `/faq` and `/solutions/ai`. Contact
+form emails enquiries.
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript. Next 16 differs from
   older versions: check `node_modules/next/dist/docs/` before using Next APIs.
@@ -27,18 +29,23 @@ service detail pages and case-study pages. Contact form emails enquiries.
 | `app/page.tsx` | Home section order: Hero, StyleExplorer, Compare, Services, Work, Reviews, Process, Faq, Contact, then Footer. |
 | `app/layout.tsx` | Fonts, metadata, favicons, pre-paint theme script, `SiteHeader`. |
 | `app/services/[slug]`, `app/work/[slug]` | Detail pages + their `opengraph-image.tsx`. |
-| `app/faq` | Full FAQ page (every question, both audiences). The home FAQ shows the first few per tab. |
-| `lib/need.ts` | The visitor's hero choice (`saveNeed` / `onNeed`), shared with the FAQ tabs and contact form. |
+| `app/faq` | Full FAQ page (every creator question). The home FAQ shows the first few. |
+| `app/solutions/ai` + `content/ai.ts` | AI software landing page and all its copy (hero, what we deliver, business FAQ, contact). |
+| `app/not-found.tsx` | 404 page (copy in `site.notFound`). |
+| `components/JsonLd.tsx` | schema.org structured data: `ProfessionalService` (home), `Service` (service pages), `FAQPage` (`/faq`, AI page). |
+| `lib/og.tsx` | One share-image layout (`ogImage`) used by every `opengraph-image.tsx`; warm for creator pages, periwinkle for software. |
+| `lib/siteUrl.ts` | Absolute site URL (metadata base, JSON-LD). |
 | `app/opengraph-image.tsx` | Home share image (drawn in JSX with inline styles). |
 | `app/api/contact/route.ts` + `lib/contact.ts` + `lib/email.ts` | Contact form: size limit, honeypot (`company` field), validation, Resend send. |
 | `components/` | One component per section, each with its own `.module.css`. |
-| `components/demo/` | Interactive demo (Dashboard → AI agent → Automation), shown in the hero. Data in `site.demo`. |
+| `components/demo/` | Interactive demo (Dashboard → AI agent → Automation), shown in the AI page's hero. Data in `site.demo`. |
 | `components/Reviews.tsx` + `ReviewsCarousel.tsx` | Section 04 "Kind words" (customer reviews carousel). Data in `site.reviews`. |
-| `components/services/AiAppMocks.tsx` | AI service page visuals: a dashboard and a staff assistant drawn in HTML/CSS (fictional "Northside Outfitters", made-up data). |
-| `components/AiMock.tsx`, `SiteMock.tsx` | Illustrative mockups (CSS only) on the AI Solutions and Websites service cards. |
-| `components/HeroRotator.tsx` + `CreatorChip.tsx` | Hero h1 + subline that rotate together through `site.hero.slides`; the rotating creator-kind chip. |
-| `components/HeroDoors.tsx` | Hero row (client): the two doors and the visual panel they switch (demo or live Mridul site). |
-| `components/work/` | Work visuals: `diagrams.ts` maps `item.diagram` (or a service's `preview`) → component. `SitePreview` = live iframe in a browser frame. `ForteDiagram` is an unused illustrative mockup. |
+| `components/services/AiAppMocks.tsx` | AI page visuals: a dashboard and a staff assistant drawn in HTML/CSS (fictional "Northside Outfitters", made-up data). |
+| `components/SiteMock.tsx` | Illustrative mockup (CSS only) on the Websites service card. |
+| `components/HeroRotator.tsx` + `CreatorChip.tsx` | Hero h1 + subline from `site.hero.slides` (one slide now; it rotates only if there are more); the rotating creator-kind chip. |
+| `components/HeroShell.tsx` | Hero row shared by home and the AI page: copy panel + proof strip (`HeroProof`) + dark visual panel (`tone` warm/cool). |
+| `components/Logo.tsx` | The Sora logo ("F" tile letter + "forte" wordmark) as SVG paths, so Sora isn't loaded. Also used by share images. |
+| `components/work/` | Work visuals: `diagrams.ts` maps `item.diagram` (or a service's `preview`) → component. `SitePreview` = a screenshot (`public/previews/*.webp`, 1440px wide) in a browser frame that loads the live site in an iframe on click. `ForteDiagram` is an unused illustrative mockup. |
 | `components/explorer/` | Section 02 "Find your style": `StyleExplorer` (pickers + features) and `CreatorSiteMock` (one CSS-drawn site layout per creator type; styles are CSS variables). Data in `site.styleExplorer`. |
 | `components/creatorIcons.ts` | Icon paths for kinds of creator (hero chip + explorer). |
 | `components/Accent.tsx` | `accent()` / `plain()` for the `*word*` heading accent. |
@@ -75,7 +82,7 @@ must use a domain verified in Resend. The old gaming Gmail address must never re
   `/work/fleet-dashboard` and `/work/yard-inventory` redirect to `/#work`.
 - **Code ownership is a paid add-on for AI software.** By default we host and maintain
   the software and the client has full use of it; owning the source outright is priced
-  in the proposal. Process step 06 and the FAQ ("Do I own the software?") say this.
+  in the proposal. The AI page (its step 06 and its FAQ "Do I own the software?") says this.
   **Creator websites are fully the creator's**: domain in their name, photos, content
   and the site itself. They run on Cloudflare's free plan, so the only running cost is
   the domain (~$15/yr), unlike Squarespace/Pixieset; the AI assistant add-on has a
@@ -96,13 +103,14 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 (`components/brand/Logo.tsx`, `public/brand/`, `app/themes.css` theme `charcoal-periwinkle`).
 
 - **Logo:** an "F" tile (Sora 700 in a rounded square, inverted colours) + the
-  wordmark **"forte" in lowercase, Sora 600** (`.wordmarkText` uses `text-transform: lowercase`,
-  so `site.name` stays "Forte"). OG images use the same tile + `site.name.toLowerCase()`.
-- **Favicons:** `public/brand/forte-icon-sora-{dark,light}.svg`, switched by
+  wordmark **"forte" in lowercase, Sora 600**, both drawn as SVG paths outlined from Sora
+  (`components/Logo.tsx`; `site.name` stays "Forte"). OG images use the same paths.
+- **Favicons:** `public/brand/forte-icon-sora-{dark,light}.svg` (the F is an outlined path), switched by
   `prefers-color-scheme` in `layout.tsx` metadata. No `favicon.ico`.
 - **Fonts** (next/font, CSS vars in `:root`): `--sans` Inter (body), `--display`
-  Space Grotesk (all `h1–h3`), `--mono` JetBrains Mono (labels, eyebrows, buttons), `--brand` Sora (logo only),
-  `--serif` Instrument Serif italic (only the accent word in headings, and the creator-strip taglines).
+  Space Grotesk (all `h1–h3`), `--mono` JetBrains Mono (labels, eyebrows, buttons). **Three fonts only**;
+  the logo is SVG. `--serif` is a system serif stack used only inside the creator-site
+  mockups (Editorial style, signatures), never for site text. Buttons stay mono uppercase.
 - **Accent: periwinkle**, not green. Dark: `--deep`/`--light` `#9aa8ff`, `--glow` `#5161d2`.
   Light theme: `--deep` `#3947b3`. Glows/shadows use `rgba(81, 97, 210, a)`.
   `--light` is for text on always-dark panels, so it stays light in both themes.
@@ -110,10 +118,10 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 - **Warm creator palette** (coral → pink → violet: `--warm-1/2/3`, `--warm-grad`,
   `--warm-text`, `--warm-bg`; darker in the light theme for AA, bright again inside
   `.on-dark`). Periwinkle stays the brand accent; warm marks **creator-facing** things
-  only: the hero creator door and its sunset glow, the websites service card, the
-  style explorer (selected type, feature dots, real-example badge), the FAQ "For creators" label, the contact form's "A website" choice.
+  only: the home hero's sunset glow and eyebrow dot, the websites service card, the
+  style explorer (selected type, feature dots, real-example badge), the FAQ "For creators" label.
 - **Accent word:** each section heading marks one word with `*…*` in `content/site.ts`;
-  `accent()` (`components/Accent.tsx`) renders it as `.accent` (serif italic in the warm
+  `accent()` (`components/Accent.tsx`) renders it as `.accent` (the heading's own font, upright, in the warm
   gradient). Use `plain()` for metadata/OG text. The asterisks only style; copy is unchanged.
 - Background images: `services-bg.webp` was hue-shifted green → periwinkle
   (CoreImage `CIHueAdjust`, about 100°). `public/services/*.webp` (no longer used anywhere; the AI service page shows HTML/CSS mockups) were recoloured
@@ -128,20 +136,22 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 
 - **Dark by default**; light via toggle (`<html data-theme="light">`, saved in
   localStorage, applied before paint by the inline script in `layout.tsx`).
-  Some panels stay dark in both themes (`.on-dark`: hero demo panel, Reviews, Services band, Process, Contact, footer).
+  Some panels stay dark in both themes (`.on-dark`: hero visual panel, Reviews, Services band, Process, Contact, footer).
 - Token names are historical: `--panel` = main surface, `--ink` = primary text,
   `--frame` = page background behind panels. Always use tokens, not raw hex.
 - **Layout:** the page is a `.frame` with 12px padding and 12px gaps; every
   section is a rounded panel (`--r-panel` 28px). Cards `--r-card` 20px, buttons `--r-btn` 12px.
-- `.spec` adds corner tick marks; `.on-dark.spec` adds the ruler ticks at the bottom.
-- **Section labels:** `<Label n="0N" title=…>` renders "(F — 0N)". Home order and numbers:
-  01 Hero · 02 For creators (Find your style) · 03 Own it (Compare) · 04 Services · 05 Work ·
-  06 Kind words (Reviews) · 07 Process · 08 FAQ · 09 Contact. (`/faq` uses 08.)
-  Renumber if sections change.
-- **Decorative labels, toned down:** keep "(F — 0N)" section labels, Work tags,
-  Process "Step 0N" and the 001 / 00N counters. No numbers on service cards and
-  no "Fig. 0N" captions anywhere; the demo shows only "Illustrative demo · made-up data".
-  FAQ numbers are low contrast (`--muted-3`, reduced opacity).
+- `.spec` gives a panel its hairline edge (the old corner and ruler ticks are gone).
+- **One decorative motif: the section eyebrow.** `<Label title warm? tone?>` renders a 6px dot
+  (periwinkle, or the warm gradient on creator sections) + mono caps title. No section numbers,
+  no "(F — 0N)", no Work counter, no FAQ or deliverable numbers, no "Fig." captions; detail-page
+  row titles use the same dot. Numbers stay only where they mean an order: Process "Step 0N",
+  its 01/06 counter and timeline, and numbered steps on detail pages.
+- **Spacing:** a 4px scale (`--space-1` … `--space-9` = 4 8 12 16 24 32 48 64 96) and three
+  section tokens used by every panel: `--pad-x`/`--pad-y` (64 desktop, 48 below 1100px,
+  24/40 on phones), `--head-gap` (16, eyebrow → heading → intro) and `--section-gap` (48, 32 on
+  phones; heading block → content). Section headings are all `clamp(40px, 4.4vw, 64px)`. Use
+  tokens, not one-off values, for layout spacing.
 - Headings: large, tight (`letter-spacing` about -0.03 to -0.045em, weight 700). Eyebrows/labels/buttons: mono, uppercase, letter-spaced 0.08em.
 - Motion: `.reveal`, `.reveal-mask`, `.reveal-seq` scroll animations in `globals.css`; respect `prefers-reduced-motion`.
 - **Interactive touches** (all off or still with reduced motion; hover-only effects have no
@@ -150,7 +160,7 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
     The mock sites react to hover like real ones (links take the accent, buttons lift and press
     in on click, cards rise, photos zoom, play buttons grow), in `CreatorSiteMock.module.css`.
     They get a hand cursor; clicking one (the `CLICKABLE` list in `CreatorSiteMock`) shows a short
-    note where it was clicked, "Just a preview: this won't take you anywhere."
+    note where it was clicked, "Just a preview. Book a call and we'll build the real one for you."
     (`site.styleExplorer.mockClick`), below the click near the top of the frame.
   - Live site previews (`SitePreview`): the frame lifts on hover and shows "Scroll inside to
     explore" (`site.previewCue`); off in the hero, which has its own hint. The page can't scroll
@@ -161,7 +171,8 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
     fills from the bottom; the header "Book a call" arrow nudges.
   - Theme toggle: the new theme spreads in a circle from the button (View Transitions,
     `html[data-vt="theme"]` in `globals.css`); plain switch where unsupported.
-  - Hero proof strip: numbers like "1,000+" count up once (`CountUp`), width fixed.
+  - Hero proof strip: figures with one number ("$15/yr", "24h", "1,000+") count up once on
+    load (`CountUp`), width fixed; ranges and ratios ("2–4 wks", "24/7") stay still.
   - `Spotlight` (global `.spotlight`, `usePanelPointer`): a faint periwinkle light follows the
     mouse on the Services band, the Process panel and Contact (the hero keeps its own glow).
 
@@ -171,13 +182,13 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   becomes a floating 48px capsule once scrolled (`--header-h` 60px clearance).
   - **Desktop (≥1100px):** four inline links on the left, inside one capsule with a highlight pill that slides
     to the hovered link and rests on the current page's: **Websites** (warm dot)
-    (`/services/websites`), **AI software** (`/services/ai`, periwinkle dot), Work, FAQ ("Book a call"
-    covers Contact; Process is reached by scrolling); logo centred; theme toggle + solid "Book a call" (`site.nav.book`)
+    (`/services/websites`), Work, Process, FAQ ("Book a call" covers Contact; AI software is
+    not in the navigation, only the footer); logo centred; theme toggle + solid "Book a call" (`site.nav.book`)
     on the right. No menu button. **No socials in the bar** (they live in the
     drawer and the footer).
   - **Below 1100px:** logo left; compact "Book a call" + round menu button that
     opens a left drawer (wordmark + `site.availability`, links Home, Websites,
-    AI software, Work, Process, FAQ, Contact, booking/theme row, socials).
+    Work, Process, FAQ, Contact, booking/theme row, socials).
   - The capsule is more opaque in the light theme (`--panel` at 97%).
 - **Back to top:** the logo always lands at the very top of the home page (on the
   home page it smooth-scrolls up and clears any `#section` from the URL). A
@@ -187,6 +198,8 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 - **Snap-point clearance:** content at every snap point clears the capsule
   (capsule ends ~62px down). `.screen` panels, the Services band and the first
   item of the Work/Process tracks get `padding-top` ≥ header height + 20px.
+- **Phones (≤720px):** `.screen` panels (Compare, Reviews, FAQ, Contact), the hero copy panel and
+  the Find your style stage are at least one screen tall (`100svh - 24px`).
 - **Full-window sections:** on desktop (`min-width: 900px` and `min-height: 560px`)
   `.screen` sections fill the window (`100svh - 24px`); the floating navbar sits
   over their top padding (`padding-top` ≥ header height + 20px).
@@ -205,48 +218,44 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 
 ## Section specifics
 
-- **Hero:** `HeroRotator` rotates the h1 **and the subline together** (15s per slide); the old
-  slide leaves to the left while the new one comes in from the right. One slide per
-  service, **creators first** (`site.hero.slides`): "Custom websites that grow your
-  brand, made for {creators}" / "AI-powered software that makes your business more
-  efficient." The
+- **Hero:** one headline (`site.hero.slides`, a single slide; `HeroRotator` only rotates if
+  more are added): "Custom websites that grow your *brand*, made for {creators}". The
   `{creators}` token renders `CreatorChip`: a chip that rolls up through
   `site.hero.creatorKinds` (YouTubers, Instagrammers, Photographers, TikTokers, Podcasters,
-  Streamers, Realtors) every ~1.7s (looping within the slide), while its slide shows, each in its platform's colour with a small
+  Streamers, Realtors) every ~1.7s, each in its platform's colour with a small
   simple-icons mark (camera is our own). Platform colours + icons only, never
   recreated platform logos or wordmarks. All kinds share one cell, so the chip keeps
   the widest width; it ends the headline so shorter words leave space at the line
-  end, not mid-sentence. The chip slot has a small top margin so the line above never touches it. Reduced motion shows "YouTubers" only. Each slide has its own subline ending "Fixed price, weekly demos,
-  and a reply within 24 hours." Each block stacks its lines in one grid cell, so its
-  height never changes and the doors/CTAs never move. Only the first slide is read by
-  screen readers (the chip reads as "creators"), shown without JS and with reduced
-  motion, and used by the OG image (token replaced by "creators.") (`site.seo` matches the pair).
-  **Two doors** (`site.hero.doors`, a tablist, independent of the
-  rotation) sit as a pill switch **at the top of the dark visual panel**, above what they switch
-  (moved out of the copy column to lighten it; warm when creator is selected, periwinkle for AI), creators first and **selected by default**: "I'm a creator → Websites"
-  shows the **live Mridul Pahwa site** (`PortfolioPreview`), "I run a business → AI
-  software" shows the **interactive LiveDemo** (also selected when the URL hash is
-  `#demo`, e.g. from the AI service page) in the dark visual panel (`id="demo"`, dot grid, periwinkle glow, pointer layer).
-  Each door has its own hint above its visual. Both visuals stay mounted (inactive one
-  `hidden`), so switching keeps the demo state, and `SitePreview` ignores width 0 so the
-  iframe isn't reloaded. The chosen door is saved in `sessionStorage` (`forte-need`) and
-  pre-selects the contact form's "What do you need?".
+  end, not mid-sentence. Reduced motion shows "YouTubers" only; screen readers hear "creators".
+  Subline ends "…turn your audience into clients, for a fixed price." (the strip covers time and reply).
+  The visual panel (`HeroShell`, warm glow) shows the **Mridul Pahwa site** as a screenshot
+  with "Explore the live site"; clicking loads it live. Hint above: `site.hero.hint`.
   Single main CTA "Book a 30-min call" (LOCKED), secondary "See the work". No chips.
-  The copy panel ends with a **proof strip** of three figures (`site.hero.stats`):
-  24/7 software support (issues fixed in minutes, not hours), 1,000+ Forte Resume
-  signups, 24h reply. No founder photo or founder line in the hero. The copy is centred in the space above the strip, so a
+  The copy panel ends with a **proof strip** of three figures (`site.hero.stats`), all backed
+  by the FAQ/Compare, with short labels: "2–4 wks to launch", "$15/yr to run it", "24h to reply".
+  **Phones:** the copy panel fills the first screen (bigger h1, copy at the top, both buttons at the
+  bottom just above the figures), the three figures stay in one row, the main CTA is full width and "See the work" is
+  a quiet text link; the home hint above the preview is hidden (the preview has its own button;
+  the AI page keeps its demo hint).
+  No founder photo or founder line in the hero. The copy is centred in the space above the strip, so a
   tall side-by-side panel never shows an empty block under the CTAs. The h1 is sized to its column
   (container query, `clamp(38px, 8.2cqi, 64px)`).
   Requirements: the CTA is fully visible at 1280×650, 1366×650, 1440×760 and 1536×730;
   copy and visual sit side by side (filling the window) only from 1100px; below that
   they stack at natural height (no full-screen min-height), so the visual follows the CTAs;
   at 390px no horizontal scroll. The OG image reads `site.hero.slides[0].headline`.
+- **AI software page (`/solutions/ai`, `content/ai.ts`):** a standalone landing page for small
+  businesses, same parts as home: `HeroShell` (cool tone) with "AI-powered software that makes
+  your business more *efficient*.", proof strip (24/7 support, 1,000+ Forte Resume signups, 24h)
+  and the interactive **LiveDemo** (`id="demo"`); the app mockups (`#build`); what we deliver,
+  where it helps, relevant work (Forte Resume, Mridul's project dashboard), how we'll work
+  (Process steps, step 06 with the source-code add-on wording), tools; the business FAQ (all 10)
+  and Contact asking about AI software. `/services/ai` and the older AI service URLs redirect here.
   **Demo on phones** (≤720px): the stage is 408px, sized to the dashboard so there's no
   empty space under the table; the chat clips older messages at the top.
-- **Creators come first everywhere:** hero eyebrow, slides and doors, Services cards
-  (websites on the left), Work (Mridul 001, Forte Resume 002), FAQ groups, contact
-  "What do you need?" and `site.seo`.
-- **For creators / "Find your style." (02):** replaced the old scrolling strip, which
+- **Creators only on the main site:** hero, Services, FAQ, contact and `site.seo` are all about
+  creator websites. Work keeps Forte Resume, labelled "our own product".
+- **For creators / "Find your style.":** replaced the old scrolling strip, which
   didn't say what a site does. Left: type picker (Photographer, YouTuber, Podcaster,
   Artist, Streamer, Videographer, Fitness creator, Realtor) and style picker (Minimal, Bold,
   Editorial, Neon, Playful, Brutalist, in a 3×2 grid; each label previews its look). "What
@@ -261,57 +270,72 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   glow takes the type's colour, with `CreatorSiteMock`, a full illustrative site (made-up
   names, gradient "photos") that restyles live. Labelled "Illustrative designs · made-up
   names"; never present these as clients. Stacked below 1100px in the order pickers →
-  mockup → features, so a tap shows its effect. **To add a type:** an entry in
+  mockup → features, so a tap shows its effect. **Phones (≤720px):** the pill pickers are
+  replaced by two dropdowns ("I'm a", "Style") at the top of the dark stage, right above the mockup;
+  the stage fills the screen and shows the mockup's **mobile view** only, with no
+  feature buttons or caption under it (only the Photographer "Real example" link).
+  **Mobile view:** every layout has a phone version (`<CreatorSiteMock device="mobile">`: phone frame,
+  status bar, address bar at the bottom). Desktop shows the desktop site by default with a
+  "Desktop / Mobile" switch under the mockup (`site.styleExplorer.devices`). How it works: the page
+  becomes a container 2.5× the screen width and only `.site` (its first 40%) shows, so every cqi
+  size grows to phone proportions; `.frame[data-device="mobile"]` rules restack each layout (nav
+  links in a second row, rows of cards scroll sideways, the Artist sidebar becomes a header, the
+  podcast episode reads like a now-playing screen: cover, player, then title and guest; the
+  Realtor hero is short with a one-line search so the 3D building shows on the first screen).
+  A new type needs its mobile rules too. **To add a type:** an entry in
   `site.styleExplorer.types` + a layout and palette in `CreatorSiteMock`, with three pins. **A style:** an
   entry in `styles` + one `[data-style]` block of CSS variables.
   **Type = structure, style = look:** each type has its own navbar, logo, hero and signature
   section so the sites never look like one template recoloured (Photographer: centred logo,
-  full-bleed hero, masonry; YouTuber: portrait avatar + Subscribe, featured video beside its title, latest-videos row, brand strip (no banner, and no play-button logo as the avatar);
-  Podcaster: "Listen on" icons, centred episode with waveform; Artist: left sidebar, offset
-  artwork, prints hung at different heights; Streamer: live badge, stream + chat, weekly schedule;
-  Videographer: menu-only nav, letterboxed showreel, projects listed like film credits; Fitness:
+  full-bleed hero, masonry; YouTuber: portrait avatar + Subscribe, featured video beside its title
+  and chapters, latest-videos row, brand strip with made-up brand marks (no banner, and no
+  play-button logo as the avatar); Podcaster: "Listen on" icons, the episode beside its cover art
+  (guest, waveform player, show notes, rating), episode list with mini covers; Artist: left
+  sidebar with a newsletter signup, offset artwork with edition and print sizes, prints hung at
+  different heights with "3 left"/"Sold out"; Streamer: live badge, stream (game, split timer,
+  webcam) + chat (badges, emotes, a sub alert), stream info bar, weekly schedule; Videographer:
+  menu-only nav, letterboxed showreel (timecode, scrubber, festival laurel), filter chips,
+  projects listed like film credits; Fitness:
   promise headline with stats, program cards showing the training week; Realtor: utility bar,
   listing search, 3D building). Neon adds glows, Playful adds outlines with offset shadows,
   Brutalist uses mono caps, black rules, greyscale photos and yellow buttons.
   Eight types and six styles is about the limit for the wrapping pickers; beyond that, make
   the type row scroll sideways.
   Styles only change colours, fonts, corners and photo filters, so every type works in every style.
+  **Illustrations** (CSS only, in `CreatorSiteMock`): `Pic` (generic gradient scene), `Person` /
+  `Avatar` (made-up head and shoulders, four looks), `Thumb` (video thumbnail: scene, person, big
+  title text, duration, watched bar), `CoverArt` (podcast cover: a table setting), `Art` (paintings:
+  river, herons, fog, dusk), `Film` (film stills: dusk with a couple, morning, night) and `Game`
+  (a platform game for the stream). Each image should show something specific to the creator,
+  not an empty gradient. Scenes use `.pic` so the style filters (greyscale, saturation) apply.
   The Realtor's `Building3D` is CSS 3D (no library): five floors that slowly turn (paused on
   hover, still with reduced motion); hover/tap a floor or legend row to pull it out and show its
   size. Made-up floor data.
-- **Own it / "Own your site, don't rent it." (03, `Compare`):** a table comparing a Forte
+- **Own it / "Own your site, don't rent it." (`Compare`):** a table comparing a Forte
   site with website builders (Squarespace, Wix, Pixieset) for creators: design, running cost,
   ownership, bookings, who builds it, time to launch (builders win: "an afternoon") and updates
   (a tie). Forte column is a warm-edged card. Data in `site.compare` (DRAFT); keep every claim
-  about the builders true and general, no competitor prices. Rows become cards on phones.
-- **Services ("Two things, done properly."):** two services, websites first.
-  - `ai`, "AI Solutions": merges the old AI, Automation, Dashboards & Internal Tools
-    and Apps & Custom Software. `/services/automation`, `/dashboards`, `/product-development`
-    redirect to `/services/ai` (as do the older Portfolio/Real Estate → `/services/websites`).
-  - `websites`, "Websites for creators" (card label) / "Custom websites for creators": creators only
-    (photographers, YouTubers, podcasters, artists) **and realtors**, treated as creators who market
-    listings on Instagram/YouTube (listing pages with 3D building views). No other local businesses.
-    No images: its detail page shows the live Mridul Pahwa site via `preview`.
-  Service-page "Relevant work": AI Solutions → Forte Resume + the interactive demo
-  (`/#demo`) + the photographer's project dashboard; Websites → Mridul Pahwa. An entry
-  links with `caseSlug` or `href` + `linkLabel`.
-  **Layout:** on desktop the whole section (compact dark band + cards) fills the
-  window (`100svh - 24px`); the card visuals take the spare height. Cards use a
-  shared subgrid row so both visuals end on the same line. Stacked below 900px
-  (visual 16:10).
-  **Service cards:** an illustrative mockup on a dark stage, drawn in CSS with
-  made-up data, never a real screenshot (AI: `AiMock`, an ops assistant + the
-  automation it runs; Websites: `SiteMock`, a creator site). Both share one frame,
-  glow and badge style. Then title =
-  the plain `label`, subline = `output`, `highlights` chips, one `example` line
-  ("e.g. …") and "Explore →". No card numbers.
+  about the builders true and general, no competitor prices. On phones a warm key card
+  (A Forte site ✓ / Website builders ○, with the builder names) replaces the column headings, then
+  each row is its label, our answer and the builders' answer muted underneath, marks in a fixed column.
+- **Services ("One thing, done properly."):** one service, `websites`, "Websites for creators"
+  (card label) / "Custom websites for creators": creators only (photographers, YouTubers,
+  podcasters, artists) **and realtors**, treated as creators who market listings on
+  Instagram/YouTube (listing pages with 3D building views). No other local businesses.
+  Its detail page shows the Mridul Pahwa site via `preview`; "Relevant work" → Mridul Pahwa
+  (`content/servicePages.ts`; an entry links with `caseSlug` or `href` + `linkLabel`).
+  Old Portfolio/Real Estate URLs redirect to `/services/websites`.
+  **Layout:** on desktop the whole section (compact dark band + card) fills the
+  window (`100svh - 24px`). One wide card: `SiteMock` (illustrative creator site drawn in CSS,
+  made-up data) on a warm dark stage beside title = `label`, subline = `output`, `highlights`
+  chips, one `example` line ("e.g. …") and "Explore →". Stacked below 900px (visual 16:10).
 - **Work ("Real systems, real users."):** two items: the Mridul Pahwa portfolio and
-  Forte Resume (`/work/forte`). Counter reads 001 / 002. Card layout is a 2-column grid:
-  **summary (number, title, line, case link) top-left, visual/live preview top-right,
+  Forte Resume (`/work/forte`, labelled "our own product"). No counter. Card layout is a 2-column grid:
+  **summary (name, title, line, case link) top-left, visual/live preview top-right,
   "What we built" bullets below the summary** (thin top border). Stacks
   summary → visual → bullets below 1100px. Live sites (Forte, portfolio) use
-  `SitePreview` (iframe rendered at 1440px and scaled). Diagrams are illustrative, never real screenshots.
-- **Reviews / Kind words (04):** dark `screen` panel, centred heading "In their
+  `SitePreview` (screenshot first, live iframe at 1440px scaled on click). Diagrams are illustrative, never real screenshots.
+- **Reviews / Kind words:** dark `screen` panel, centred heading "In their
   words." in the standard section-heading style (sentence case, `--display` 700,
   no caps or italics), quotes in `--display` 500, five stars, crossfading quote (all slides in
   one grid cell), initials avatar + name + "Role · City", ← dots → controls.
@@ -323,20 +347,18 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 - **Process:** six LOCKED steps; copy in "we" voice. Each step has a `when` (Day 1, Days 2–3,
   Week 1, Weeks 2–3, Week 4, Launch; DRAFT, a typical 2–4-week creator site) shown after its
   number, and a timeline in the pinned panel lights up step by step with `--progress`.
-  "AI projects vary; your proposal sets the dates." 
-- **FAQ:** on the home page, **tabs** "Creators | Businesses" show the first
-  `site.faq.homeCount` (5) questions of one group, plus "See all questions (17) →" to
-  **`/faq`**, which lists every question in both groups. The tab follows the hero
-  choice until the visitor picks one. Order in `content/site.ts` decides which 5 show.
-  Two groups (`site.faq.groups`), "For creators" (ownership, updating it yourself, 2–4 weeks, domain/hosting/email,
-  Calendly/Instagram, monthly cost, AI assistant add-on), then "For businesses" (the
-  approved 10). Numbering runs on across groups.
-- **Contact:** the hero choice pre-selects "What do you need?" (also when picked after
-  load) until the visitor chooses in the form. 5 fields: "What do you need?" (A website / AI software, required radios,
-  `NEED_OPTIONS` in `lib/contact.ts`), name, email, message, optional budget. The message
-  placeholder and budget options follow the need (`BUDGET_OPTIONS[need]`; the server checks
-  the budget belongs to that need). The email subject says "website" or "AI software".
-  Replies "within 24 hours" (LOCKED).
+  "Your proposal sets the exact dates." Step 06 ends "The domain, the content and the site
+  itself are all yours." (approved change; the AI page keeps the source-code add-on wording).
+- **FAQ:** the home page shows the first `site.faq.homeCount` (5) creator questions (heading left,
+  list right from 1100px), plus "See all questions (7) →" to **`/faq`**, which lists them all.
+  Order in `content/site.ts` decides which 5 show. One group, "For creators" (ownership,
+  monthly cost, 2–4 weeks, updating it yourself, domain/hosting/email, Calendly/Instagram, AI
+  assistant add-on). The approved 10 business questions are on `/solutions/ai`.
+- **Contact:** 4 fields: name, email, message, optional budget. What the visitor needs comes
+  from the page (hidden `need` field): "A website" on the main site, "AI software" on the AI
+  page (`<Contact need>`). The message placeholder and budget options follow it
+  (`BUDGET_OPTIONS[need]`; the server checks the budget belongs to that need). The email
+  subject says "website" or "AI software". Replies "within 24 hours" (LOCKED).
   "Text us on WhatsApp" sits in Contact next to "Prefer to talk first?" (and in the
   footer and drawer), not in the Work panel.
 - **Readability:** small secondary text (service "e.g." lines, founder bio, hints)
@@ -355,6 +377,10 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 - **One call to action per page: the footer** ("Book a 30-min call" / "Let's build it.").
   No extra dark CTA box and no big "Next" panel at the bottom; the next service or case
   study is a small "Next: … →" link at the right of the top link row.
-- **Service visuals:** Websites shows the live Mridul Pahwa site (`preview`); AI Solutions
-  shows `AiDashboardMock` + `AiAssistantMock` (`mockups: "ai"`), always-light app UI on a
+- **Service visuals:** Websites shows the Mridul Pahwa site (`preview`); the AI page
+  shows `AiDashboardMock` + `AiAssistantMock`, always-light app UI on a
   dark periwinkle stage, labelled "Illustrative · made-up data". No stock or AI-generated photos.
+- The AI page is a landing page, so it also has its own FAQ and Contact sections.
+- **Booking link:** `links.booking` is `/book`, a redirect (`next.config.ts`) to
+  `links.calendly`, so the address people see is ours. It opens in a new tab (`linkProps`).
+- Share images: every page has one (`lib/og.tsx`), including `/faq` and `/solutions/ai`.

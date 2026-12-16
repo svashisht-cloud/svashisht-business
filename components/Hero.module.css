@@ -21,7 +21,7 @@
   min-width: 0;
   background: var(--panel);
   border-radius: var(--r-panel);
-  padding: 32px 48px 48px;
+  padding: var(--space-6) var(--pad-x) var(--space-7);
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -107,71 +107,6 @@
   transform: translate(2px, -2px);
 }
 
-/* Two doors: a switch at the top of the visual panel, choosing what it shows. */
-.doors {
-  position: relative;
-  z-index: 2;
-  align-self: flex-start;
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  margin: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0;
-  padding: 4px;
-  border: 1px solid var(--line-dark-2);
-  border-radius: 999px;
-  background: rgba(12, 12, 15, 0.72);
-  backdrop-filter: blur(8px);
-}
-.door {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--muted-dark-4);
-  white-space: nowrap;
-  cursor: pointer;
-  align-items: center;
-  transition: background 0.25s, color 0.25s;
-}
-.door:hover {
-  color: #fff;
-}
-.door:focus-visible {
-  outline: 2px solid var(--light);
-  outline-offset: 2px;
-}
-.doorWho {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.75;
-}
-.doorWhat {
-  font-family: var(--display);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-/* Selected: periwinkle for AI, the warm gradient for creators. */
-.doorOn,
-.doorOn:hover {
-  background: var(--glow);
-  color: #fff;
-}
-.door[data-door="websites"].doorOn {
-  background: var(--warm-grad);
-  color: var(--on-warm);
-}
-.doorOn .doorWho {
-  opacity: 0.85;
-}
-
 /* Bottom strip of the intro panel: three figures. */
 .proof {
   padding-top: 24px;
@@ -201,19 +136,34 @@
   line-height: 1.1;
 }
 @media (max-width: 560px) {
-  /* Phones: one figure per row, number beside its label. */
+  /* Phones: the three figures stay in one compact row. */
   .proof {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
+    padding-top: 18px;
   }
   .proof p {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 14px;
+    gap: 2px;
+    font-size: 13px;
+    line-height: 1.3;
   }
   .stat b {
-    flex: none;
-    width: 76px;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  /* One clear button; "See the work" becomes a quiet text link beside nothing else. */
+  .ctas {
+    gap: 4px;
+  }
+  .ctas .primary {
+    width: 100%;
+    justify-content: center;
+  }
+  .ctas .secondary {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    border-color: transparent;
+    background: none;
   }
 }
 
@@ -267,7 +217,7 @@
   background: radial-gradient(closest-side, var(--glow), transparent);
   pointer-events: none;
 }
-/* Periwinkle glow for AI; a warm sunset glow crossfades in for creators. */
+/* Periwinkle glow for AI; a warm sunset glow for creators (data-tone="warm"). */
 .glow {
   transition: opacity 0.9s ease;
 }
@@ -278,7 +228,7 @@
 .warmB {
   background: radial-gradient(closest-side, #ff8a5c, transparent);
 }
-.visual[data-door="websites"] .glow:not(.warm) {
+.visual[data-tone="warm"] .glow:not(.warm) {
   opacity: 0;
 }
 /* Larger than the periwinkle glows so the colour shows around the live site. */
@@ -295,13 +245,13 @@
   right: -140px;
   top: -6%;
 }
-.visual[data-door="websites"] .warm {
+.visual[data-tone="warm"] .warm {
   opacity: 0.95 !important;
 }
-.visual[data-door="websites"] .warmB {
+.visual[data-tone="warm"] .warmB {
   opacity: 0.8 !important;
 }
-.visual[data-door="websites"] .cursorGlow {
+.visual[data-tone="warm"] .cursorGlow {
   background: radial-gradient(closest-side, rgba(255, 95, 162, 0.5), transparent);
 }
 .glowA {
@@ -327,15 +277,11 @@
 .visualInner {
   position: relative;
   z-index: 1;
-  padding: 14px clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px);
+  padding: clamp(20px, 3vw, 40px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 18px;
-}
-
-.visualInner[hidden] {
-  display: none;
 }
 
 .hint {
@@ -405,35 +351,34 @@
 
 @media (max-width: 720px) {
   .intro {
-    padding: 20px 22px 32px;
-    gap: 24px;
+    /* The copy fills the first screen; the preview starts just below it. */
+    min-height: calc(100svh - var(--header-h-top) - 12px);
+    padding: var(--space-5) var(--pad-x) var(--space-5);
+    gap: 20px;
   }
+  /* Copy at the top, the buttons at the bottom just above the figures. */
   .body {
-    padding-top: 16px;
-    gap: 24px;
+    flex: 1;
+    margin-block: 0;
+    padding-block: 12px 0;
+    gap: 20px;
+  }
+  .body > .ctas {
+    margin-top: auto;
+  }
+  .title {
+    font-size: clamp(38px, 13.6cqi, 56px);
   }
   .sub {
     font-size: 17px;
   }
-  .doors {
-    align-self: stretch;
-    margin: 16px 16px 0;
-  }
-  .door {
-    flex-direction: column;
-    gap: 0;
-    min-height: 48px;
-    padding: 4px 10px;
-  }
-  .doorWho {
-    font-size: 10px;
-  }
-  .doorWhat {
-    font-size: 15px;
-  }
   .hint {
     border-radius: 12px;
     font-size: 13px;
+  }
+  /* Home: the preview carries its own "Explore the live site" button. */
+  .visual[data-tone="warm"] .hint {
+    display: none;
   }
   .glowA {
     width: 380px;

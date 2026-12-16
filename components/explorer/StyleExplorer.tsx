@@ -1,15 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { site } from "@/content/site";
 import { accent } from "../Accent";
 import { CREATOR_ICONS } from "../creatorIcons";
 import { Label } from "../Label";
-import { CreatorSiteMock, type CreatorType, type Pins, type SiteStyle } from "./CreatorSiteMock";
+import { CreatorSiteMock, type CreatorType, type Device, type Pins, type SiteStyle } from "./CreatorSiteMock";
 import s from "./StyleExplorer.module.css";
 
 const x = site.styleExplorer;
+
+/** True on phone-width screens, where the mockup always shows its mobile view. */
+const PHONE = "(max-width: 720px)";
+function usePhone() {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(PHONE);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(PHONE).matches,
+    () => false,
+  );
+}
 
 /**
  * Section 02, "Find your style": pick a kind of creator and a style, and an
@@ -30,11 +44,15 @@ export function StyleExplorer() {
   const [stuck, setStuck] = useState<number | null>(null);
   const shown = hover ?? stuck;
   const pins: Pins = { active: shown };
+  // Desktop can switch the mockup to its phone view; phones only show that one.
+  const [device, setDevice] = useState<Device>("desktop");
+  const phone = usePhone();
+  const shownDevice: Device = phone ? "mobile" : device;
 
   return (
     <section id="creators" className={s.section} aria-labelledby="creators-title">
       <div className={`${s.controls} spec`}>
-        <Label n="02" title={x.label} />
+        <Label title={x.label} warm />
         <h2 id="creators-title" className={`${s.heading} reveal-mask`}>
           {accent(x.heading)}
         </h2>
@@ -100,10 +118,55 @@ export function StyleExplorer() {
           {type === "realtor" ? ", with a 3D view of a building and the size of each floor" : ""}.
         </p>
         <div className={s.glow} aria-hidden="true" />
-        <div className={s.mock}>
-          <CreatorSiteMock type={type} style={shownStyle} pins={pins} />
+        {/* Phones: the two pickers as dropdowns, right above the site they change. */}
+        <div className={s.phonePick}>
+          <label className={s.select}>
+            <span>{x.typesLabel}</span>
+            <select
+              value={type}
+              onChange={(e) => {
+                setType(e.target.value as CreatorType);
+                setHover(null);
+                setStuck(null);
+              }}
+            >
+              {x.types.map((i) => (
+                <option key={i.id} value={i.id}>
+                  {i.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className={s.select}>
+            <span>{x.stylesLabel}</span>
+            <select
+              value={style}
+              onChange={(e) => {
+                setStyle(e.target.value as SiteStyle);
+                setPreview(null);
+              }}
+            >
+              {x.styles.map((i) => (
+                <option key={i.id} value={i.id}>
+                  {i.label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-        <p className={s.note}>{x.note}</p>
+        <div className={s.mock} data-device={shownDevice}>
+          <CreatorSiteMock type={type} style={shownStyle} pins={pins} device={shownDevice} />
+        </div>
+        <div className={s.noteRow}>
+          <p className={s.note}>{x.note}</p>
+          <div className={s.device} role="group" aria-label={x.deviceLabel}>
+            {(["desktop", "mobile"] as const).map((d) => (
+              <button key={d} type="button" aria-pressed={device === d} onClick={() => setDevice(d)}>
+                {x.devices[d]}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className={s.features}>
           <div className={s.pinList} role="group" aria-label={x.featuresLabel}>
             {t.features.map((f, i) => (

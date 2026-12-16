@@ -48,15 +48,30 @@
   --r-btn: 12px;
   --r-input: 10px;
 
-  /* Section padding */
-  --pad-x: 48px;
-  --pad-y: 56px;
+  /* Spacing scale (4px base). Use these, not one-off values, for layout. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Section rhythm, the same in every panel: padding inside the panel, the gap
+     between eyebrow / heading / intro, and the gap from that block to the content. */
+  --pad-x: var(--space-8);
+  --pad-y: var(--space-8);
+  --head-gap: var(--space-4);
+  --section-gap: var(--space-7);
 
   --sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --display: var(--font-space-grotesk), var(--sans);
-  --brand: var(--font-sora), var(--sans);
   --mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --serif: var(--font-instrument-serif), Georgia, serif;
+  /* System serif (no web font): only inside the illustrative creator-site
+     mockups (Editorial style, signatures). The site itself uses three fonts. */
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --focus: var(--deep);
 
   /* Warm creator palette (coral → pink → violet). Periwinkle stays the brand
@@ -102,10 +117,17 @@
   --on-warm: #ffffff;
 }
 
+@media (max-width: 1099px) {
+  :root {
+    --pad-x: var(--space-7);
+    --pad-y: var(--space-7);
+  }
+}
 @media (max-width: 720px) {
   :root {
-    --pad-x: 22px;
+    --pad-x: var(--space-5);
     --pad-y: 40px;
+    --section-gap: var(--space-6);
   }
 }
 
@@ -200,7 +222,7 @@ a:hover {
   gap: 12px;
 }
 
-/* Sections fill the screen on desktop (not on phones). */
+/* Full-screen sections: see .screen below (desktop) and the phone rule. */
 section[id] {
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
@@ -208,6 +230,12 @@ section[id] {
   :root {
     --header-h-top: 64px;
     --header-h: 56px;
+  }
+}
+/* Phones: the main panels fill the screen too, so each one reads as its own page. */
+@media (max-width: 720px) {
+  .screen {
+    min-height: calc(100svh - 24px);
   }
 }
 @media (min-width: 900px) and (min-height: 560px) {
@@ -258,49 +286,16 @@ section[id] {
   background-size: 14px 14px;
 }
 
-/* ---------- Spec-sheet details (decorative) ---------- */
-/* Corner ticks on every panel; a fine ruler along the bottom of dark panels. */
+/* ---------- Panels ---------- */
+/* A hairline edge on every panel. (Formerly "spec sheet" corner ticks and
+   rulers; removed to keep one decorative motif, the section eyebrow.) */
 .spec {
   position: relative;
   isolation: isolate;
-  --tick: rgba(255, 255, 255, 0.24);
   box-shadow: inset 0 0 0 1px var(--edge);
 }
-:root[data-theme="light"] .spec {
-  --tick: rgba(17, 17, 20, 0.28);
-}
 :root[data-theme="light"] .spec.on-dark {
-  --tick: rgba(255, 255, 255, 0.26);
   box-shadow: none;
-}
-.spec::after {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    linear-gradient(var(--tick), var(--tick)) left top / 12px 1px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) left top / 1px 12px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) right top / 12px 1px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) right top / 1px 12px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) left bottom / 12px 1px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) left bottom / 1px 12px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) right bottom / 12px 1px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) right bottom / 1px 12px no-repeat;
-}
-.spec.on-dark::before {
-  content: "";
-  position: absolute;
-  left: 44px;
-  right: 44px;
-  bottom: 12px;
-  height: 9px;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 80px) left bottom / 100% 9px no-repeat,
-    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat;
 }
 
 /* ---------- Scroll-driven reveals ---------- */
@@ -376,14 +371,9 @@ section[id] {
   --warm-bg: rgba(255, 95, 162, 0.1);
 }
 
-/* The one expressive word in a heading: serif italic in the warm gradient. */
+/* The one expressive word in a heading: the heading's own font in the warm gradient. */
 .accent {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.06em;
-  letter-spacing: -0.015em;
-  padding-right: 0.06em; /* italic overhang */
+  padding-right: 0.02em; /* keeps the last letter inside the clipped gradient */
   background: var(--warm-grad);
   -webkit-background-clip: text;
   background-clip: text;

@@ -4,10 +4,10 @@
   padding: var(--pad-y) var(--pad-x);
 }
 .head {
-  padding-top: 28px;
+  padding-top: var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: var(--section-gap);
 }
 .barLinks {
   display: flex;
@@ -33,7 +33,7 @@
 .headBody {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--head-gap);
   max-width: 980px;
 }
 .title {
@@ -108,15 +108,25 @@
   border-top: 0;
   padding-top: 0;
 }
+/* Same motif as the section eyebrow (components/Label): a dot + mono caps. */
 .rowTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: start;
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
 }
-.rowN {
-  color: var(--deep);
+.rowTitle::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--deep);
 }
 .rowBody {
   display: flex;
@@ -198,8 +208,7 @@
 }
 @media (max-width: 720px) {
   .head {
-    padding-top: 20px;
-    gap: 32px;
+    padding-top: var(--space-5);
   }
   .rowBody {
     font-size: 17px;

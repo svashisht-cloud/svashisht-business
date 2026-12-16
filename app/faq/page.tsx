@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { accent, plain } from "@/components/Accent";
 import { FaqList } from "@/components/FaqList";
 import { Footer } from "@/components/Footer";
+import { JsonLd, faqLd } from "@/components/JsonLd";
 import { Label } from "@/components/Label";
 import cs from "../work/[slug]/page.module.css";
 import fs from "@/components/Faq.module.css";
@@ -20,19 +21,21 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: f.page.intro },
 };
 
-/** Every FAQ, grouped by audience (the home page shows the first few per tab). */
+/** Every creator FAQ (the home page shows the first few). Business questions are on /solutions/ai. */
 export default function FaqPage() {
   return (
     <div className="frame">
+      <JsonLd data={faqLd(f.groups.flatMap((g) => g.items))} />
       <main>
         <header className={`${cs.panel} ${cs.head} spec`}>
           <nav aria-label="Breadcrumb" className={cs.barLinks}>
             <Link href="/#faq">{f.page.back}</Link>
           </nav>
           <div className={`${cs.headBody} reveal`}>
-            <Label n="08" title={f.label} />
+            <Label title={f.label} />
             <h1 className={cs.title}>{accent(f.page.title)}</h1>
             <p className={cs.line}>{f.page.intro}</p>
+            {f.groups.length > 1 && (
             <nav aria-label="Jump to" className={s.jump}>
               {f.groups.map((g) => (
                 <a key={g.id} href={`#${g.id}`} data-warm={"warm" in g && g.warm ? "" : undefined}>
@@ -40,6 +43,7 @@ export default function FaqPage() {
                 </a>
               ))}
             </nav>
+            )}
           </div>
         </header>
 

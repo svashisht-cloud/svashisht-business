@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ai } from "@/content/ai";
 import { bookingHref, linkProps, links, site, whatsappHref } from "@/content/site";
 import s from "./Footer.module.css";
 
@@ -19,6 +21,9 @@ export function Footer() {
           © {new Date().getFullYear()} {site.name}
         </span>
         <ul className={s.links}>
+          <li>
+            <Link href={ai.path}>{ai.footerLink}</Link>
+          </li>
           <li>
             <a {...linkProps(links.email)}>Email</a>
           </li>

@@ -4,13 +4,25 @@
   padding: var(--pad-y) var(--pad-x);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
+  gap: var(--section-gap);
+}
+/* Wide screens: heading on the left, questions on the right (like Compare). */
+@media (min-width: 1100px) {
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+  .head {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
 }
 .head {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--head-gap);
 }
 .heading {
   font-size: clamp(40px, 4.4vw, 64px);
@@ -26,7 +38,7 @@
 }
 .summary {
   display: grid;
-  grid-template-columns: 230px 1fr 24px;
+  grid-template-columns: 1fr 24px;
   align-items: center;
   gap: 12px 32px;
   padding: 24px 0;
@@ -39,12 +51,6 @@
 }
 .summary:hover .q {
   color: var(--deep);
-}
-.n {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted-3);
-  opacity: 0.7;
 }
 .q {
   font-size: clamp(19px, 1.6vw, 24px);
@@ -78,11 +84,10 @@
   transform: rotate(45deg);
 }
 .a {
-  margin-left: calc(230px + 32px);
   padding: 0 56px 28px 0;
   font-size: 17px;
   color: var(--muted-1);
-  max-width: calc(720px + 262px);
+  max-width: 72ch;
 }
 @media (max-width: 720px) {
   .summary {
@@ -90,11 +95,7 @@
     gap: 8px 16px;
     padding: 20px 0;
   }
-  .n {
-    grid-column: 1 / -1;
-  }
   .a {
-    margin-left: 0;
     padding: 0 0 24px;
   }
 }
@@ -132,71 +133,11 @@
   vertical-align: 0.1em;
 }
 
-/* Home FAQ: audience tabs, a short list, and a link to /faq. */
-.tabsWrap {
+/* Home FAQ: a short list and a link to /faq. */
+.more {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-.tabs {
-  align-self: flex-start;
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--chip-line);
-  border-radius: 999px;
-}
-.tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--muted-1);
-  font: 500 15px var(--sans);
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-.tab:hover {
-  color: var(--ink);
-}
-.tabOn {
-  background: var(--ink);
-  color: var(--panel);
-}
-.tabOn:hover {
-  color: var(--panel);
-}
-.tab[data-warm].tabOn,
-.tab[data-warm].tabOn:hover {
-  background: var(--warm-grad);
-  color: var(--on-warm);
-}
-.tabCount {
-  font-family: var(--mono);
-  font-size: 11px;
-  opacity: 0.7;
-}
-.tab:focus-visible {
-  outline: 2px solid var(--deep);
-  outline-offset: 2px;
-}
-.fade {
-  animation: faqIn 0.35s ease both;
-}
-@keyframes faqIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fade {
-    animation: none;
-  }
+  gap: 24px;
 }
 .all {
   align-self: flex-start;

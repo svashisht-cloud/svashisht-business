@@ -15,7 +15,7 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--r-panel);
-  padding: 40px;
+  padding: var(--pad-y) var(--pad-x);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -45,11 +45,11 @@
   flex: 999 1 620px;
   min-width: 0;
   border-radius: var(--r-panel);
-  padding: 0 48px;
+  padding: 0 var(--pad-x);
 }
 
 .item {
-  padding: 56px 0;
+  padding: var(--pad-y) 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -57,7 +57,7 @@
 }
 /* Natural-height items (still scroll past the pinned panel) */
 .itemCompact {
-  padding: 44px 0;
+  padding: var(--space-7) 0;
 }
 .item + .item {
   border-top: 1px solid var(--split-line, var(--line-light));
@@ -86,13 +86,7 @@
 }
 
 @media (max-width: 720px) {
-  .pin {
-    padding: 32px 22px;
-  }
-  .track {
-    padding: 0 22px;
-  }
   .item {
-    padding: 32px 0;
+    padding: var(--space-6) 0;
   }
 }

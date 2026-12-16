@@ -1,6 +1,5 @@
 import { site } from "@/content/site";
 import { Label } from "./Label";
-import { StepCounter } from "./StepCounter";
 import Link from "next/link";
 import { getCaseStudy } from "@/content/caseStudies";
 import { diagrams, type DiagramKey } from "./work/diagrams";
@@ -14,8 +13,7 @@ export function Work() {
     <section id="work" className={sp.row} aria-labelledby="work-title">
       <div className={`${sp.pin} ${s.pin} spec`}>
         <div className={sp.pinTop}>
-          <Label n="05" title={w.label} />
-          <StepCounter trackId="work-track" total={w.items.length} className={`${sp.counter} ${s.counter}`} />
+          <Label title={w.label} />
         </div>
         <div className={sp.pinBody}>
           <h2 id="work-title" className={`${s.heading} reveal-mask`}>

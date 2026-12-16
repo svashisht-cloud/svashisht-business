@@ -164,3 +164,18 @@
     transition: none;
   }
 }
+
+/* Phone view of the mockup: a smaller building beside a narrow legend, so it
+   fits on the first screen. */
+:global([data-device="mobile"]) .wrap {
+  grid-template-columns: minmax(0, 1fr) 14cqi;
+  --w: 9cqi;
+  --d: 6.5cqi;
+  --h: 2.2cqi;
+}
+:global([data-device="mobile"]) .stage {
+  height: 24cqi;
+}
+:global([data-device="mobile"]) .scene {
+  margin-top: 9cqi;
+}

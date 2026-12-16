@@ -10,7 +10,7 @@ export function Compare() {
   return (
     <section id="own-it" className={`${s.section} screen spec`} aria-labelledby="own-it-title">
       <div className={s.head}>
-        <Label n="03" title={c.label} />
+        <Label title={c.label} />
         <h2 id="own-it-title" className={`${s.heading} reveal-mask`}>
           {accent(c.heading)}
         </h2>
@@ -19,6 +19,18 @@ export function Compare() {
 
       <div className={s.tableWrap}>
         <InViewFlag />
+        {/* Phones: a key instead of the column headings. */}
+        <div className={s.legend} aria-hidden="true">
+          <span className={s.legendUs}>
+            <span className={s.mark} data-kind="yes" />
+            {c.us}
+          </span>
+          <span className={s.legendThem}>
+            <span className={s.mark} data-kind="no" />
+            {c.them}
+            <small>{c.themNote}</small>
+          </span>
+        </div>
         <table className={s.table}>
           <thead>
             <tr>
@@ -38,11 +50,11 @@ export function Compare() {
                 <th scope="row">{r.label}</th>
                 <td className={s.usCell}>
                   <span className={s.mark} data-kind="yes" aria-hidden="true" />
-                  {r.us}
+                  <span>{r.us}</span>
                 </td>
                 <td className={s.themCell}>
                   <span className={s.mark} data-kind={"tie" in r && r.tie ? "yes" : "no"} aria-hidden="true" />
-                  {r.them}
+                  <span>{r.them}</span>
                 </td>
               </tr>
             ))}

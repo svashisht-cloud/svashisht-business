@@ -57,7 +57,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </Link>
           </nav>
           <div className={`${s.headBody} reveal`}>
-            <Label n={pad(index + 1)} title={`Case study · ${item.tag}`} />
+            <Label title={`Case study · ${item.tag}`} />
             <h1 className={s.title}>{item.title}</h1>
             <p className={s.line}>{item.line}</p>
           </div>
@@ -99,10 +99,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </section>
 
         <article className={`${s.panel} ${s.body} spec`}>
-          <Row n="01" title="The problem">
+          <Row title="The problem">
             {cs.problem ? cs.problem.map((p) => <p key={p}>{p}</p>) : <Placeholder prompt={cs.prompts.problem} />}
           </Row>
-          <Row n="02" title="What we built">
+          <Row title="What we built">
             {cs.built ? (
               <ul className={s.blocks}>
                 {cs.built.map((b) => (
@@ -116,7 +116,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <Placeholder prompt={cs.prompts.built} />
             )}
           </Row>
-          <Row n="03" title="How it works">
+          <Row title="How it works">
             {cs.how ? (
               <ol className={s.steps}>
                 {cs.how.map((b, i) => (
@@ -133,7 +133,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <Placeholder prompt={cs.prompts.how} />
             )}
           </Row>
-          <Row n="04" title="Outcome">
+          <Row title="Outcome">
             {cs.outcome ? (
               <ul className={s.outcome}>
                 {cs.outcome.map((o) => (
@@ -152,11 +152,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   );
 }
 
-function Row({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+function Row({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className={s.row}>
-      <h2 className={s.rowTitle}>
-        <span className={s.rowN}>{n} —</span> {title}
+      <h2 className={s.rowTitle}> {title}
       </h2>
       <div className={`${s.rowBody} reveal`}>{children}</div>
     </section>

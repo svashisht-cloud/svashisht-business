@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 30 140 140" width="200" height="200">
-  <defs><style>@import url('https://fonts.googleapis.com/css2?family=Sora:wght@700');</style></defs>
   <rect x="40" y="40" width="120" height="120" rx="26" fill="#09090B"/>
-  <text x="100" y="100" font-family="'Sora', sans-serif" font-size="62" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">F</text>
+  <path transform="translate(81.34 122.63) scale(0.062)" fill="#FFFFFF" d="M82 0V-730H246V0ZM226 -293.5V-429.5L507.5 -429.8V-293.8ZM226 -594V-730H520V-594Z"/>
 </svg>

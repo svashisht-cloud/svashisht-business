@@ -1,8 +1,8 @@
 import { Fragment, type ReactNode } from "react";
 
 /**
- * Renders copy with *one word* marked as the heading's accent (serif italic in
- * the warm gradient, `.accent` in globals.css). Text without asterisks is
+ * Renders copy with *one word* marked as the heading's accent (the warm
+ * gradient, `.accent` in globals.css). Text without asterisks is
  * returned as is.
  */
 export function accent(text: string): ReactNode {

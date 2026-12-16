@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { site } from "@/content/site";
 import { getServicePage, servicePages } from "@/content/servicePages";
 import { Footer } from "@/components/Footer";
+import { JsonLd, serviceLd } from "@/components/JsonLd";
 import { Label } from "@/components/Label";
-import { AiAssistantMock, AiDashboardMock } from "@/components/services/AiAppMocks";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
 import cs from "../../work/[slug]/page.module.css";
 import s from "./page.module.css";
@@ -43,64 +43,55 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!item || !page) notFound();
 
   const index = site.services.items.findIndex((i) => i.slug === slug);
-  const next = site.services.items[(index + 1) % site.services.items.length];
+  const next = site.services.items.length > 1 ? site.services.items[(index + 1) % site.services.items.length] : undefined;
   const steps = site.process.steps;
   const works = site.work.items;
-  // Websites shows a live site; AI shows mockups of the apps.
-  const Preview = "preview" in item ? diagrams[item.preview as DiagramKey] : undefined;
+  // Shows a live site we built.
+  const Preview = diagrams[item.preview as DiagramKey];
 
   return (
     <div className="frame">
+      <JsonLd data={serviceLd({ name: item.title, description: item.desc, path: `/services/${slug}` })} />
       <main>
         <header className={`${cs.panel} ${cs.head} spec`}>
           <nav aria-label="Breadcrumb" className={cs.barLinks}>
-            <Link href="/#services">← All services</Link>
-            <Link href={`/services/${next.slug}`} className={cs.nextLink}>
-              Next: {next.label} <span aria-hidden="true">→</span>
-            </Link>
+            <Link href="/#services">← Back to home</Link>
+            {next && (
+              <Link href={`/services/${next.slug}`} className={cs.nextLink}>
+                Next: {next.label} <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </nav>
           <div className={`${cs.headBody} reveal`}>
-            <Label n={pad2(index + 1)} title={`Service · ${item.label}`} />
+            <Label title={`Service · ${item.label}`} />
             <h1 className={cs.title}>{item.title}</h1>
             <p className={cs.line}>{item.desc}</p>
           </div>
         </header>
 
-        {Preview && (
-          <section className={s.preview} aria-label="Example site">
-            <Preview tag={item.label} />
-          </section>
-        )}
-
-        {"mockups" in item && (
-          <section className={s.mockups} aria-label="What the software looks like">
-            <div className={s.mockGrid}>
-              <AiDashboardMock />
-              <AiAssistantMock />
-            </div>
-            <p className={s.mockNote}>Illustrative · made-up data</p>
-          </section>
-        )}
+        <section className={s.preview} aria-label="Example site">
+          <Preview tag={item.label} />
+        </section>
 
         <article className={`${cs.panel} ${cs.body} spec`}>
-          <Row n="01" title={site.services.deliverLabel}>
+          <Row title={site.services.deliverLabel}>
             <ol className={s.deliver}>
-              {item.bullets.map((b, i) => (
+              {item.bullets.map((b) => (
                 <li key={b}>
-                  <span className={s.n}>{`${String(i + 1).padStart(3, "0")}.`}</span>
+                  <span className={s.tick} aria-hidden="true">✓</span>
                   <span>{b}</span>
                 </li>
               ))}
             </ol>
           </Row>
-          <Row n="02" title="Where it helps">
+          <Row title="Where it helps">
             <ul className={s.helps}>
               {page.helps.map((h) => (
                 <li key={h}>{h}</li>
               ))}
             </ul>
           </Row>
-          <Row n="03" title="Relevant work">
+          <Row title="Relevant work">
             <ul className={s.experience}>
               {page.experience.map((e) => {
                 const w = e.caseSlug ? works.find((x) => x.slug === e.caseSlug) : undefined;
@@ -122,7 +113,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               })}
             </ul>
           </Row>
-          <Row n="04" title="How we'll work">
+          <Row title="How we'll work">
             <ol className={s.steps}>
               {steps.map((st, i) => (
                 <li key={st.title}>
@@ -135,7 +126,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               ))}
             </ol>
           </Row>
-          <Row n="05" title="Tools">
+          <Row title="Tools">
             <ul className={cs.chips}>
               {page.tools.map((t) => (
                 <li key={t}>{t}</li>
@@ -150,11 +141,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   );
 }
 
-function Row({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+function Row({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className={cs.row}>
-      <h2 className={cs.rowTitle}>
-        <span className={cs.rowN}>{n} —</span> {title}
+      <h2 className={cs.rowTitle}> {title}
       </h2>
       <div className={`${cs.rowBody} reveal`}>{children}</div>
     </section>

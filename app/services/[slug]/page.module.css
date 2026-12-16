@@ -43,6 +43,11 @@
   color: var(--deep);
   padding-top: 3px;
 }
+.tick {
+  flex: none;
+  color: var(--deep);
+  font-weight: 700;
+}
 .deliver {
   display: flex;
   flex-direction: column;

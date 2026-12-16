@@ -1,17 +1,20 @@
 import { linkProps, links, site } from "@/content/site";
-import { CountUp } from "./CountUp";
 import { Label } from "./Label";
-import { HeroDoors } from "./HeroDoors";
+import { HeroProof, HeroShell } from "./HeroShell";
 import { HeroRotator } from "./HeroRotator";
+import { PortfolioPreview } from "./work/LivePreviews";
 import s from "./Hero.module.css";
 
 export function Hero() {
   const h = site.hero;
   return (
-    <HeroDoors
+    <HeroShell
+      titleId="hero-title"
+      tone="warm"
+      hint={h.hint}
       intro={
         <>
-          <Label n="01" title={h.eyebrow} />
+          <Label title={h.eyebrow} warm />
           <HeroRotator slides={h.slides} titleId="hero-title" titleClass={s.title} subClass={s.sub} />
         </>
       }
@@ -25,19 +28,9 @@ export function Hero() {
           </a>
         </div>
       }
-      proof={
-        // Bottom strip: three figures (fills the panel next to the visual).
-        <div className={s.proof}>
-          {h.stats.map((st) => (
-            <p key={st.value} className={s.stat}>
-              <b>
-                <CountUp value={st.value} />
-              </b>
-              <span>{st.label}</span>
-            </p>
-          ))}
-        </div>
-      }
+      proof={<HeroProof stats={h.stats} />}
+      // Loads as a screenshot; the live site loads when the visitor clicks it.
+      visual={<PortfolioPreview tag="Website" cue={false} priority />}
     />
   );
 }

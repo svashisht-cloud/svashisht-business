@@ -8,10 +8,12 @@ import { Process } from "@/components/Process";
 import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { JsonLd, organizationLd } from "@/components/JsonLd";
 
 export default function Home() {
   return (
     <div id="top" className="frame">
+      <JsonLd data={organizationLd()} />
       <main>
         <Hero />
         <StyleExplorer />

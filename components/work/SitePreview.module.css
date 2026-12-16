@@ -68,6 +68,62 @@
   background: #fff;
 }
 
+/* Screenshot first; clicking it loads the live site. */
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--darker);
+  cursor: pointer;
+}
+.posterImg {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
+}
+.load {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(12, 12, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: background 0.25s, border-color 0.25s;
+}
+.load span {
+  transition: transform 0.2s;
+}
+.poster:hover .posterImg {
+  transform: scale(1.015);
+  filter: brightness(0.92);
+}
+.poster:hover .load {
+  background: rgba(12, 12, 15, 0.95);
+  border-color: var(--light);
+}
+.poster:hover .load span {
+  transform: translateX(3px);
+}
+.poster:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: -4px;
+}
+
 /* Hover: the frame lifts and a cue invites scrolling inside, then fades. */
 .cue {
   position: absolute;
@@ -98,7 +154,7 @@
     border-color: var(--line-dark-2);
     box-shadow: 0 24px 60px -24px rgba(81, 97, 210, 0.6);
   }
-  .frame:hover .cue {
+  .frame[data-live]:hover .cue {
     animation: cueShow 3.2s ease forwards;
   }
 }
