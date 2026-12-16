@@ -51,6 +51,19 @@
     min-height: 0;
   }
 }
+/* A short tail after step 06 keeps the panel pinned while the site launches.
+   The path line stops at the last dot. */
+@media (min-width: 900px) and (min-height: 560px) {
+  .track {
+    --tail: 30svh;
+    background:
+      var(--path) no-repeat 23px 64px / 2px calc(100% - 128px - var(--tail)),
+      var(--card-dark);
+  }
+  .track .step:last-child {
+    padding-bottom: calc(var(--space-7) + var(--tail));
+  }
+}
 /* Short windows: the building site takes the intro's place, so it has room. */
 @media (min-width: 900px) and (min-height: 560px) and (max-height: 879px) {
   .pinBody .intro {

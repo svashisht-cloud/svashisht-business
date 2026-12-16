@@ -9,7 +9,18 @@ const pad = (n: number) => String(n).padStart(3, "0");
  * #trackId is crossing the middle of the screen. Decorative: each item already
  * shows its own number, so it's hidden from assistive tech.
  */
-export function StepCounter({ trackId, total, className }: { trackId: string; total: number; className?: string }) {
+export function StepCounter({
+  trackId,
+  total,
+  className,
+  line = 50,
+}: {
+  trackId: string;
+  total: number;
+  className?: string;
+  /** Where a step becomes current, in % from the top of the screen. */
+  line?: number;
+}) {
   const [current, setCurrent] = useState(1);
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -28,11 +39,11 @@ export function StepCounter({ trackId, total, className }: { trackId: string; to
           if (e.isIntersecting) setCurrent(Number((e.target as HTMLElement).dataset.step));
         }
       },
-      { rootMargin: "-50% 0px -50% 0px" },
+      { rootMargin: `-${line}% 0px -${100 - line}% 0px` },
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [trackId]);
+  }, [trackId, line]);
 
   return (
     <span ref={ref} className={className} aria-hidden="true">

@@ -20,7 +20,7 @@ export function Process() {
         <Spotlight />
         <div className={sp.pinTop}>
           <Label title={p.label} tone="dark" />
-          <StepCounter trackId="process-track" total={p.steps.length} className={`${sp.counter} ${s.counter}`} />
+          <StepCounter trackId="process-track" total={p.steps.length} line={40} className={`${sp.counter} ${s.counter}`} />
         </div>
         <div className={`${sp.pinBody} ${s.pinBody}`}>
           <h2 id="process-title" className={`${s.heading} reveal-mask`}>
