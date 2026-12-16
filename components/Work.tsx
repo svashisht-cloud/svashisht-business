@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 import { Label } from "./Label";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { getCaseStudy } from "@/content/caseStudies";
 import { diagrams, type DiagramKey } from "./work/diagrams";
 import sp from "./Split.module.css";
@@ -32,7 +33,10 @@ export function Work() {
               <div className={`${s.layout} reveal`}>
                 <div className={s.summary}>
                   <p className={s.n}>{item.n}</p>
-                  <h3 className={s.title}>{item.title}</h3>
+                  {/* The title and preview morph into the case study's (page transition). */}
+                  <ViewTransition name={`work-title-${item.slug}`} share="morph" default="none">
+                    <h3 className={s.title}>{item.title}</h3>
+                  </ViewTransition>
                   <p className={s.line}>{item.line}</p>
                   {cs && (
                     <Link href={`/work/${item.slug}`} className={s.caseLink}>
@@ -40,8 +44,18 @@ export function Work() {
                     </Link>
                   )}
                 </div>
+                {/* The site on a laptop whose lid opens as it scrolls into view. */}
                 <div className={s.visual}>
-                  <Diagram tag={item.tag} fig={cs?.fig} />
+                  <div className={s.laptop}>
+                    <div className={s.lid}>
+                      <ViewTransition name={`work-visual-${item.slug}`} share="morph" default="none">
+                        <div className={s.screen}>
+                          <Diagram tag={item.tag} fig={cs?.fig} />
+                        </div>
+                      </ViewTransition>
+                    </div>
+                    <div className={s.deck} aria-hidden="true" />
+                  </div>
                 </div>
                 {item.bullets.length > 0 && (
                   <div className={s.built}>

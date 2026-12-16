@@ -545,3 +545,51 @@
     height: 22px;
   }
 }
+
+/* ---------- Changing type or style ---------- */
+.mock {
+  perspective: 1800px;
+}
+.flip {
+  animation: type-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: 50% 60%;
+}
+@keyframes type-in {
+  from {
+    opacity: 0;
+    transform: rotateY(-28deg) translateX(-3%) scale(0.95);
+  }
+}
+/* A diagonal band of light crosses the mockup. */
+.sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 16px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sweep::before {
+  content: "";
+  position: absolute;
+  inset: -10% auto -10% 0;
+  width: 35%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35) 45%, rgba(255, 180, 220, 0.25) 55%, transparent);
+  mix-blend-mode: overlay;
+  transform: translateX(-120%) skewX(-12deg);
+  animation: sweep 0.75s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes sweep {
+  to {
+    transform: translateX(400%) skewX(-12deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip,
+  .sweep::before {
+    animation: none;
+  }
+  .sweep {
+    display: none;
+  }
+}

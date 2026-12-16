@@ -43,6 +43,51 @@ export function HeroShowcase() {
     };
   }, [stopped, sc.steps.length]);
 
+  // 3D tilt: the desktop leans toward the mouse and the phone floats in front
+  // of it, moving the other way. Eased each frame; settles back when the mouse
+  // leaves. Mouse only, and off for reduced motion.
+  useEffect(() => {
+    const el = root.current;
+    const panel = el?.closest<HTMLElement>("[data-tone]");
+    if (!el || !panel) return;
+    if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    let frame = 0;
+    let tx = 0;
+    let ty = 0;
+    let x = 0;
+    let y = 0;
+    const paint = () => {
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      el.style.setProperty("--tx", x.toFixed(4));
+      el.style.setProperty("--ty", y.toFixed(4));
+      el.style.setProperty("--tm", Math.min(1, Math.abs(x) + Math.abs(y)).toFixed(4));
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(paint) : 0;
+    };
+    const kick = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const r = panel.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      kick();
+    };
+    const leave = () => {
+      tx = 0;
+      ty = 0;
+      kick();
+    };
+    panel.addEventListener("pointermove", move);
+    panel.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      panel.removeEventListener("pointermove", move);
+      panel.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
   return (
     <div ref={root} className={s.showcase} data-step={still ? "all" : step}>
       <div className={s.desktop}>

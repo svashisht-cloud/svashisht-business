@@ -16,6 +16,8 @@ export function ContactForm({ need }: { need: Need }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [budget, setBudget] = useState("");
+  /** The "sent" moment: the message folds into an envelope that flies off. */
+  const [flying, setFlying] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -33,6 +35,7 @@ export function ContactForm({ need }: { need: Need }) {
         form.reset();
         setBudget("");
         setStatus("sent");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setFlying(true);
       } else if (json.errors) {
         setErrors(json.errors);
         setStatus("idle");
@@ -59,7 +62,7 @@ export function ContactForm({ need }: { need: Need }) {
     ) : null;
 
   return (
-    <form className={s.form} onSubmit={onSubmit}>
+    <form className={s.form} onSubmit={onSubmit} data-flying={flying || undefined}>
       <input type="hidden" name="need" value={need} />
       <div className={s.field}>
         <label htmlFor="contact-name">{f.name.label}</label>
@@ -98,6 +101,21 @@ export function ContactForm({ need }: { need: Need }) {
       <button type="submit" className={s.submit} disabled={status === "sending"}>
         {status === "sending" ? site.contact.sending : site.contact.submit} <span aria-hidden="true">↗</span>
       </button>
+
+      {flying && (
+        <div className={s.send} aria-hidden="true" onAnimationEnd={(e) => e.target === e.currentTarget && setFlying(false)}>
+          <div className={s.envelope}>
+            <span className={s.envBack} />
+            <span className={s.letter}>
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className={s.envFront} />
+            <span className={s.flap} />
+          </div>
+        </div>
+      )}
 
       <p className={s.status} role="status" aria-live="polite">
         {status === "sent" && site.contact.success}

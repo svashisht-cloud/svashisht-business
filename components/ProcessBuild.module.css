@@ -1,0 +1,319 @@
+/* Process: a site that builds itself as the steps scroll by. --progress
+   (0 → 1) comes from StepCounter; --k is the step (0–5) and --o1…--o5 are
+   0 or 1 once that step is reached. Property transitions smooth the jumps. */
+.scene {
+  --k: calc(var(--progress, 0) * 5);
+  --o1: clamp(0, var(--k), 1);
+  --o2: clamp(0, calc(var(--k) - 1), 1);
+  --o3: clamp(0, calc(var(--k) - 2), 1);
+  --o4: clamp(0, calc(var(--k) - 3), 1);
+  --o5: clamp(0, calc(var(--k) - 4), 1);
+  display: none;
+  flex: 1 1 0;
+  min-height: 0;
+  container-type: size;
+  place-items: center;
+  perspective: 1400px;
+}
+/* Only where the panel is pinned beside the steps (it has a fixed height). */
+@media (min-width: 900px) and (min-height: 560px) {
+  .scene {
+    display: grid;
+  }
+}
+
+.mock {
+  position: relative;
+  width: min(100cqw, 150cqh, 440px);
+  aspect-ratio: 16 / 10;
+  container-type: inline-size;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(14deg + (1 - var(--o5)) * 10deg)) rotateY(-16deg) rotateZ(calc((1 - var(--o5)) * 3deg));
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@container (max-height: 120px) {
+  .mock {
+    display: none;
+  }
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 3cqi;
+  /* Layers float apart until launch, then settle into one site. */
+  transform: translateZ(calc(var(--z) * (1 - var(--k) / 5) * 15cqi + var(--z) * 0.4cqi));
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s ease;
+}
+.layer i,
+.layer span {
+  position: absolute;
+  display: block;
+}
+
+/* ---------- 0. Browser frame ---------- */
+.frame {
+  overflow: hidden;
+  background: #18181f;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 3cqi 8cqi -2cqi rgba(0, 0, 0, 0.6),
+    0 0 calc(var(--o5) * 14cqi) rgba(255, 95, 162, calc(var(--o5) * 0.55));
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.9s ease;
+}
+/* The page turns cream once it's designed (the hero's Kai Rivers look). */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff6ef;
+  opacity: var(--o2);
+  transition: opacity 0.6s ease;
+}
+.bar {
+  position: absolute !important;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 9%;
+  display: flex !important;
+  align-items: center;
+  gap: 1.2cqi;
+  padding: 0 2.4cqi;
+  background: #24242c;
+}
+.bar > i {
+  position: static !important;
+  width: 1.6cqi;
+  height: 1.6cqi;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+.addr {
+  position: relative !important;
+  flex: 1;
+  height: 60%;
+  margin: 0 4cqi;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.addrDraft {
+  left: 30%;
+  right: 30%;
+  top: 38%;
+  height: 24%;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  opacity: calc(1 - var(--o5));
+  transition: opacity 0.5s ease;
+}
+.addrLive {
+  inset: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8cqi;
+  font: 600 2.2cqi var(--sans);
+  color: #f0f0f3;
+  opacity: var(--o5);
+  transition: opacity 0.5s ease 0.15s;
+}
+.addrLive svg {
+  width: 2.2cqi;
+  height: 2.2cqi;
+  color: #86efac;
+}
+.live {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  gap: 0.8cqi;
+  padding: 0.4cqi 1.4cqi;
+  border-radius: 99px;
+  background: rgba(134, 239, 172, 0.16);
+  color: #86efac;
+  font: 600 1.8cqi var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: var(--o5);
+  transform: scale(calc(0.6 + var(--o5) * 0.4));
+  transition:
+    opacity 0.4s ease 0.3s,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.4) 0.3s;
+}
+.live::before {
+  content: "";
+  width: 1.2cqi;
+  height: 1.2cqi;
+  border-radius: 50%;
+  background: #86efac;
+  box-shadow: 0 0 1.6cqi #86efac;
+}
+
+/* ---------- 1–2. Sketch → layout ---------- */
+.grid i {
+  border-radius: 1.6cqi;
+  /* Dashed sketch on day 1; solid blocks from the proposal on. */
+  border: 0.3cqi dashed rgba(255, 255, 255, calc(0.5 - var(--o1) * 0.5));
+  background: color-mix(
+    in srgb,
+    rgba(255, 255, 255, calc(var(--o1) * 0.13)),
+    rgba(60, 30, 60, 0.08) calc(var(--o2) * 100%)
+  );
+  transition:
+    border-color 0.5s ease,
+    background 0.6s ease;
+}
+.gNav {
+  top: 14%;
+  left: 4%;
+  width: 92%;
+  height: 6%;
+}
+.gHero {
+  top: 25%;
+  left: 4%;
+  width: 55%;
+  height: 40%;
+}
+.gSide {
+  top: 25%;
+  left: 62%;
+  width: 34%;
+  height: 40%;
+}
+.gCard {
+  top: 70%;
+  width: 28.6%;
+  height: 24%;
+  left: 4%;
+}
+.gCard + .gCard {
+  left: 35.7%;
+}
+.gCard + .gCard + .gCard {
+  left: 67.4%;
+}
+
+/* ---------- 3. Design ---------- */
+.style {
+  opacity: var(--o2);
+}
+.sHero {
+  top: 25%;
+  left: 4%;
+  width: 55%;
+  height: 40%;
+  border-radius: 1.6cqi;
+  background:
+    radial-gradient(circle at 30% 38%, #ffe0b0 0 9%, transparent 10%),
+    linear-gradient(170deg, transparent 58%, rgba(60, 30, 90, 0.55) 59%),
+    linear-gradient(160deg, #ffb36b, #ff5fa2 60%, #8a5cff);
+}
+.sBtn {
+  top: 56%;
+  left: 62%;
+  width: 15%;
+  height: 7%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ff8a5c, #ff5fa2);
+}
+.sBtn2 {
+  top: 56%;
+  left: 79%;
+  width: 15%;
+  height: 7%;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 0.3cqi #ff8fb8;
+}
+
+/* ---------- 4. Content ---------- */
+.content {
+  opacity: var(--o3);
+  color: #1b1320;
+  font-family: var(--sans);
+}
+.cName {
+  top: 14%;
+  left: 4%;
+  height: 6%;
+  display: flex !important;
+  align-items: center;
+  gap: 1.2cqi;
+  font: 700 2.4cqi var(--sans);
+}
+.cName i {
+  position: static !important;
+  width: 4cqi;
+  height: 4cqi;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff8a5c, #b27bff);
+}
+.cTitle {
+  top: 27%;
+  left: 62%;
+  width: 33%;
+  font: 700 3cqi/1.08 var(--display);
+  letter-spacing: -0.03em;
+}
+.cThumb {
+  top: 70%;
+  width: 28.6%;
+  height: 24%;
+  left: 4%;
+  border-radius: 1.6cqi;
+  background:
+    linear-gradient(180deg, transparent 60%, rgba(30, 20, 50, 0.6) 61%),
+    linear-gradient(160deg, #ffb36b, #ff5fa2);
+}
+.cThumb + .cThumb {
+  left: 35.7%;
+  background:
+    linear-gradient(145deg, transparent 48%, rgba(255, 255, 255, 0.6) 49%, transparent 62%),
+    linear-gradient(180deg, #8fb6ff, #b27bff 70%, #ff8fb8);
+}
+.cThumb + .cThumb + .cThumb {
+  left: 67.4%;
+  background:
+    conic-gradient(from 140deg at 50% 30%, transparent 0 80deg, rgba(25, 20, 50, 0.6) 80deg 200deg, transparent 200deg),
+    linear-gradient(180deg, #ff8a5c, #ff5fa2);
+}
+
+/* ---------- 5. Review notes (gone at launch) ---------- */
+.review {
+  opacity: calc(var(--o4) * (1 - var(--o5)));
+}
+.review span {
+  padding: 1cqi 1.8cqi;
+  border-radius: 1.6cqi 1.6cqi 1.6cqi 0.3cqi;
+  background: #fff;
+  color: #1b1320;
+  font: 600 2.1cqi var(--sans);
+  white-space: nowrap;
+  box-shadow: 0 1.5cqi 4cqi -1cqi rgba(0, 0, 0, 0.45);
+}
+.note1 {
+  top: 30%;
+  left: 30%;
+}
+.note2 {
+  top: 45%;
+  left: 66%;
+  background: #ffe7f1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mock,
+  .layer,
+  .frame,
+  .frame::before,
+  .grid i,
+  .addrDraft,
+  .addrLive,
+  .live {
+    transition: none;
+  }
+}

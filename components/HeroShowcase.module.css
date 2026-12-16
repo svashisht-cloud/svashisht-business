@@ -13,6 +13,28 @@
 .desktop {
   position: relative;
   z-index: 1;
+  /* Tilt toward the mouse (--tx/--ty, -1…1, eased in JS, so no transition). */
+  transform: perspective(1600px) rotateY(calc(var(--tx, 0) * 5deg)) rotateX(calc(var(--ty, 0) * -4deg));
+  transform-origin: 50% 50%;
+}
+/* A soft glare that slides across the screen as it tilts. */
+.desktop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 16px;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.09) 48%,
+    transparent 62%
+  );
+  background-size: 250% 100%;
+  background-position: calc(50% - var(--tx, 0) * 40%) 0;
+  opacity: var(--tm, 0);
+  mix-blend-mode: screen;
 }
 .desktop,
 .phone {
@@ -20,6 +42,18 @@
     opacity 0.5s ease,
     filter 0.5s ease,
     transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.desktop {
+  transition:
+    opacity 0.5s ease,
+    filter 0.5s ease;
+}
+/* The phone floats nearer, so it drifts the other way (parallax). */
+.phone {
+  translate: calc(var(--tx, 0) * -14px) calc(var(--ty, 0) * -10px);
+}
+.notif {
+  translate: calc(var(--tx, 0) * -5px) calc(var(--ty, 0) * -4px);
 }
 
 /* ---------- Phone (the mockup's own phone frame) ---------- */

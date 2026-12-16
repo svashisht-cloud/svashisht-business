@@ -16,7 +16,8 @@ form emails enquiries.
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript. Next 16 differs from
   older versions: check `node_modules/next/dist/docs/` before using Next APIs.
 - Styling: plain **CSS Modules** + global tokens in `app/globals.css`. No Tailwind.
-- Deps: `resend` (contact email), `simple-icons` (social/WhatsApp SVG paths).
+- Deps: `resend` (contact email), `simple-icons` (social/WhatsApp SVG paths), `cobe` (the
+  WebGL globe in Get discovered, ~7 KB gzipped, imported only when the section nears the screen).
 - Deploys on Vercel. Commands: `npm run dev`, `npm run build`, `npm run lint`, `npx tsc --noEmit`.
 
 ## Where things live
@@ -26,7 +27,7 @@ form emails enquiries.
 | `content/site.ts` | **All home-page copy and data** (`links`, `site.*`). Edit copy here, not in components. Comments mark copy LOCKED (approved), DRAFT, PENDING. |
 | `content/servicePages.ts` | Extra copy for `/services/[slug]` (service basics come from `site.services.items`). |
 | `content/caseStudies.ts` | Copy for `/work/[slug]` case studies. `null` fields render a visible placeholder. |
-| `app/page.tsx` | Home section order: Hero, StyleExplorer, Compare, Services, Work, Reviews, Process, Faq, Contact, then Footer. |
+| `app/page.tsx` | Home section order: Hero, StyleExplorer, Discover, Compare, Services, Work, Reviews, Process, Faq, Contact, then Footer. |
 | `app/layout.tsx` | Fonts, metadata, favicons, pre-paint theme script, `SiteHeader`. |
 | `app/services/[slug]`, `app/work/[slug]` | Detail pages + their `opengraph-image.tsx`. |
 | `app/faq` | Full FAQ page (every creator question). The home FAQ shows the first few. |
@@ -46,6 +47,9 @@ form emails enquiries.
 | `components/HeroShell.tsx` | Hero row shared by home and the AI page: copy panel + proof strip (`HeroProof`) + dark visual panel (`tone` warm/cool). |
 | `components/Logo.tsx` | The Sora logo ("F" tile letter + "forte" wordmark) as SVG paths, so Sora isn't loaded. Also used by share images. |
 | `components/work/` | Work visuals: `diagrams.ts` maps `item.diagram` (or a service's `preview`) → component. `SitePreview` = a screenshot (`public/previews/*.webp`, 1440px wide) in a browser frame that loads the live site in an iframe on click. `ForteDiagram` is an unused illustrative mockup. |
+| `components/Discover.tsx` + `components/discover/` | Get discovered: a brand finds a creator on a globe (`DiscoverStory`: cobe globe, timeline, cards). Data in `site.discover`. |
+| `components/OwnStack.tsx` | Compare's exploded view: four 3D plates (domain, design, content, hosting) with who owns each; switch Forte / builder. Data in `site.compare.stack`. |
+| `components/ProcessBuild.tsx` | Process: a CSS 3D site mockup in the pinned panel that builds up step by step from `--progress`. |
 | `components/explorer/` | Section 02 "Find your style": `StyleExplorer` (pickers + features) and `CreatorSiteMock` (one CSS-drawn site layout per creator type; styles are CSS variables). Data in `site.styleExplorer`. |
 | `components/creatorIcons.ts` | Icon paths for kinds of creator (hero chip + explorer). |
 | `components/Accent.tsx` | `accent()` / `plain()` for the `*word*` heading accent. |
@@ -173,6 +177,23 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
     `html[data-vt="theme"]` in `globals.css`); plain switch where unsupported.
   - Hero proof strip: figures with one number ("$15/yr", "24h", "1,000+") count up once on
     load (`CountUp`), width fixed; ranges and ratios ("2–4 wks", "24/7") stay still.
+  - Hero 3D tilt (`HeroShowcase`): the Kai Rivers desktop leans toward the mouse (`--tx`/`--ty`,
+    eased in JS) with a faint glare, and the phone and its notification drift the other way
+    (parallax). Mouse only; still with reduced motion.
+  - **Panels recede** (`globals.css`, `panel-recede`): on desktop each main panel shrinks to 93%
+    and dims over its last screen of scrolling (CSS `animation-timeline: view()`, range `exit`),
+    so the next one seems to slide over it. Off for reduced motion, phones and unsupported browsers.
+  - **Page transitions** (React `<ViewTransition>`): a Work card's preview and title morph into the
+    case study's (`work-visual-{slug}`, `work-title-{slug}`, `share="morph"`, blur mid-flight);
+    other page changes crossfade (260ms). The theme toggle keeps its own circle (`data-vt`).
+  - **Work laptop**: each Work preview sits in a CSS laptop (bezel, camera, deck) whose lid opens
+    from -72° as the card scrolls in (scroll-driven; open where unsupported). Screenshots are one
+    screen tall, so there's no scrolling inside the screen.
+  - **Contact sent**: the fields blur back, a letter drops into an envelope, the flap folds and it
+    flies off (~2s, `ContactForm`), then the success line shows. Not shown with reduced motion.
+  - **Find your style**: a new type swings in (`.flip`, keyed by type); a new style sweeps a band of
+    light across the mockup while its colours blend (the mockup's palette variables are registered
+    with `@property` in `globals.css` and transition on `.frame`).
   - `Spotlight` (global `.spotlight`, `usePanelPointer`): a faint periwinkle light follows the
     mouse on the Services band, the Process panel and Contact (the hero keeps its own glow).
 
@@ -349,6 +370,24 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   The Realtor's `Building3D` is CSS 3D (no library): five floors that slowly turn (paused on
   hover, still with reduced motion); hover/tap a floor or legend row to pull it out and show its
   size. Made-up floor data.
+- **Get discovered / "Brands search. They find *you*." (`Discover`):** always-dark `screen`
+  panel between Find your style and Compare. Left: heading + three numbered steps (A brand goes
+  looking, They land on your site, They get in touch); right: a dotted `cobe` globe telling the
+  same story in a ~13.6s loop: a made-up brand ("Alpine Gear Co.", Berlin) types a search and
+  picks kairivers.com, a warm arc flies Berlin → Vancouver as the globe turns, Kai Rivers' site
+  card rises (media kit → "Downloaded"), then the hero's mail notification arrives; faint
+  periwinkle dashes run between other cities. The steps light with the story; clicking one jumps
+  there and holds it (click again to resume). Cards are fixed HTML over the canvas (no CSS anchor
+  positioning needed); the globe is aria-hidden, the steps are the accessible version. Runs only
+  while on screen; a drawn sphere shows while cobe loads or without WebGL. Reduced motion: the
+  finished scene, drawn once, all steps lit. Stacks below 1100px as heading → globe → steps.
+  No "illustrative" label under it (the owner's call); it shows how discovery works, never
+  promises sponsors. Copy in `site.discover` (DRAFT).
+  **Exploded view (`OwnStack`)** under Compare's heading: "What's inside your site", four
+  isometric CSS 3D plates (your domain, the design, your content, hosting) collapsed into one
+  block until seen (`InViewFlag`), then spread apart, each with a tag. A switch shows "A Forte
+  site" (all warm, tagged Yours / $0) or "Website builder" (greyed; design and hosting "Rented"
+  and slid off the stack, domain "On their plan", content "Locked in"). Claims match the rows.
 - **Own it / "Own your site, don't rent it." (`Compare`):** a table comparing a Forte
   site with website builders (Squarespace, Wix, Pixieset) for creators: design, running cost,
   ownership, bookings, who builds it, time to launch (builders win: "an afternoon") and updates
@@ -387,6 +426,15 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   number, and a timeline in the pinned panel lights up step by step with `--progress`.
   "Your proposal sets the exact dates." Step 06 ends "The domain, the content and the site
   itself are all yours." (approved change; the AI page keeps the source-code add-on wording).
+- **Process mockup (`ProcessBuild`):** in the pinned panel between the heading and the timeline,
+  a tilted Kai Rivers site that builds itself from `--progress`: dashed sketch (01), grey layout
+  blocks (02), cream page with gradient hero and buttons (03), name, title and thumbnails (04),
+  review notes (05), then at Launch the layers settle together, the address bar shows
+  kairivers.com with a green "Live" chip and the frame glows. Layers float apart in 3D until
+  launch. Only where the panel is pinned (≥900px wide, ≥560px tall) and when it has ≥120px of
+  height; in windows under 880px tall it takes the intro paragraph's place (intro hidden there).
+  Steps turn current at 40% from the top (`StepCounter line`), and step 06 has a 30svh tail on
+  desktop, so the panel stays pinned while the launch finishes.
 - **FAQ:** the home page shows the first `site.faq.homeCount` (5) creator questions (heading left,
   list right from 1100px), plus "See all questions (7) →" to **`/faq`**, which lists them all.
   Order in `content/site.ts` decides which 5 show. One group, "For creators" (ownership,

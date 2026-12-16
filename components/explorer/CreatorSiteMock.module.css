@@ -11,9 +11,20 @@
     0 30px 80px -28px rgba(0, 0, 0, 0.55);
   background: var(--bg);
   color: var(--ink);
+  /* The palette blends between styles (registered in globals.css). */
   transition:
     background-color 0.45s ease,
-    color 0.45s ease;
+    color 0.45s ease,
+    --bg 0.45s ease,
+    --surface 0.45s ease,
+    --muted 0.45s ease,
+    --line 0.45s ease,
+    --btn-bg 0.45s ease,
+    --btn-ink 0.45s ease,
+    --accent 0.45s ease,
+    --p1 0.45s ease,
+    --p2 0.45s ease,
+    --p3 0.45s ease;
 
   /* Defaults (minimal) */
   --bg: #ffffff;

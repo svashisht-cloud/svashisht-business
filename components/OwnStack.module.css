@@ -1,0 +1,311 @@
+/* Compare's exploded view: four isometric plates, one per layer of a site,
+   with who owns it beside each. Collapsed into one block until seen
+   (InViewFlag sets data-in on the list), then they spread apart. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  max-width: 460px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+}
+.switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--chip-line);
+}
+.switch button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--muted-1);
+  font: 500 13px var(--sans);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--panel);
+}
+.wrap[data-view="us"] .switch button:first-child {
+  background: var(--warm-grad);
+  color: var(--on-warm);
+}
+
+/* ---------- The stack ---------- */
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 22px;
+  display: flex;
+  flex-direction: column;
+}
+.layer {
+  position: relative;
+  z-index: calc(10 - var(--i));
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 64px;
+  transition: margin 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 70ms);
+}
+
+/* Plates: a square laid flat in isometric view, with a thick edge. */
+.plateBox {
+  position: relative;
+  height: 64px;
+  display: grid;
+  place-items: center;
+}
+.plate {
+  --c: #23232b;
+  --edge: #121217;
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 12px;
+  background: var(--c);
+  transform: rotateX(58deg) rotateZ(-45deg);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    1px 1px 0 var(--edge),
+    2px 2px 0 var(--edge),
+    3px 3px 0 var(--edge),
+    4px 4px 0 var(--edge),
+    5px 5px 0 var(--edge),
+    6px 6px 0 var(--edge),
+    16px 16px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.5s ease,
+    opacity 0.5s ease,
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.layer:hover .plate {
+  translate: 0 -6px;
+}
+/* Ours: a warm rim. */
+.wrap[data-view="us"] .plate {
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 95, 162, 0.55),
+    1px 1px 0 var(--edge),
+    2px 2px 0 var(--edge),
+    3px 3px 0 var(--edge),
+    4px 4px 0 var(--edge),
+    5px 5px 0 var(--edge),
+    6px 6px 0 var(--edge),
+    16px 16px 30px rgba(255, 95, 162, 0.18);
+}
+/* A builder: rented layers go grey and slide off the stack a little. */
+.layer[data-kind="rented"] .plate {
+  filter: grayscale(1) brightness(0.75);
+  translate: 18px 0;
+}
+.layer[data-kind="partly"] .plate {
+  filter: grayscale(0.7) brightness(0.85);
+}
+
+/* ---------- Plate drawings ---------- */
+.plate > span {
+  position: absolute;
+  inset: 12px;
+}
+.artDomain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  inset: auto 10px !important;
+  top: 45px !important;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  font: 600 10px var(--sans);
+  color: #f0f0f3;
+  white-space: nowrap;
+}
+.artDomain i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #86efac;
+}
+.artDesign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 10px 1fr 22px;
+  gap: 6px;
+}
+.artDesign i {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.artDesign i:nth-child(1) {
+  grid-column: 1 / -1;
+}
+.artDesign i:nth-child(2) {
+  grid-column: 1 / -1;
+  background: var(--warm-grad);
+}
+.artDesign i:nth-child(3) {
+  background: linear-gradient(90deg, #ff8a5c, #ff5fa2);
+  border-radius: 99px;
+}
+.artContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.artContent i {
+  border-radius: 5px;
+  background: linear-gradient(160deg, #ffb36b, #ff5fa2 60%, #8a5cff);
+}
+.artContent i:nth-child(2) {
+  background: linear-gradient(180deg, #8fb6ff, #b27bff 70%, #ff8fb8);
+}
+.artContent i:nth-child(3) {
+  background: linear-gradient(180deg, #ff8a5c, #ff5fa2);
+}
+.artContent i:nth-child(4) {
+  background: linear-gradient(200deg, #b27bff, #5161d2);
+}
+.artHost {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.artHost i {
+  position: relative;
+  height: 18px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.artHost i::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #86efac;
+  box-shadow: 0 0 6px #86efac;
+}
+
+/* ---------- Text beside each plate ---------- */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: opacity 0.5s ease calc(var(--i) * 70ms + 0.3s);
+}
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.tag {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.layer[data-kind="yours"] .tag {
+  background: var(--warm-grad);
+  color: var(--on-warm);
+}
+.layer:is([data-kind="rented"], [data-kind="partly"]) .tag {
+  box-shadow: inset 0 0 0 1px var(--muted-3);
+  color: var(--muted-2);
+}
+.text {
+  font-size: 14px;
+  color: var(--muted-1);
+}
+
+/* ---------- Collapsed until seen ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .stack[data-in="0"] .layer + .layer {
+    margin-top: -52px;
+  }
+  .stack[data-in="0"] .info {
+    opacity: 0;
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .plate,
+  .info {
+    transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    margin-top: var(--space-3);
+  }
+  .layer {
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: var(--space-3);
+    min-height: 54px;
+  }
+  .plateBox {
+    height: 54px;
+  }
+  .plate {
+    width: 84px;
+    height: 84px;
+    border-radius: 10px;
+  }
+  .plate > span {
+    inset: 9px;
+  }
+  .artDomain {
+    top: 32px !important;
+    height: 18px;
+    inset: auto 6px !important;
+    font-size: 8px;
+    padding: 0 5px;
+  }
+  .layer[data-kind="rented"] .plate {
+    translate: 12px 0;
+  }
+  .name {
+    font-size: 16px;
+  }
+  .stack[data-in="0"] .layer + .layer {
+    margin-top: -42px;
+  }
+}
