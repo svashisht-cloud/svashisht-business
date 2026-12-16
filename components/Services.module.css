@@ -282,3 +282,34 @@
 .card[data-slug="websites"] .explore {
   color: var(--warm-text);
 }
+
+/* Phones: the drawing repeats what the hero already shows, so the card is text only. */
+@media (max-width: 720px) {
+  .card .visual {
+    display: none;
+  }
+  /* Phones: one dark panel. The band's photo covers it all and the card sits inside. */
+  .section {
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--r-panel);
+    background-color: var(--darker);
+    background-image:
+      linear-gradient(180deg, rgba(10, 10, 13, 0.6), rgba(10, 10, 13, 0.92) 70%),
+      url("/services-bg.webp");
+    background-size: cover;
+    background-position: center;
+  }
+  .section > .side {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding-bottom: var(--space-6);
+  }
+  .section > .grid {
+    margin: 0 12px 12px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

@@ -55,6 +55,11 @@ export const site = {
       "Custom websites for photographers, YouTubers, podcasters, artists and realtors: fast, yours to own, and built to turn your audience into clients. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
   },
 
+  // Phones only: the bar fixed to the bottom of the screen (booking uses hero.cta). DRAFT
+  mobileCta: {
+    whatsapp: "Text us on WhatsApp",
+  },
+
   hero: {
     eyebrow: "Websites for creators", // DRAFT
     // One headline (the site is for creators; AI software has its own page,
@@ -105,6 +110,7 @@ export const site = {
     featuresLabel: "What this site does for you",
     note: "Illustrative designs · made-up names",
     // Desktop only: switch the mockup between its desktop and phone view (phones always show the phone view).
+    swipeHint: "Swipe the site to try another style", // phones only
     deviceLabel: "Preview on",
     devices: { desktop: "Desktop", mobile: "Mobile" },
     // Shown under the mockup until a feature button is hovered or tapped. DRAFT

@@ -1,0 +1,67 @@
+/* Phones only. Slides up from the bottom edge; clears the iPhone home indicator. */
+.bar {
+  display: none;
+}
+@media (max-width: 720px) {
+  .bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+      0 0 0 1px var(--chip-line),
+      0 16px 40px -12px rgba(0, 0, 0, 0.45);
+    transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom)));
+    opacity: 0;
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.25s;
+  }
+  .bar[data-shown] {
+    transform: none;
+    opacity: 1;
+  }
+  .book {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    border-radius: var(--r-btn);
+    background: var(--ink);
+    color: var(--panel);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .wa {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-btn);
+    background: #25d366;
+    color: #fff;
+  }
+  .wa svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: opacity 0.2s;
+  }
+}

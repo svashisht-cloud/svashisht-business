@@ -5,11 +5,12 @@ import { StepCounter } from "./StepCounter";
 import sp from "./Split.module.css";
 import s from "./Process.module.css";
 import { accent } from "./Accent";
+import { Fold } from "./Fold";
 
 export function Process() {
   const p = site.process;
   return (
-    <section id="process" className={sp.row} aria-labelledby="process-title">
+    <section id="process" className={`${sp.row} ${s.row}`} aria-labelledby="process-title">
       {/* Background goes from cool (first call) to warm (handoff) as the steps scroll by. */}
       <div className={`${sp.pin} ${s.pin} on-dark spec`} data-progress>
         <span className={s.cool} aria-hidden="true" />
@@ -51,8 +52,10 @@ export function Process() {
             <span className={s.n}>
               {st.n} <span className={s.when}>· {st.when}</span>
             </span>
-            <h3 className={s.title}>{st.title}</h3>
-            <p className={s.text}>{st.text}</p>
+            {/* Phones: tap a title to read its step. */}
+            <Fold head={st.title} headClass={s.title} className={s.fold}>
+              <p className={s.text}>{st.text}</p>
+            </Fold>
           </li>
         ))}
       </ol>

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, type TouchEvent } from "react";
+import { usePhone } from "@/lib/usePhone";
 import { site } from "@/content/site";
 import { accent } from "../Accent";
 import { CREATOR_ICONS } from "../creatorIcons";
@@ -11,26 +12,6 @@ import s from "./StyleExplorer.module.css";
 
 const x = site.styleExplorer;
 
-/** True on phone-width screens, where the mockup always shows its mobile view. */
-const PHONE = "(max-width: 720px)";
-function usePhone() {
-  return useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia(PHONE);
-      m.addEventListener("change", cb);
-      return () => m.removeEventListener("change", cb);
-    },
-    () => window.matchMedia(PHONE).matches,
-    () => false,
-  );
-}
-
-/**
- * Section 02, "Find your style": pick a kind of creator and a style, and an
- * illustrative site restyles live. What the site does for you is listed as
- * numbered buttons under it; hovering, focusing or tapping one shows its pin
- * on the mockup and makes the part it describes glow.
- */
 export function StyleExplorer() {
   const [type, setType] = useState<CreatorType>(x.types[0].id as CreatorType);
   const [style, setStyle] = useState<SiteStyle>(x.styles[0].id as SiteStyle);
@@ -48,6 +29,24 @@ export function StyleExplorer() {
   const [device, setDevice] = useState<Device>("desktop");
   const phone = usePhone();
   const shownDevice: Device = phone ? "mobile" : device;
+  // Phones: swipe the mockup left or right to try the next or previous style.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swipeStart = (e: TouchEvent) => {
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY };
+  };
+  const swipeEnd = (e: TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!phone || !start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(t.clientY - start.y) * 1.5) return;
+    const i = x.styles.findIndex((st) => st.id === style);
+    const next = x.styles[(i + (dx < 0 ? 1 : -1) + x.styles.length) % x.styles.length];
+    setStyle(next.id as SiteStyle);
+    setPreview(null);
+  };
 
   return (
     <section id="creators" className={s.section} aria-labelledby="creators-title">
@@ -154,11 +153,12 @@ export function StyleExplorer() {
             </select>
           </label>
         </div>
-        <div className={s.mock} data-device={shownDevice}>
+        <div className={s.mock} data-device={shownDevice} onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
           <CreatorSiteMock type={type} style={shownStyle} pins={pins} device={shownDevice} />
         </div>
         <div className={s.noteRow}>
           <p className={s.note}>{x.note}</p>
+          <p className={s.swipeHint}>{x.swipeHint}</p>
           <div className={s.device} role="group" aria-label={x.deviceLabel}>
             {(["desktop", "mobile"] as const).map((d) => (
               <button key={d} type="button" aria-pressed={device === d} onClick={() => setDevice(d)}>

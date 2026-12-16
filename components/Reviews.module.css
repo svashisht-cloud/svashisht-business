@@ -173,4 +173,24 @@
   .controls {
     gap: 12px;
   }
+  /* Swipe the quote instead of arrows; the dots get thumb-sized targets. */
+  .slides {
+    touch-action: pan-y;
+  }
+  .arrow {
+    display: none;
+  }
+  .dots {
+    gap: 0;
+  }
+  .dot {
+    width: 36px;
+    height: 44px;
+  }
+  .dot::after {
+    inset: 18px 14px;
+  }
+  .dotOn {
+    width: 52px;
+  }
 }

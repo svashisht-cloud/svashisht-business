@@ -6,11 +6,12 @@ import { diagrams, type DiagramKey } from "./work/diagrams";
 import sp from "./Split.module.css";
 import s from "./Work.module.css";
 import { accent } from "./Accent";
+import { Fold } from "./Fold";
 
 export function Work() {
   const w = site.work;
   return (
-    <section id="work" className={sp.row} aria-labelledby="work-title">
+    <section id="work" className={`${sp.row} ${s.row}`} aria-labelledby="work-title">
       <div className={`${sp.pin} ${s.pin} spec`}>
         <div className={sp.pinTop}>
           <Label title={w.label} />
@@ -45,11 +46,14 @@ export function Work() {
                 {item.bullets.length > 0 && (
                   <div className={s.built}>
                     <p className={s.builtLabel}>What we built</p>
-                    <ul className={s.bullets}>
-                      {item.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
+                    {/* Phones: folded behind a "What we built" toggle. */}
+                    <Fold label="What we built">
+                      <ul className={s.bullets}>
+                        {item.bullets.map((b) => (
+                          <li key={b}>{b}</li>
+                        ))}
+                      </ul>
+                    </Fold>
                   </div>
                 )}
               </div>

@@ -198,6 +198,22 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 - **Snap-point clearance:** content at every snap point clears the capsule
   (capsule ends ~62px down). `.screen` panels, the Services band and the first
   item of the Work/Process tracks get `padding-top` ≥ header height + 20px.
+- **Phones only (≤720px; desktop is untouched):**
+  - **One panel per section:** sections that are two panels on desktop join into one on phones,
+    so they don't read as separate islands: Find your style (light panel, dark stage inset),
+    Services (the dark band holds the card), Work and Process (heading panel and track butt
+    together; Process's gradient fades into the steps).
+  - **Bottom bar** (`MobileCta`, in `layout.tsx`): "Book a 30-min call" + WhatsApp, fixed to the
+    bottom. Shows after the first screen, hides while Contact or the footer is in view.
+  - **Shorter page** with `Fold` (`components/Fold.tsx`, phone-only toggle; on desktop it renders
+    the content as before): Work's "What we built" folds behind a toggle; Process is a list of step
+    titles, tap one to read it. The Services card drops its drawing.
+  - **Touch:** swipe the review quote (no arrows on phones, bigger dots); swipe the Find your style
+    mockup to change style ("Swipe the site…" hint). Form: email keyboard, no autocaps on email.
+  - **Safe areas:** `viewportFit: "cover"`; the frame, header and bar pad with
+    `env(safe-area-inset-*)` (0 on desktop). `usePhone()` (`lib/usePhone.ts`) is the shared check.
+  - Weight on a phone (production build, compressed): about 370 KB in all, of which JS 171 KB and
+    fonts 108 KB.
 - **Phones (≤720px):** `.screen` panels (Compare, Reviews, FAQ, Contact), the hero copy panel and
   the Find your style stage are at least one screen tall (`100svh - 24px`).
 - **Full-window sections:** on desktop (`min-width: 900px` and `min-height: 560px`)

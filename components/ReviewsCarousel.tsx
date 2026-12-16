@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import s from "./Reviews.module.css";
 
 type Review = { quote: string; name: string; role: string };
@@ -54,6 +54,21 @@ export function ReviewsCarousel({ items }: { items: readonly Review[] }) {
     };
   }, [paused, stopped, n]);
 
+  // Swipe left or right on the quote to change it (touch screens).
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: TouchEvent) => {
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(t.clientY - start.y) * 1.5) go(active + (dx < 0 ? 1 : -1));
+  };
+
   return (
     <div
       ref={root}
@@ -76,7 +91,7 @@ export function ReviewsCarousel({ items }: { items: readonly Review[] }) {
         {"★★★★★"}
       </div>
 
-      <div className={s.slides} aria-live={announce ? "polite" : "off"}>
+      <div className={s.slides} aria-live={announce ? "polite" : "off"} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {items.map((r, i) => (
           <figure
             key={r.name}

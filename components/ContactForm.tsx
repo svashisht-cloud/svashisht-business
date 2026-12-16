@@ -63,12 +63,12 @@ export function ContactForm({ need }: { need: Need }) {
       <input type="hidden" name="need" value={need} />
       <div className={s.field}>
         <label htmlFor="contact-name">{f.name.label}</label>
-        <input {...field("name")} type="text" autoComplete="name" required maxLength={100} placeholder={f.name.placeholder} />
+        <input {...field("name")} type="text" autoComplete="name" autoCapitalize="words" enterKeyHint="next" required maxLength={100} placeholder={f.name.placeholder} />
         {err("name")}
       </div>
       <div className={s.field}>
         <label htmlFor="contact-email">{f.email.label}</label>
-        <input {...field("email")} type="email" autoComplete="email" required maxLength={254} placeholder={f.email.placeholder} />
+        <input {...field("email")} type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck={false} enterKeyHint="next" required maxLength={254} placeholder={f.email.placeholder} />
         {err("email")}
       </div>
       <div className={s.field}>
