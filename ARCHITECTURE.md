@@ -82,7 +82,10 @@ must use a domain verified in Resend. The old gaming Gmail address must never re
   the studio is "Forte". Its figures, everywhere: **1,000+ signups, about 100
   active users, 15 paying customers** (matches its live site's "1k+ users").
 - **Outrider work is not published** (figures can't be shared): no case studies,
-  diagrams, service-page mentions or copy about fleets, trucks, yards or dispatchers.
+  diagrams, service-page mentions or copy about it, and Outrider is never named.
+  **Exception: Arcfield** (`/work/arcfield`, arcfield-autonomy.vercel.app), the owner's own
+  platform for selling fleet software to robotics teams, is shown (owner's call). Our copy
+  describes its simulated dashboard and names no past employer and none of its figures.
   `/work/fleet-dashboard` and `/work/yard-inventory` redirect to `/#work`.
 - **Code ownership is a paid add-on for AI software.** By default we host and maintain
   the software and the client has full use of it; owning the source outright is priced
@@ -307,7 +310,7 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   businesses, same parts as home: `HeroShell` (cool tone) with "AI-powered software that makes
   your business more *efficient*.", proof strip (24/7 support, 1,000+ Forte Resume signups, 24h)
   and the interactive **LiveDemo** (`id="demo"`); the app mockups (`#build`); what we deliver,
-  where it helps, relevant work (Forte Resume, Mridul's project dashboard), how we'll work
+  where it helps, relevant work (Forte Resume, Mridul's project dashboard, Arcfield), how we'll work
   (Process steps, step 06 with the source-code add-on wording), tools; the business FAQ (all 10)
   and Contact asking about AI software. `/services/ai` and the older AI service URLs redirect here.
   **Demo on phones** (≤720px): the stage is 408px, sized to the dashboard so there's no
@@ -323,8 +326,8 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   on the mockup and outlines the part it describes in pink; leaving hides it (a tap keeps it
   until tapped again). Until then the line shows a hint ("Hover/Tap a point to see it on the
   site", `site.styleExplorer.pinHint`). No auto-cycling. Each layout places its pins with
-  `<Pin n corner flip>` inside the element it describes (`pinHost`). On Photographer the line
-  also carries the "Real example" link. The mockup is aria-hidden; the buttons are the
+  `<Pin n corner flip>` inside the element it describes (`pinHost`). On Photographer (Mridul Pahwa)
+  and Videographer (BoujeeWorks) the line also carries a "Real example" link (`real` on the type). The mockup is aria-hidden; the buttons are the
   accessible version. On desktop the whole section fits the window: the mockup is sized from the window height. Right: a dark stage whose
   glow takes the type's colour, with `CreatorSiteMock`, a full illustrative site (made-up
   names, gradient "photos") that restyles live. Labelled "Illustrative designs · made-up
@@ -332,7 +335,7 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   mockup → features, so a tap shows its effect. **Phones (≤720px):** the pill pickers are
   replaced by two dropdowns ("I'm a", "Style") at the top of the dark stage, right above the mockup;
   the stage fills the screen and shows the mockup's **mobile view** only, with no
-  feature buttons or caption under it (only the Photographer "Real example" link).
+  feature buttons or caption under it (only the "Real example" link, on types that have one).
   **Mobile view:** every layout has a phone version (`<CreatorSiteMock device="mobile">`: phone frame,
   status bar, address bar at the bottom). Desktop shows the desktop site by default with a
   "Desktop / Mobile" switch under the mockup (`site.styleExplorer.devices`). How it works: the page
@@ -399,18 +402,20 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   (card label) / "Custom websites for creators": creators only (photographers, YouTubers,
   podcasters, artists) **and realtors**, treated as creators who market listings on
   Instagram/YouTube (listing pages with 3D building views). No other local businesses.
-  Its detail page shows the Mridul Pahwa site via `preview`; "Relevant work" → Mridul Pahwa
+  Its detail page shows the Mridul Pahwa site via `preview`; "Relevant work" → Mridul Pahwa and BoujeeWorks
   (`content/servicePages.ts`; an entry links with `caseSlug` or `href` + `linkLabel`).
   Old Portfolio/Real Estate URLs redirect to `/services/websites`.
   **Layout:** on desktop the whole section (compact dark band + card) fills the
   window (`100svh - 24px`). One wide card: `SiteMock` (illustrative creator site drawn in CSS,
   made-up data) on a warm dark stage beside title = `label`, subline = `output`, `highlights`
   chips, one `example` line ("e.g. …") and "Explore →". Stacked below 900px (visual 16:10).
-- **Work ("Real systems, real users."):** two items: the Mridul Pahwa portfolio and
-  Forte Resume (`/work/forte`, labelled "our own product"). No counter. Card layout is a 2-column grid:
+- **Work ("Real systems, real users."):** four items: the Mridul Pahwa portfolio, BoujeeWorks
+  (a YouTube video editor's site, `/work/boujeeworks`: replaced a Canva site, own domain, overall
+  leads up 60%, the owner's figure), Arcfield (`/work/arcfield`, "our own product": fleet
+  software for robotics teams with a live simulated dashboard) and Forte Resume (`/work/forte`, labelled "our own product"). No counter. Card layout is a 2-column grid:
   **summary (name, title, line, case link) top-left, visual/live preview top-right,
   "What we built" bullets below the summary** (thin top border). Stacks
-  summary → visual → bullets below 1100px. Live sites (Forte, portfolio) use
+  summary → visual → bullets below 1100px. Live sites (Forte, portfolio, BoujeeWorks, Arcfield) use
   `SitePreview` (screenshot first, live iframe at 1440px scaled on click). Diagrams are illustrative, never real screenshots.
 - **Reviews / Kind words:** dark `screen` panel, centred heading "In their
   words." in the standard section-heading style (sentence case, `--display` 700,

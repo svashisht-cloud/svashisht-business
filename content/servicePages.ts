@@ -28,6 +28,10 @@ export const servicePages: ServicePage[] = [
         text: "Mridul Pahwa: moved a wedding and film photographer off Instagram and Pixieset onto his own site, with a custom dashboard for his projects. Being easy to find on Google and clear calls to action brought him more clients.",
         caseSlug: "photographer-portfolio",
       },
+      {
+        text: "BoujeeWorks: replaced a YouTube video editor's Canva site with a custom one on their own domain, built around their edits and their clients' results. Overall leads grew by 60%.",
+        caseSlug: "boujeeworks",
+      },
     ],
     tools: ["Next.js", "React", "Cloudflare", "Calendly"],
   },
