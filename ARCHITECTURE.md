@@ -180,6 +180,20 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   - Hero 3D tilt (`HeroShowcase`): the Kai Rivers desktop leans toward the mouse (`--tx`/`--ty`,
     eased in JS) with a faint glare, and the phone and its notification drift the other way
     (parallax). Mouse only; still with reduced motion.
+  - **Panels recede** (`globals.css`, `panel-recede`): on desktop each main panel shrinks to 93%
+    and dims over its last screen of scrolling (CSS `animation-timeline: view()`, range `exit`),
+    so the next one seems to slide over it. Off for reduced motion, phones and unsupported browsers.
+  - **Page transitions** (React `<ViewTransition>`): a Work card's preview and title morph into the
+    case study's (`work-visual-{slug}`, `work-title-{slug}`, `share="morph"`, blur mid-flight);
+    other page changes crossfade (260ms). The theme toggle keeps its own circle (`data-vt`).
+  - **Work laptop**: each Work preview sits in a CSS laptop (bezel, camera, deck) whose lid opens
+    from -72° as the card scrolls in (scroll-driven; open where unsupported). Screenshots are one
+    screen tall, so there's no scrolling inside the screen.
+  - **Contact sent**: the fields blur back, a letter drops into an envelope, the flap folds and it
+    flies off (~2s, `ContactForm`), then the success line shows. Not shown with reduced motion.
+  - **Find your style**: a new type swings in (`.flip`, keyed by type); a new style sweeps a band of
+    light across the mockup while its colours blend (the mockup's palette variables are registered
+    with `@property` in `globals.css` and transition on `.frame`).
   - `Spotlight` (global `.spotlight`, `usePanelPointer`): a faint periwinkle light follows the
     mouse on the Services band, the Process panel and Contact (the hero keeps its own glow).
 
@@ -419,6 +433,8 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   kairivers.com with a green "Live" chip and the frame glows. Layers float apart in 3D until
   launch. Only where the panel is pinned (≥900px wide, ≥560px tall) and when it has ≥120px of
   height; in windows under 880px tall it takes the intro paragraph's place (intro hidden there).
+  Steps turn current at 40% from the top (`StepCounter line`), and step 06 has a 30svh tail on
+  desktop, so the panel stays pinned while the launch finishes.
 - **FAQ:** the home page shows the first `site.faq.homeCount` (5) creator questions (heading left,
   list right from 1100px), plus "See all questions (7) →" to **`/faq`**, which lists them all.
   Order in `content/site.ts` decides which 5 show. One group, "For creators" (ownership,

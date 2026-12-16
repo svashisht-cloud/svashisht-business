@@ -415,3 +415,64 @@ html[data-vt="theme"]::view-transition-new(root) {
 [data-pointer] > .spotlight {
   opacity: 1;
 }
+
+/* ---------- Panels recede as they scroll away (desktop) ----------
+   Each panel shrinks and dims a little over its last screen of scrolling, so
+   the next one seems to slide over it. CSS scroll-driven animation; where it
+   isn't supported the page scrolls as before. */
+@keyframes panel-recede {
+  to {
+    scale: 0.93;
+    opacity: 0.55;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    .frame > main > * {
+      transform-origin: 50% 100%;
+      animation: panel-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+/* ---------- Page transitions (React <ViewTransition>) ----------
+   Work cards morph into their case study: the preview and the title travel to
+   their place on the new page (share="morph"); everything else crossfades. */
+::view-transition-group(.morph) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+html:not([data-vt])::view-transition-old(root),
+html:not([data-vt])::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- Find your style: colours blend when the style changes ----------
+   Registered so the mockup's palette (CreatorSiteMock .frame) can transition. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #f4f4f2; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #6b6b6b; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #e6e6e3; }
+@property --btn-bg { syntax: "<color>"; inherits: true; initial-value: #141414; }
+@property --btn-ink { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #f0745a; }
+@property --p1 { syntax: "<color>"; inherits: true; initial-value: #f9b17a; }
+@property --p2 { syntax: "<color>"; inherits: true; initial-value: #e8677f; }
+@property --p3 { syntax: "<color>"; inherits: true; initial-value: #5c3d6e; }

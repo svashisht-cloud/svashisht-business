@@ -154,7 +154,12 @@ export function StyleExplorer() {
           </label>
         </div>
         <div className={s.mock} data-device={shownDevice} onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
-          <CreatorSiteMock type={type} style={shownStyle} pins={pins} device={shownDevice} />
+          {/* A new creator type swings in; a new style sweeps a light across it
+              while its colours blend (keys replay the animations). */}
+          <div key={type} className={s.flip}>
+            <CreatorSiteMock type={type} style={shownStyle} pins={pins} device={shownDevice} />
+          </div>
+          <span key={`${type}-${shownStyle}`} className={s.sweep} aria-hidden="true" />
         </div>
         <div className={s.noteRow}>
           <p className={s.note}>{x.note}</p>

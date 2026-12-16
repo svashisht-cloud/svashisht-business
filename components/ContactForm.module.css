@@ -94,3 +94,172 @@
   }
 }
 
+
+/* ---------- Sent: the message folds into an envelope and flies off ----------
+   ~2s. The fields fade back once the envelope has gone; the success line
+   (role="status") says the same thing in words. Not shown with reduced motion. */
+.form {
+  position: relative;
+}
+.form[data-flying] > :not(.send) {
+  animation: fields-out 2.1s ease both;
+}
+@keyframes fields-out {
+  0% {
+    opacity: 1;
+    filter: none;
+  }
+  15%,
+  80% {
+    opacity: 0.12;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+.send {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  /* Only here so onAnimationEnd fires once the whole sequence is over. */
+  animation: send-done 2.1s linear both;
+}
+@keyframes send-done {
+  to {
+    opacity: 1;
+  }
+}
+.envelope {
+  position: relative;
+  width: 150px;
+  height: 96px;
+  perspective: 500px;
+  animation: env-fly 2.1s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes env-fly {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+  12%,
+  58% {
+    opacity: 1;
+    transform: none;
+  }
+  66% {
+    transform: translateY(6px) rotate(2deg);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(260px, -240px) rotate(-18deg) scale(0.5);
+  }
+}
+.envBack,
+.envFront,
+.flap,
+.letter {
+  position: absolute;
+}
+.envBack {
+  inset: 0;
+  border-radius: 10px;
+  background: #e4d7f5;
+  box-shadow: 0 20px 40px -18px rgba(81, 40, 120, 0.55);
+}
+/* The pocket: covers the lower part of the letter. */
+.envFront {
+  inset: 0;
+  z-index: 2;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #fff3ec, #f6e3f3);
+  clip-path: polygon(0 18%, 50% 62%, 100% 18%, 100% 100%, 0 100%);
+}
+.envFront::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 18px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--warm-grad);
+}
+/* The flap: open (pointing up, behind the letter), then folds down over it. */
+.flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  height: 60%;
+  background: #d8c6f0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transform: rotateX(180deg);
+  animation: flap-close 2.1s ease both;
+}
+@keyframes flap-close {
+  0%,
+  42% {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+  43% {
+    z-index: 3;
+  }
+  56%,
+  100% {
+    transform: rotateX(0deg);
+    z-index: 3;
+  }
+}
+.letter {
+  left: 10%;
+  right: 10%;
+  top: 8%;
+  z-index: 1;
+  height: 84%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  animation: letter-in 2.1s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+.letter i {
+  height: 5px;
+  border-radius: 9px;
+  background: #e5e0ea;
+}
+.letter i:first-child {
+  width: 55%;
+  background: var(--warm-grad);
+}
+.letter i:last-child {
+  width: 75%;
+}
+@keyframes letter-in {
+  0%,
+  10% {
+    transform: translateY(-58px);
+  }
+  40%,
+  100% {
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .send {
+    display: none;
+  }
+  .form[data-flying] > * {
+    animation: none;
+  }
+}

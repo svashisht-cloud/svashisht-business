@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
 import { site } from "@/content/site";
@@ -58,7 +59,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </nav>
           <div className={`${s.headBody} reveal`}>
             <Label title={`Case study · ${item.tag}`} />
-            <h1 className={s.title}>{item.title}</h1>
+            <ViewTransition name={`work-title-${slug}`} share="morph" default="none">
+              <h1 className={s.title}>{item.title}</h1>
+            </ViewTransition>
             <p className={s.line}>{item.line}</p>
           </div>
           <dl className={s.meta}>
@@ -95,7 +98,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </header>
 
         <section className={s.diagram} aria-label="Diagram">
-          <Diagram tag={item.tag} fig={cs.fig} />
+          <ViewTransition name={`work-visual-${slug}`} share="morph" default="none">
+            <div>
+              <Diagram tag={item.tag} fig={cs.fig} />
+            </div>
+          </ViewTransition>
         </section>
 
         <article className={`${s.panel} ${s.body} spec`}>
