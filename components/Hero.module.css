@@ -376,10 +376,7 @@
     border-radius: 12px;
     font-size: 13px;
   }
-  /* Home: the preview carries its own "Explore the live site" button. */
-  .visual[data-tone="warm"] .hint {
-    display: none;
-  }
+
   .glowA {
     width: 380px;
     height: 240px;
@@ -429,4 +426,9 @@
   .visual {
     flex-basis: 100%;
   }
+}
+
+/* Home: the showcase's caption says what the panel is, so no hint pill above it. */
+.visual[data-tone="warm"] .hint {
+  display: none;
 }

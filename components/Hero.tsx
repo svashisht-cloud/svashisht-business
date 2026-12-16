@@ -2,7 +2,7 @@ import { linkProps, links, site } from "@/content/site";
 import { Label } from "./Label";
 import { HeroProof, HeroShell } from "./HeroShell";
 import { HeroRotator } from "./HeroRotator";
-import { PortfolioPreview } from "./work/LivePreviews";
+import { HeroShowcase } from "./HeroShowcase";
 import s from "./Hero.module.css";
 
 export function Hero() {
@@ -29,8 +29,9 @@ export function Hero() {
         </div>
       }
       proof={<HeroProof stats={h.stats} />}
-      // Loads as a screenshot; the live site loads when the visitor clicks it.
-      visual={<PortfolioPreview tag="Website" cue={false} priority />}
+      // The real site on desktop and phone, with callouts and an inquiry
+      // notification; the desktop view loads the live site on click.
+      visual={<HeroShowcase />}
     />
   );
 }

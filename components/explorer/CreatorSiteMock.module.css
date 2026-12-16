@@ -2229,13 +2229,15 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 10px 22px 6px;
-  font: 600 12px var(--sans);
+  /* Status and address bars scale with the phone (sizes in cqi of the frame;
+     1cqi = 2.8px on the explorer's 280px phone). */
+  padding: 3.6cqi 7.8cqi 2.1cqi;
+  font: 600 4.3cqi var(--sans);
   color: var(--ink);
 }
 .island {
-  width: 74px;
-  height: 22px;
+  width: 26.4cqi;
+  height: 7.8cqi;
   border-radius: 99px;
   background: #000;
 }
@@ -2243,48 +2245,48 @@
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 2px;
+  gap: 0.7cqi;
 }
 .signal i {
-  width: 3px;
-  height: 5px;
-  border-radius: 1px;
+  width: 1.1cqi;
+  height: 1.8cqi;
+  border-radius: 0.4cqi;
   background: currentColor;
 }
 .signal i:nth-child(2) {
-  height: 7px;
+  height: 2.5cqi;
 }
 .signal i:nth-child(3) {
-  height: 9px;
+  height: 3.2cqi;
 }
 .signal .battery {
-  width: 20px;
-  height: 10px;
-  margin-left: 4px;
-  border-radius: 3px;
+  width: 7.1cqi;
+  height: 3.6cqi;
+  margin-left: 1.4cqi;
+  border-radius: 1.1cqi;
   background: none;
-  box-shadow: inset 0 0 0 1.5px currentColor, inset -7px 0 0 0 transparent;
+  box-shadow: inset 0 0 0 0.5cqi currentColor;
   position: relative;
 }
 .signal .battery::after {
   content: "";
   position: absolute;
-  inset: 2.5px 6px 2.5px 2.5px;
+  inset: 0.9cqi 2.1cqi 0.9cqi 0.9cqi;
   border-radius: 1px;
   background: currentColor;
 }
 .mobileBar {
   flex: none;
-  padding: 8px 14px 14px;
+  padding: 2.9cqi 5cqi 5cqi;
   background: var(--bg);
   border-top: 1px solid var(--line);
 }
 .mobileBar span {
   display: block;
-  padding: 6px 10px;
-  border-radius: 10px;
+  padding: 2.1cqi 3.6cqi;
+  border-radius: 3.6cqi;
   background: var(--surface);
-  font: 12px var(--sans);
+  font: 4.3cqi var(--sans);
   text-align: center;
   color: var(--ink);
 }
@@ -2649,4 +2651,177 @@
 }
 .frame[data-device="mobile"] .listing {
   grid-template-columns: 1fr;
+}
+
+/* ---------- Vivid: the home hero's Kai Rivers site ----------
+   A warm cream page, sunset "photos" (orange → pink → violet), gradient buttons,
+   coloured kicker, badge and a ringed avatar. Only the hero uses it; the Find your
+   style picker keeps its plain styles. */
+.frame[data-vivid][data-type] {
+  --bg: #fffaf5;
+  --surface: #ffefe8;
+  --line: #f4e0d8;
+  --ink: #1d1430;
+  --muted: #7a6a85;
+  --accent: #ff4d6d;
+  --p1: #ffc371;
+  --p2: #ff5f8f;
+  --p3: #5b3fa8;
+  --btn-bg: #1d1430;
+  --btn-ink: #fff;
+  --head-font: var(--display);
+  --head-weight: 700;
+  --head-track: -0.035em;
+  --pic-filter: saturate(1.15);
+  --vivid-grad: linear-gradient(100deg, #ff8a3d, #ff4d6d 50%, #a24bff);
+}
+.frame[data-vivid] :is(.subscribe, .btn) {
+  background: var(--vivid-grad);
+  color: #fff;
+  box-shadow: 0 0.6cqi 1.6cqi -0.6cqi rgba(255, 77, 109, 0.6);
+}
+.frame[data-vivid] .btnGhost {
+  box-shadow: inset 0 0 0 1px #f2b8c6;
+  color: #c2185b;
+}
+.frame[data-vivid] .badge {
+  background: #ffe1ea;
+  color: #d6265a !important;
+}
+.frame[data-vivid] .kicker {
+  color: #e8365d;
+  font-weight: 600;
+}
+.frame[data-vivid] .portrait {
+  box-shadow:
+    0 0 0 0.25cqi #fff,
+    0 0 0 0.55cqi #ff4d6d;
+}
+.frame[data-vivid] .page {
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(162, 75, 255, 0.12), transparent 70%),
+    radial-gradient(50% 35% at 0% 10%, rgba(255, 138, 61, 0.12), transparent 70%),
+    var(--bg);
+}
+
+/* Kai Rivers' nav: a quiet Subscribe beside the main "Work with me". */
+.navCtas {
+  display: flex;
+  align-items: center;
+  gap: 1cqi;
+}
+.subscribeGhost {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55em 1.1em;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: 1.4cqi;
+  font-weight: 600;
+}
+/* The sponsor strip: a dark card with a sunset edge, so it reads as "for brands". */
+.frame[data-vivid] .strip {
+  background:
+    radial-gradient(80% 140% at 100% 0%, rgba(162, 75, 255, 0.35), transparent 60%),
+    radial-gradient(70% 140% at 0% 100%, rgba(255, 138, 61, 0.3), transparent 60%),
+    #1d1430;
+}
+.frame[data-vivid] .strip .btn {
+  background: #fff;
+  color: #1d1430;
+  box-shadow: none;
+}
+
+/* Thumbnail landscapes (Kai Rivers): peaks, ground and one prop per scene,
+   drawn over the sky. Behind the creator and the title text. */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+.scene i {
+  position: absolute;
+  display: block;
+}
+.peaks {
+  left: -5%;
+  right: -5%;
+  bottom: 22%;
+  height: 48%;
+  background: #4a2f86;
+  clip-path: polygon(0 100%, 14% 38%, 26% 62%, 42% 10%, 58% 58%, 70% 30%, 86% 66%, 100% 44%, 100% 100%);
+  opacity: 0.85;
+}
+.ground {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  background: #2b1b52;
+}
+.prop {
+  display: none;
+}
+/* River: a bright band of water and a small red kayak. */
+.scene[data-scene="river"] .ground {
+  height: 30%;
+  background: linear-gradient(180deg, #ffd29a, #ff8fae 60%, #6d4bc0);
+  clip-path: polygon(0 30%, 30% 0, 62% 22%, 100% 4%, 100% 100%, 0 100%);
+}
+.scene[data-scene="river"] .prop {
+  display: block;
+  left: 8%;
+  bottom: 10%;
+  width: 16%;
+  height: 4%;
+  border-radius: 50%;
+  background: #e8364f;
+  box-shadow: 0 0.2cqi 0 rgba(0, 0, 0, 0.25);
+}
+/* Glacier: white-capped peaks, pale ice. */
+.scene[data-scene="glacier"] .peaks {
+  background:
+    linear-gradient(180deg, #ffffff 0 30%, #b9c7ff 31% 100%);
+  opacity: 0.95;
+}
+.scene[data-scene="glacier"] .ground {
+  background: linear-gradient(180deg, #dfe6ff, #9aa8ff);
+}
+/* Summit: one tall peak with a sunrise behind it. */
+.scene[data-scene="summit"] .peaks {
+  clip-path: polygon(0 100%, 22% 60%, 38% 70%, 55% 0, 72% 55%, 100% 35%, 100% 100%);
+  background: #3a2470;
+  height: 62%;
+}
+.scene[data-scene="summit"] .prop {
+  display: block;
+  left: 42%;
+  top: 10%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff2c4 0 35%, rgba(255, 210, 120, 0.6) 36% 60%, transparent 62%);
+}
+/* Camp: forest ground and an orange tent. */
+.scene[data-scene="camp"] .peaks {
+  height: 34%;
+  background: #3b2a6b;
+}
+.scene[data-scene="camp"] .ground {
+  background: #24183f;
+}
+.scene[data-scene="camp"] .prop {
+  display: block;
+  left: 10%;
+  bottom: 14%;
+  width: 22%;
+  height: 22%;
+  background: linear-gradient(90deg, #ff8a3d 50%, #e0652a 50%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.frame[data-device="mobile"] .navCtas .subscribeGhost {
+  display: none;
 }

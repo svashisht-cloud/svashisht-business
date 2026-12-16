@@ -25,12 +25,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: site.name,
-    title: site.seo.title,
+    locale: "en_US",
+    title: site.seo.shareTitle,
     description: site.seo.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: site.seo.title,
+    title: site.seo.shareTitle,
     description: site.seo.description,
   },
 };

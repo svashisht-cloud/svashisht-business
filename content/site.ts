@@ -51,8 +51,11 @@ export const site = {
   seo: {
     // DRAFT: page title and description match the hero.
     title: "Forte · Custom websites for creators", // DRAFT
+    // Shown under the link preview when the site is shared (keep it ~155 characters).
     description:
-      "Custom websites for photographers, YouTubers, podcasters, artists and realtors: fast, yours to own, and built to turn your audience into clients. Fixed price, weekly demos, and a reply within 24 hours.", // DRAFT
+      "Custom websites for YouTubers, photographers, podcasters and creators. Your own domain, great on every phone, built to turn your audience into clients.", // DRAFT
+    // The share card's title (bigger and friendlier than the tab title). DRAFT
+    shareTitle: "Forte: custom websites that grow your brand",
   },
 
   // Phones only: the bar fixed to the bottom of the screen (booking uses hero.cta). DRAFT
@@ -86,7 +89,25 @@ export const site = {
       { label: "Realtors", icon: "home" },
     ],
     // Above the site preview in the hero visual. DRAFT
-    hint: "A real site we built. Click to explore it live.",
+    hint: "What we build for you",
+    // The hero visual: a made-up YouTuber's site (the Kai Rivers mockup from
+    // Find your style), desktop + phone, told in three steps. One caption at a
+    // time; the part it names lights up and the rest dims. No claims of results.
+    // DRAFT
+    showcase: {
+      label: "What we build for you",
+      steps: [
+        { text: "Your own site, on your own domain" },
+        { text: "Looks right on every phone" },
+        { text: "Built to turn viewers into inquiries" },
+      ],
+      notification: {
+        app: "Mail",
+        time: "now",
+        title: "New collab request from your website",
+        text: "“Outdoor brand, June launch. Budget $2–3K.”",
+      },
+    },
     cta: "Book a 30-min call", // LOCKED (the site's one call to action)
     secondaryCta: { label: "See the work", href: "#work" }, // DRAFT
     // Strip at the bottom of the hero panel: three figures we can back (they

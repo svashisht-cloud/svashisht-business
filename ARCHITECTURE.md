@@ -35,7 +35,7 @@ form emails enquiries.
 | `components/JsonLd.tsx` | schema.org structured data: `ProfessionalService` (home), `Service` (service pages), `FAQPage` (`/faq`, AI page). |
 | `lib/og.tsx` | One share-image layout (`ogImage`) used by every `opengraph-image.tsx`; warm for creator pages, periwinkle for software. |
 | `lib/siteUrl.ts` | Absolute site URL (metadata base, JSON-LD). |
-| `app/opengraph-image.tsx` | Home share image (drawn in JSX with inline styles). |
+| `app/opengraph-image.tsx` | Home share image: a small copy of the hero with the Kai Rivers site (JSX, inline styles). |
 | `app/api/contact/route.ts` + `lib/contact.ts` + `lib/email.ts` | Contact form: size limit, honeypot (`company` field), validation, Resend send. |
 | `components/` | One component per section, each with its own `.module.css`. |
 | `components/demo/` | Interactive demo (Dashboard → AI agent → Automation), shown in the AI page's hero. Data in `site.demo`. |
@@ -244,8 +244,24 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   the widest width; it ends the headline so shorter words leave space at the line
   end, not mid-sentence. Reduced motion shows "YouTubers" only; screen readers hear "creators".
   Subline ends "…turn your audience into clients, for a fixed price." (the strip covers time and reply).
-  The visual panel (`HeroShell`, warm glow) shows the **Mridul Pahwa site** as a screenshot
-  with "Explore the live site"; clicking loads it live. Hint above: `site.hero.hint`.
+  The visual panel (`HeroShell`, warm glow) is `HeroShowcase`: a **made-up YouTuber's site**
+  (Kai Rivers, kairivers.com, the YouTuber mockup from Find your style, `CreatorSiteMock` desktop + `device="mobile"`)
+  with the phone overlapping the desktop's corner, told in **three steps**: one caption at a time
+  under them, the part it names lit and the rest dimmed: (1) "Your own site, on your own domain"
+  (desktop), (2) "Looks right on every phone" (phone), (3) "Built to turn viewers into inquiries",
+  as a "New collab request from your website" Mail notification drops onto the phone. No label
+  under it (the owner's call). No promise of results ("more clients"). ~3.8s a step,
+  only while on screen; the dots jump to a step and stop the cycle. Reduced motion: all lit, the
+  three lines listed. Copy in `site.hero.showcase`. The real site (Mridul Pahwa) lives in Work,
+  not the hero. No hint pill above it on the home page (the caption does that job).
+  The mockup's phone status and address bars are sized in cqi, so they scale with any phone size.
+  The hero renders it with `vivid` (`data-vivid`): a sunset palette (cream page, orange → pink →
+  violet photos, gradient buttons, coloured kicker/badge, ringed avatar) and its own content
+  (`YT.vivid` in `CreatorSiteMock`): river/glacier/summit/camp thumbnail art (`Thumb scene`),
+  different videos, and calls to action aimed at sponsors: "Work with me" as the main nav button
+  (Subscribe quieter beside it), "Sponsor a video" by the featured video, and a dark "Sponsor a
+  video" strip (audience line, made-up brand marks, "Get the media kit") right under it. Find your
+  style keeps the plain styles and the original hiking videos.
   Single main CTA "Book a 30-min call" (LOCKED), secondary "See the work". No chips.
   The copy panel ends with a **proof strip** of three figures (`site.hero.stats`), all backed
   by the FAQ/Compare, with short labels: "2–4 wks to launch", "$15/yr to run it", "24h to reply".
@@ -259,7 +275,13 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   Requirements: the CTA is fully visible at 1280×650, 1366×650, 1440×760 and 1536×730;
   copy and visual sit side by side (filling the window) only from 1100px; below that
   they stack at natural height (no full-screen min-height), so the visual follows the CTAs;
-  at 390px no horizontal scroll. The OG image reads `site.hero.slides[0].headline`.
+  at 390px no horizontal scroll.
+  **Share image** (`app/opengraph-image.tsx`, home only): a small copy of the hero, drawn for
+  next/og: logo, eyebrow, the headline with its accent word in the warm gradient (reads
+  `site.hero.slides[0].headline`), the three figures, and the Kai Rivers site (desktop + phone with
+  the collab request). Share text: `site.seo.shareTitle` + `site.seo.description` (~155 characters).
+  Headings use Space Grotesk Bold from `assets/fonts/SpaceGrotesk-Bold.ttf` (static TTF, since
+  next/og can't read variable fonts; OFL licence beside it). It's the image's only font.
 - **AI software page (`/solutions/ai`, `content/ai.ts`):** a standalone landing page for small
   businesses, same parts as home: `HeroShell` (cool tone) with "AI-powered software that makes
   your business more *efficient*.", proof strip (24/7 support, 1,000+ Forte Resume signups, 24h)

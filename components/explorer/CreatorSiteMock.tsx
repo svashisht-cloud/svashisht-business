@@ -28,7 +28,7 @@ export type SiteStyle = "minimal" | "bold" | "editorial" | "neon" | "playful" | 
 
 const URLS: Record<CreatorType, string> = {
   photographer: "goldenhour.studio",
-  youtuber: "trailmix.tv",
+  youtuber: "kairivers.com",
   podcaster: "longtable.fm",
   artist: "inkwell.art",
   streamer: "pixelden.live",
@@ -90,10 +90,19 @@ function Avatar({ tone = 0, className = "" }: { tone?: number; className?: strin
 }
 
 /** A video thumbnail: a scene, the creator, big title text, a duration and (optionally) how much was watched. */
-function Thumb({ v, tone, text, mark, duration, watched, big }: { v: number; tone: number; text: string; mark?: string; duration: string; watched?: number; big?: boolean }) {
+type Scene = "river" | "glacier" | "summit" | "camp";
+
+function Thumb({ v, tone, text, mark, duration, watched, big, scene }: { v: number; tone: number; text: string; mark?: string; duration: string; watched?: number; big?: boolean; scene?: Scene }) {
   return (
     <span className={`${s.video} ${big ? s.videoBig : ""}`}>
       <Pic v={v} className={s.thumbScene} />
+      {scene && (
+        <span className={s.scene} data-scene={scene}>
+          <i className={s.peaks} />
+          <i className={s.ground} />
+          <i className={s.prop} />
+        </span>
+      )}
       <Person tone={tone} className={s.thumbPerson} />
       <b className={s.thumbText}>
         {text}
@@ -250,14 +259,68 @@ function Photographer() {
 
 /* A creator's own homepage: portrait avatar + Subscribe, featured video beside its
    title and chapters, latest videos that update themselves, a brand strip. */
-function YouTuber() {
+/* Two channels share this layout: the explorer's plain one and the home hero's Kai
+   Rivers (vivid), with its own videos and calls to action aimed at sponsors. */
+const YT = {
+  plain: {
+    featured: { text: "10 days,", mark: "on foot", d: "18:42", v: 1, tone: 0, scene: undefined as Scene | undefined },
+    kicker: "New every Friday",
+    headline: "I hiked the whole coast in 10 days",
+    stats: "1.2M views · 3 days ago · 48K likes",
+    chapters: [
+      ["0:00", "The plan"],
+      ["3:12", "Day 1: fog and 30 km"],
+      ["11:40", "The hardest climb"],
+    ],
+    latest: [
+      { title: "Packing for 10 days", meta: "88K views · 1 week ago", text: "What I", mark: "packed", d: "12:08", tone: 0, w: 100, scene: undefined as Scene | undefined },
+      { title: "Best budget tent?", meta: "120K views · 2 weeks ago", text: "$40 vs", mark: "$400", d: "16:55", tone: 0, scene: undefined },
+      { title: "Lost on day 3", meta: "64K views · 3 weeks ago", text: "We got", mark: "lost", d: "9:31", tone: 1, scene: undefined },
+    ],
+    strip: { title: "Brands: work with me", text: "Send your budget and dates in one form.", cta: "Start a collab" },
+  },
+  vivid: {
+    featured: { text: "200 km", mark: "solo", d: "24:16", v: 1, tone: 0, scene: "river" as Scene },
+    kicker: "New every Sunday",
+    headline: "I kayaked 200 km down a wild river, alone",
+    stats: "2.1M views · 4 days ago · 96K likes",
+    chapters: [
+      ["0:00", "Day 1: the put-in"],
+      ["4:25", "The rapids I almost skipped"],
+      ["13:02", "Camping on a sandbar"],
+    ],
+    latest: [
+      { title: "A night on a glacier", meta: "1.4M views · 1 week ago", text: "−18°", mark: "no tent", d: "19:40", tone: 0, w: 100, scene: "glacier" as Scene },
+      { title: "Sunrise from 4,000 m", meta: "860K views · 2 weeks ago", text: "4,000 m", mark: "at 5am", d: "15:12", tone: 2, scene: "summit" as Scene },
+      { title: "$30 kit vs pro gear", meta: "1.1M views · 3 weeks ago", text: "$30 vs", mark: "$900", d: "21:05", tone: 0, scene: "camp" as Scene },
+    ],
+    strip: { title: "Sponsor a video", text: "2.4M subscribers · 68% aged 18–34. Rates in the media kit.", cta: "Get the media kit" },
+  },
+};
+
+function YouTuber({ vivid }: { vivid?: boolean }) {
+  const c = vivid ? YT.vivid : YT.plain;
+  const strip = (
+    <div className={s.strip}>
+      <span>
+        <b>{c.strip.title}</b>
+        <small>{c.strip.text}</small>
+      </span>
+      <span className={s.brands}>
+        <i>RIDGELINE</i>
+        <i>Camp&amp;Co</i>
+        <i>northpaw</i>
+      </span>
+      <span className={s.btn}>{c.strip.cta}</span>
+    </div>
+  );
   return (
     <>
       <div className={s.nav}>
         <span className={s.channel}>
           <i className={s.portrait} />
-          <b className={s.logo}>Trail Mix</b>
-          <small className={s.badge}>412K</small>
+          <b className={s.logo}>Kai Rivers</b>
+          <small className={s.badge}>2.4M</small>
         </span>
         <span className={s.links}>
           <small>Videos</small>
@@ -267,65 +330,64 @@ function YouTuber() {
             <Pin n={3} corner="below" flip />
           </small>
         </span>
-        <span className={s.subscribe}>Subscribe</span>
+        {vivid ? (
+          <span className={s.navCtas}>
+            <span className={s.subscribeGhost}>Subscribe</span>
+            <span className={s.subscribe}>Work with me</span>
+          </span>
+        ) : (
+          <span className={s.subscribe}>Subscribe</span>
+        )}
       </div>
       <div className={s.flow}>
         <div className={s.featured}>
-          <Thumb v={1} tone={0} text="10 days," mark="on foot" duration="18:42" watched={34} big />
+          <Thumb
+            v={c.featured.v}
+            tone={c.featured.tone}
+            text={c.featured.text}
+            mark={c.featured.mark}
+            duration={c.featured.d}
+            watched={34}
+            big
+            scene={c.featured.scene}
+          />
           <span className={s.featuredText}>
-            <small className={s.kicker}>New every Friday</small>
-            <b className={s.headline}>I hiked the whole coast in 10 days</b>
-            <small>1.2M views · 3 days ago · 48K likes</small>
+            <small className={s.kicker}>{c.kicker}</small>
+            <b className={s.headline}>{c.headline}</b>
+            <small>{c.stats}</small>
             <span className={s.chapters}>
-              <small>
-                <b>0:00</b> The plan
-              </small>
-              <small>
-                <b>3:12</b> Day 1: fog and 30 km
-              </small>
-              <small>
-                <b>11:40</b> The hardest climb
-              </small>
+              {c.chapters.map(([t, label]) => (
+                <small key={t}>
+                  <b>{t}</b> {label}
+                </small>
+              ))}
             </span>
             <span className={s.row2}>
               <span className={s.btn}>Watch now</span>
               <span className={`${s.btnGhost} ${s.pinHost}`}>
-                Work with me
+                {vivid ? "Sponsor a video" : "Work with me"}
                 <Pin n={2} corner="tr" />
               </span>
             </span>
           </span>
         </div>
+        {/* Kai's sponsor strip sits high, where brands see it first. */}
+        {vivid && strip}
         <div className={s.secHeadPlain}>
           <b>Latest videos</b>
           <small>Updates automatically</small>
         </div>
         <div className={`${s.latest} ${s.pinHost}`}>
           <Pin n={1} />
-          {[
-            { title: "Packing for 10 days", meta: "88K views · 1 week ago", text: "What I", mark: "packed", d: "12:08", tone: 0, w: 100 },
-            { title: "Best budget tent?", meta: "120K views · 2 weeks ago", text: "$40 vs", mark: "$400", d: "16:55", tone: 0 },
-            { title: "Lost on day 3", meta: "64K views · 3 weeks ago", text: "We got", mark: "lost", d: "9:31", tone: 1 },
-          ].map((x, i) => (
+          {c.latest.map((x, i) => (
             <span key={x.title} className={s.thumb}>
-              <Thumb v={i + 2} tone={x.tone} text={x.text} mark={x.mark} duration={x.d} watched={x.w} />
+              <Thumb v={i + 2} tone={x.tone} text={x.text} mark={x.mark} duration={x.d} watched={x.w} scene={x.scene} />
               <b>{x.title}</b>
               <small>{x.meta}</small>
             </span>
           ))}
         </div>
-        <div className={s.strip}>
-          <span>
-            <b>Brands: work with me</b>
-            <small>Send your budget and dates in one form.</small>
-          </span>
-          <span className={s.brands}>
-            <i>RIDGELINE</i>
-            <i>Camp&amp;Co</i>
-            <i>northpaw</i>
-          </span>
-          <span className={s.btn}>Start a collab</span>
-        </div>
+        {!vivid && strip}
       </div>
     </>
   );
@@ -833,7 +895,7 @@ function Realtor() {
   );
 }
 
-const LAYOUTS: Record<CreatorType, () => React.JSX.Element> = {
+const LAYOUTS: Record<CreatorType, (p: { vivid?: boolean }) => React.JSX.Element> = {
   photographer: Photographer,
   youtuber: YouTuber,
   podcaster: Podcaster,
@@ -860,7 +922,20 @@ export type Device = "desktop" | "mobile";
  * every cqi size grows 2.5× relative to the screen, like real mobile type; the
  * `[data-device="mobile"]` rules in the CSS then restack each layout.
  */
-export function CreatorSiteMock({ type, style, pins, device = "desktop" }: { type: CreatorType; style: SiteStyle; pins?: Pins; device?: Device }) {
+/** `vivid`: a brighter, sunset-coloured version of the layout (the home hero's Kai Rivers site). */
+export function CreatorSiteMock({
+  type,
+  style,
+  pins,
+  device = "desktop",
+  vivid,
+}: {
+  type: CreatorType;
+  style: SiteStyle;
+  pins?: Pins;
+  device?: Device;
+  vivid?: boolean;
+}) {
   const Layout = LAYOUTS[type];
   // Clicking something that looks clickable shows a note there: it's only a mockup.
   const [note, setNote] = useState<{ x: number; y: number; id: number } | null>(null);
@@ -878,7 +953,7 @@ export function CreatorSiteMock({ type, style, pins, device = "desktop" }: { typ
   };
 
   return (
-    <div ref={frame} className={s.frame} data-type={type} data-style={style} data-device={device} aria-hidden="true" onClick={onClick}>
+    <div ref={frame} className={s.frame} data-type={type} data-style={style} data-device={device} data-vivid={vivid || undefined} aria-hidden="true" onClick={onClick}>
       {device === "mobile" ? (
         <div className={s.status}>
           <b>9:41</b>
@@ -904,7 +979,7 @@ export function CreatorSiteMock({ type, style, pins, device = "desktop" }: { typ
         {/* key: replays the fade when the type changes */}
         <div key={type} className={s.site}>
           <PinCtx.Provider value={pins ?? null}>
-            <Layout />
+            <Layout vivid={vivid} />
           </PinCtx.Provider>
         </div>
       </div>
