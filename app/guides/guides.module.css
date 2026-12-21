@@ -1,0 +1,142 @@
+/* Guides: the index list and the article layout (one readable column). */
+
+/* ---------- Index ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-light);
+}
+.list li {
+  border-bottom: 1px solid var(--line-light);
+}
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-5) 0;
+  color: inherit;
+  text-decoration: none;
+}
+.item h2 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.item p {
+  grid-column: 1;
+  max-width: 680px;
+  font-size: 16px;
+}
+.itemFor {
+  grid-column: 1;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--warm-text);
+}
+.itemGo {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+  white-space: nowrap;
+}
+.item:hover h2 {
+  color: var(--deep);
+}
+
+/* ---------- Article ---------- */
+.dates {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+}
+.article {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+/* The short answer: AI assistants and skimmers read this first. */
+.answer {
+  padding: var(--space-5);
+  border-radius: var(--r-card);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    var(--warm-grad) border-box;
+}
+.answer h2 {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--warm-text);
+  margin-bottom: var(--space-2);
+}
+.answer p {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.section h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.section p {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.points {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-light);
+}
+.points li {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line-light);
+}
+.points h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: var(--space-1);
+}
+.points p {
+  font-size: 16px;
+}
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+@media (max-width: 720px) {
+  .item {
+    grid-template-columns: 1fr;
+  }
+  .itemGo {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .answer p {
+    font-size: 17px;
+  }
+}

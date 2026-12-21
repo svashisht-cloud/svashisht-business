@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/content/site";
+import { creatorPages, creatorPath } from "@/content/creatorPages";
+import { seoPage } from "@/content/seoPage";
 import { getServicePage, servicePages } from "@/content/servicePages";
 import { Footer } from "@/components/Footer";
-import { JsonLd, serviceLd } from "@/components/JsonLd";
+import { GetFoundTiers } from "@/components/GetFoundTiers";
+import { JsonLd, breadcrumbLd, serviceLd } from "@/components/JsonLd";
 import { Label } from "@/components/Label";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
 import cs from "../../work/[slug]/page.module.css";
@@ -24,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const item = service(slug);
   if (!item) return {};
-  const title = `${item.title} · Services · ${site.name}`;
+  const title = item.seoTitle;
   return {
     title,
     description: item.desc,
@@ -52,6 +55,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <div className="frame">
       <JsonLd data={serviceLd({ name: item.title, description: item.desc, path: `/services/${slug}` })} />
+      <JsonLd data={breadcrumbLd([{ name: item.label, path: `/services/${slug}` }])} />
       <main>
         <header className={`${cs.panel} ${cs.head} spec`}>
           <nav aria-label="Breadcrumb" className={cs.barLinks}>
@@ -83,6 +87,23 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ol>
+          </Row>
+          <Row title={site.getFound.title} id="get-found">
+            <GetFoundTiers />
+            <Link href={seoPage.path} className={s.caseLink}>
+              {seoPage.label} <span aria-hidden="true">→</span>
+            </Link>
+          </Row>
+          <Row title="Made for">
+            <ul>
+              {creatorPages.map((p) => (
+                <li key={p.slug}>
+                  <Link href={creatorPath(p.slug)} className={s.caseLink}>
+                    {p.label} <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Row>
           <Row title="Where it helps">
             <ul className={s.helps}>
@@ -141,11 +162,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   );
 }
 
-function Row({ title, children }: { title: string; children: React.ReactNode }) {
+function Row({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section className={cs.row}>
-      <h2 className={cs.rowTitle}> {title}
-      </h2>
+    <section className={id ? `${cs.row} ${s.anchor}` : cs.row} id={id}>
+      <h2 className={cs.rowTitle}>{title}</h2>
       <div className={`${cs.rowBody} reveal`}>{children}</div>
     </section>
   );

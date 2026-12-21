@@ -112,6 +112,54 @@
   font-size: 13px;
   color: var(--muted-2);
 }
+/* The note, then links to the comparison guides, on one line when they fit. */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-5);
+}
+.guides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+  text-decoration: none;
+}
+.guide:hover {
+  text-decoration: underline;
+}
+/* Mouse: a slimmer row, so the section still fits the window. Touch keeps 44px. */
+@media (pointer: fine) {
+  .guide {
+    min-height: 28px;
+  }
+}
+.guide span {
+  transition: transform 0.2s ease;
+}
+.guide:hover span {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide span {
+    transition: none;
+  }
+}
 
 @media (max-width: 1099px) {
   .section {

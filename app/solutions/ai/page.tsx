@@ -7,7 +7,7 @@ import { Contact } from "@/components/Contact";
 import { FaqList } from "@/components/FaqList";
 import { Footer } from "@/components/Footer";
 import { HeroProof, HeroShell } from "@/components/HeroShell";
-import { JsonLd, faqLd, serviceLd } from "@/components/JsonLd";
+import { JsonLd, breadcrumbLd, faqLd, serviceLd } from "@/components/JsonLd";
 import { Label } from "@/components/Label";
 import { LiveDemo } from "@/components/demo/LiveDemo";
 import { AiAssistantMock, AiDashboardMock } from "@/components/services/AiAppMocks";
@@ -41,6 +41,7 @@ export default function AiSolutionsPage() {
     <div className="frame">
       <JsonLd data={serviceLd({ name: sc.title, description: sc.desc, path: ai.path })} />
       <JsonLd data={faqLd(ai.faq.items)} />
+      <JsonLd data={breadcrumbLd([{ name: ai.footerLink, path: ai.path }])} />
       <main>
         <HeroShell
           titleId="ai-title"

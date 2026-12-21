@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/content/site";
-import { accent, plain } from "@/components/Accent";
+import { accent } from "@/components/Accent";
 import { FaqList } from "@/components/FaqList";
 import { Footer } from "@/components/Footer";
-import { JsonLd, faqLd } from "@/components/JsonLd";
+import { JsonLd, breadcrumbLd, faqLd } from "@/components/JsonLd";
 import { Label } from "@/components/Label";
 import cs from "../work/[slug]/page.module.css";
 import fs from "@/components/Faq.module.css";
 import s from "./page.module.css";
 
 const f = site.faq;
-const title = `${plain(f.page.title)} · FAQ · ${site.name}`;
+const { title, description } = f.page.seo;
 
 export const metadata: Metadata = {
   title,
-  description: f.page.intro,
+  description,
   alternates: { canonical: "/faq" },
-  openGraph: { type: "website", url: "/faq", title, description: f.page.intro, siteName: site.name },
-  twitter: { card: "summary_large_image", title, description: f.page.intro },
+  openGraph: { type: "website", url: "/faq", title, description, siteName: site.name },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 /** Every creator FAQ (the home page shows the first few). Business questions are on /solutions/ai. */
@@ -26,6 +26,7 @@ export default function FaqPage() {
   return (
     <div className="frame">
       <JsonLd data={faqLd(f.groups.flatMap((g) => g.items))} />
+      <JsonLd data={breadcrumbLd([{ name: f.label, path: "/faq" }])} />
       <main>
         <header className={`${cs.panel} ${cs.head} spec`}>
           <nav aria-label="Breadcrumb" className={cs.barLinks}>

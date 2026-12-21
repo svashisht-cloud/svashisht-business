@@ -7,16 +7,19 @@ every decision made so far, so you rarely need to re-read the whole codebase.
 ## What this is
 
 Marketing site for **Forte**, a small software studio. **The main site is for
-creators only: custom websites.** A second offer, **AI software** for small
+creators only.** It's pitched as a way to **get found** by the brands and clients looking
+for them (own site + Google + AI answers + inquiries), with the custom website as the core;
+see "Get found" below. A second offer, **AI software** for small
 businesses (AI, automation, dashboards, apps), has its own standalone landing page,
 `/solutions/ai`, linked from the footer and not from the navigation. One home page,
-plus the websites service page, case studies, `/faq` and `/solutions/ai`. Contact
+plus the websites service page, four creator landing pages, case studies, `/faq` and `/solutions/ai`. Contact
 form emails enquiries.
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript. Next 16 differs from
   older versions: check `node_modules/next/dist/docs/` before using Next APIs.
 - Styling: plain **CSS Modules** + global tokens in `app/globals.css`. No Tailwind.
-- Deps: `resend` (contact email), `simple-icons` (social/WhatsApp SVG paths), `cobe` (the
+- Deps: `resend` (contact email), `@vercel/analytics` (cookieless Web Analytics, `<Analytics />` in
+  `layout.tsx`; turn it on in the Vercel project), `simple-icons` (social/WhatsApp SVG paths), `cobe` (the
   WebGL globe in Get discovered, ~7 KB gzipped, imported only when the section nears the screen).
 - Deploys on Vercel. Commands: `npm run dev`, `npm run build`, `npm run lint`, `npx tsc --noEmit`.
 
@@ -30,10 +33,16 @@ form emails enquiries.
 | `app/page.tsx` | Home section order: Hero, StyleExplorer, Discover, Compare, Services, Work, Reviews, Process, Faq, Contact, then Footer. |
 | `app/layout.tsx` | Fonts, metadata, favicons, pre-paint theme script, `SiteHeader`. |
 | `app/services/[slug]`, `app/work/[slug]` | Detail pages + their `opengraph-image.tsx`. |
+| `app/websites/[slug]` + `content/creatorPages.ts` | Landing page per kind of creator (photographers, youtubers, realtors, podcasters) and all its copy. |
+| `app/websites/seo` + `content/seoPage.ts` | `/websites/seo`, "SEO and AI search for creators": the Get found offer as its own page (a static route beside `[slug]`). |
+| `components/GetFoundTiers.tsx` | The three Get found layers (cards), shared by `/services/websites#get-found` and `/websites/seo`. |
+| `app/guides` + `content/guides.ts` | `/guides` (list) and `/guides/[slug]`: plain answers to questions creators search, with `Article` + `FAQPage` data. |
+| `app/llms.txt/route.ts` | `/llms.txt`: a plain summary of Forte for AI assistants, built from the content files (static). |
+| `app/sitemap.ts`, `app/robots.ts` | Built from the content files, so a new service, case study or creator page is listed automatically. |
 | `app/faq` | Full FAQ page (every creator question). The home FAQ shows the first few. |
 | `app/solutions/ai` + `content/ai.ts` | AI software landing page and all its copy (hero, what we deliver, business FAQ, contact). |
 | `app/not-found.tsx` | 404 page (copy in `site.notFound`). |
-| `components/JsonLd.tsx` | schema.org structured data: `ProfessionalService` (home), `Service` (service pages), `FAQPage` (`/faq`, AI page). |
+| `components/JsonLd.tsx` | schema.org structured data: `ProfessionalService` + `WebSite` (home), `Service` (service, creator and AI pages), `FAQPage` (`/faq`, creator and AI pages), `BreadcrumbList` (every inner page). No review markup: Google ignores reviews a business posts about itself. |
 | `lib/og.tsx` | One share-image layout (`ogImage`) used by every `opengraph-image.tsx`; warm for creator pages, periwinkle for software. |
 | `lib/siteUrl.ts` | Absolute site URL (metadata base, JSON-LD). |
 | `app/opengraph-image.tsx` | Home share image: a small copy of the hero with the Kai Rivers site (JSX, inline styles). |
@@ -93,7 +102,7 @@ must use a domain verified in Resend. The old gaming Gmail address must never re
   **Creator websites are fully the creator's**: domain in their name, photos, content
   and the site itself. They run on Cloudflare's free plan, so the only running cost is
   the domain (~$15/yr), unlike Squarespace/Pixieset; the AI assistant add-on has a
-  small running cost set out in the proposal. Keep every mention consistent.
+  small running cost and the Get found monthly plan is optional, both set out in the proposal. Keep every mention consistent.
 - **Websites + AI:** the Websites offer has an optional **AI inquiry assistant add-on**
   (answers pricing/availability questions, sorts inquiries, sends follow-ups). It's an
   offer, not a shipped client project: never claim a client uses it.
@@ -259,7 +268,9 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 ## Section specifics
 
 - **Hero:** one headline (`site.hero.slides`, a single slide; `HeroRotator` only rotates if
-  more are added): "Custom websites that grow your *brand*, made for {creators}". The
+  more are added): "Get *found* by the brands and clients looking for {creators}" (owner's
+  pick, December 2026; replaced "Custom websites that grow your *brand*…"). Eyebrow
+  "Get found · for creators". The
   `{creators}` token renders `CreatorChip`: a chip that rolls up through
   `site.hero.creatorKinds` (YouTubers, Instagrammers, Photographers, TikTokers, Podcasters,
   Streamers, Realtors) every ~1.7s, each in its platform's colour with a small
@@ -267,11 +278,12 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   recreated platform logos or wordmarks. All kinds share one cell, so the chip keeps
   the widest width; it ends the headline so shorter words leave space at the line
   end, not mid-sentence. Reduced motion shows "YouTubers" only; screen readers hear "creators".
-  Subline ends "…turn your audience into clients, for a fixed price." (the strip covers time and reply).
+  Subline: "Your own site, set up to show up on Google and in AI answers, with every inquiry sent
+  straight to your inbox. Fixed price, yours to keep." (the strip covers time and reply).
   The visual panel (`HeroShell`, warm glow) is `HeroShowcase`: a **made-up YouTuber's site**
   (Kai Rivers, kairivers.com, the YouTuber mockup from Find your style, `CreatorSiteMock` desktop + `device="mobile"`)
   with the phone overlapping the desktop's corner, told in **three steps**: one caption at a time
-  under them, the part it names lit and the rest dimmed: (1) "Your own site, on your own domain"
+  under them, the part it names lit and the rest dimmed: (1) "Found when brands search"
   (desktop), (2) "Looks right on every phone" (phone), (3) "Built to turn viewers into inquiries",
   as a "New collab request from your website" Mail notification drops onto the phone. No label
   under it (the owner's call). No promise of results ("more clients"). ~3.8s a step,
@@ -379,7 +391,14 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   same story in a ~13.6s loop: a made-up brand ("Alpine Gear Co.", Berlin) types a search and
   picks kairivers.com, a warm arc flies Berlin → Vancouver as the globe turns, Kai Rivers' site
   card rises (media kit → "Downloaded"), then the hero's mail notification arrives; faint
-  periwinkle dashes run between other cities. The steps light with the story; clicking one jumps
+  periwinkle dashes run between other cities. **Search / Ask AI:** the search card alternates each
+  loop between a search engine (results list) and an AI assistant (the question, an answer naming
+  Kai Rivers and a "Source kairivers.com" chip the arc flies from), so the section shows SEO and
+  GEO without the jargon. Generic labels and a sparkle icon only, never a real product's logo or
+  look. Clicking a tab switches and restarts the story (tabs are out of the keyboard order, like
+  the rest of the aria-hidden stage); reduced motion shows the AI answer. The intro and steps 1–2
+  name Google and AI assistants. Under the steps, "How we get you found →" links to
+  `/websites/seo` (last, after the steps, when stacked). The steps light with the story; clicking one jumps
   there and holds it (click again to resume). Cards are fixed HTML over the canvas (no CSS anchor
   positioning needed); the globe is aria-hidden, the steps are the accessible version. Runs only
   while on screen; a drawn sphere shows while cobe loads or without WebGL. Reduced motion: the
@@ -393,16 +412,19 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   and slid off the stack, domain "On their plan", content "Locked in"). Claims match the rows.
 - **Own it / "Own your site, don't rent it." (`Compare`):** a table comparing a Forte
   site with website builders (Squarespace, Wix, Pixieset) for creators: design, running cost,
-  ownership, bookings, who builds it, time to launch (builders win: "an afternoon") and updates
-  (a tie). Forte column is a warm-edged card. Data in `site.compare` (DRAFT); keep every claim
+  ownership, being found (set up for Google and AI answers vs search settings you fill in), bookings, who builds it, time to launch (builders win: "an afternoon") and updates
+  (a tie). Forte column is a warm-edged card. Under the table, beside the note, links to the
+  two comparison guides (`site.compare.guides`: Squarespace vs a custom site, Pixieset vs your own
+  site; 28px rows with a mouse, 44px on touch). Data in `site.compare` (DRAFT); keep every claim
   about the builders true and general, no competitor prices. On phones a warm key card
   (A Forte site ✓ / Website builders ○, with the builder names) replaces the column headings, then
   each row is its label, our answer and the builders' answer muted underneath, marks in a fixed column.
-- **Services ("One thing, done properly."):** one service, `websites`, "Websites for creators"
+- **Services ("Everything it takes to be *found*."):** one service, `websites`, "Websites for creators"
   (card label) / "Custom websites for creators": creators only (photographers, YouTubers,
   podcasters, artists) **and realtors**, treated as creators who market listings on
   Instagram/YouTube (listing pages with 3D building views). No other local businesses.
-  Its detail page shows the Mridul Pahwa site via `preview`; "Relevant work" → Mridul Pahwa and BoujeeWorks
+  Card chips include "Found on Google & AI answers". Its detail page shows the Mridul Pahwa site via `preview`,
+  then "What we deliver", then **"How we get you found"** (`#get-found`, see Get found below); "Relevant work" → Mridul Pahwa and BoujeeWorks
   (`content/servicePages.ts`; an entry links with `caseSlug` or `href` + `linkLabel`).
   Old Portfolio/Real Estate URLs redirect to `/services/websites`.
   **Layout:** on desktop the whole section (compact dark band + card) fills the
@@ -424,8 +446,8 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   Autoplays every 7s while on screen; stops once the visitor uses a control, pauses on
   hover/focus, never autoplays with reduced motion. No "Trusted by" logos or
   "read all reviews" links (they'd be made-up claims or dead links).
-  **The current reviews are fictional placeholders (PENDING): replace them with
-  real, permitted reviews before deploying to production.**
+  The reviews are real customer reviews (confirmed by the owner, December 2026). Only add
+  real ones, with the customer's permission.
 - **Process:** six LOCKED steps; copy in "we" voice. Each step has a `when` (Day 1, Days 2–3,
   Week 1, Weeks 2–3, Week 4, Launch; DRAFT, a typical 2–4-week creator site) shown after its
   number, and a timeline in the pinned panel lights up step by step with `--progress`.
@@ -441,10 +463,34 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
   Steps turn current at 40% from the top (`StepCounter line`), and step 06 has a 30svh tail on
   desktop, so the panel stays pinned while the launch finishes.
 - **FAQ:** the home page shows the first `site.faq.homeCount` (5) creator questions (heading left,
-  list right from 1100px), plus "See all questions (7) →" to **`/faq`**, which lists them all.
+  list right from 1100px), plus "See all questions (8) →" to **`/faq`**, which lists them all.
   Order in `content/site.ts` decides which 5 show. One group, "For creators" (ownership,
-  monthly cost, 2–4 weeks, updating it yourself, domain/hosting/email, Calendly/Instagram, AI
+  being found on Google/ChatGPT (no ranking promised), monthly cost, 2–4 weeks, updating it yourself, domain/hosting/email, Calendly/Instagram, AI
   assistant add-on). The approved 10 business questions are on `/solutions/ai`.
+- **Get found (`site.getFound`, DRAFT):** the creator offer packaged as SEO + GEO/AEO (being found
+  in AI answers), in plain words. Three layers, shown as cards on `/services/websites#get-found`:
+  **The basics** (in every site: titles, sitemap, structured data tying the site to the creator's
+  profiles via `sameAs`, an About facts block, Search Console in their name), **Get discovered
+  setup** (one-time add-on: niche search research, pages for those searches, media kit as a web
+  page, "Work with me" page, profile consistency, Google Business Profile for photographers and
+  realtors) and **Discovery care** (optional monthly: new pages, a monthly AI visibility check in
+  ChatGPT/Perplexity/Google AI answers, plain-English report, cancel any time). Prices are in the
+  proposal, not on the site. Never promise a ranking or an AI mention; it's an offer, so never
+  claim a client uses the add-on or the plan. The running-cost FAQ says the plan is optional, so
+  "the only running cost is the domain" stays true. Each creator page has its own SEO row
+  (`foundTitle` + `found` in `content/creatorPages.ts`), linking to `/websites/seo`.
+  **Keywords:** use the words people search, "SEO" and "AI search"; GEO/AEO appear only once,
+  explained, on `/websites/seo`. Never on the home hero or in Discover (plain language there), and
+  never repeated for its own sake. They sit in: the `/websites/seo` page (title, h1, FAQ with
+  FAQPage data), the services title ("Custom websites and SEO for creators"), the services row
+  "SEO and AI search: how we get you found", each creator page's `foundTitle` ("SEO for
+  photographers: how people find you", "Realtor SEO…", "Podcast SEO…") and the FAQ answer.
+  **`/websites/seo`** order: what SEO and AI search mean, the three layers, SEO by kind of creator
+  (links to the creator pages), what to expect (no ranking promise; weeks to months), real work
+  (Mridul), questions. Linked from the services row, every creator page's SEO row, Discover's
+  "How we get you found →", the footer ("SEO & AI search"), the sitemap and `llms.txt`.
+  Forte practises it too: `/llms.txt` and `knowsAbout`/`areaServed` in the organisation JSON-LD.
+  Not built yet: a free "Discovery check" lead magnet and a "found by brands" pin in Find your style.
 - **Contact:** 4 fields: name, email, message, optional budget. What the visitor needs comes
   from the page (hidden `need` field): "A website" on the main site, "AI software" on the AI
   page (`<Contact need>`). The message placeholder and budget options follow it
@@ -455,6 +501,38 @@ Source of truth for the brand: `/Users/svashisht/Desktop/Projects/resume-builder
 - **Readability:** small secondary text (service "e.g." lines, founder bio, hints)
   must pass WCAG AA in both themes: `--muted-2` on light/dark panels, `--muted-dark-4`
   on always-dark panels; nothing under 13px.
+
+## Search (SEO)
+
+- **Titles** put what people search first and the brand last ("Website design for photographers · Forte").
+  They live in `content/` (`site.seo`, `seoTitle`, `faq.page.seo`, `creatorPages[].seo`), separate from
+  the visible headings. Every page has its own title, description and canonical.
+- **Creator pages (`/websites/[slug]`)** target one kind of creator each; `/services/websites` stays the
+  general page. Order: mockup, what it does, what to put on the site, comparison table, real work (only
+  where there is a case study), cost and timeline, questions, links to the other pages. **Each needs its
+  own useful copy**; never clone one and swap the creator type. Realtors and podcasters have no
+  client yet, so nothing there may imply one. They aren't in the navbar: the footer, `/services/websites`
+  ("Made for"), Find your style and the matching case studies link to them.
+- Never promise a search position. Audience is worldwide, so no city targeting.
+- `GOOGLE_SITE_VERIFICATION` (optional env var) adds the Search Console tag; `BING_SITE_VERIFICATION`
+  adds Bing Webmaster Tools' `msvalidate.01` tag (ChatGPT search and Copilot draw on Bing's index).
+- **Name off-site: "Forte Solutions"** (`site.legalName`, matches the domain), so search and AI tools
+  don't confuse the studio with other "Forte"s or with Forte Resume. It's the `alternateName` in the
+  organisation and website JSON-LD and in `llms.txt`; use it on LinkedIn and in directories.
+  On the site itself the brand stays "Forte".
+- **Guides (`/guides`, `content/guides.ts`, DRAFT):** one real question per guide, the short answer
+  first in a warm-edged box (AI assistants quote it), then sections, questions and "Read next".
+  Only facts the site already states; other tools described truly and generally, no competitor prices;
+  one mention of our offer at the end. Dated (`published`/`updated`; update when facts change).
+  Linked from the footer, the sitemap, `llms.txt`, home Compare (the two comparison guides), and from creator pages a guide lists in `related`
+  (a "Guide: …" link in the row its `topic` names: `cost` → "Cost and timeline", `found` → the SEO
+  row, `include` → "What to put on…", `compare` → the comparison table). Not in the navbar. Guides
+  so far: "How much does a photographer website cost to run?" (cost; photographers), "How do brands
+  find creators to sponsor?" (found; YouTubers, podcasters), "What should a YouTuber's media kit
+  include?" (include; YouTubers) and "Pixieset or your own website…" (compare; photographers; says
+  what Pixieset is good at and recommends using both) and "Squarespace or a custom website…" (compare;
+  photographers; says when Squarespace is the better pick, no prices, covers moving with redirects). PNG icons in
+  `public/brand/` back up the SVG favicons for search results and phones.
 
 ## Working conventions
 

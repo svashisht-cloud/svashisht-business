@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { seoPage } from "@/content/seoPage";
 import { site } from "@/content/site";
 import { accent } from "./Accent";
 import { Label } from "./Label";
@@ -24,6 +26,11 @@ export function Discover() {
             </h2>
             <p className={s.intro}>{d.intro}</p>
           </>
+        }
+        foot={
+          <Link href={seoPage.path} className={s.more}>
+            {site.getFound.link} <span aria-hidden="true">→</span>
+          </Link>
         }
       />
     </section>
