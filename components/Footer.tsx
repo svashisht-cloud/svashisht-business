@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ai } from "@/content/ai";
+import { creatorPages, creatorPath } from "@/content/creatorPages";
+import { guidesIndex } from "@/content/guides";
+import { seoPage } from "@/content/seoPage";
 import { bookingHref, linkProps, links, site, whatsappHref } from "@/content/site";
 import s from "./Footer.module.css";
 
@@ -16,6 +19,17 @@ export function Footer() {
           ↗
         </span>
       </a>
+      <nav aria-label="Websites" className={s.sites}>
+        <Link href="/services/websites">Websites for creators</Link>
+        {creatorPages.map((p) => (
+          <Link key={p.slug} href={creatorPath(p.slug)}>
+            {p.short}
+          </Link>
+        ))}
+        <Link href={seoPage.path}>{seoPage.short}</Link>
+        <Link href={guidesIndex.path}>{guidesIndex.label}</Link>
+        <Link href="/faq">FAQ</Link>
+      </nav>
       <div className={s.bottom}>
         <span>
           © {new Date().getFullYear()} {site.name}

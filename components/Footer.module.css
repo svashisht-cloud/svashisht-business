@@ -72,6 +72,23 @@
   letter-spacing: 0.08em;
   color: var(--muted-dark-2);
 }
+/* Links to the website pages, one quiet row above the bottom line. */
+.sites {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-size: 15px;
+}
+.sites a {
+  color: var(--muted-dark-4);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.sites a:hover {
+  color: var(--ink-on-dark);
+}
 .links {
   display: flex;
   flex-wrap: wrap;

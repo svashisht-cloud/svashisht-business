@@ -208,6 +208,11 @@ export function StyleExplorer() {
                 {t.real.label} <span aria-hidden="true">→</span>
               </Link>
             )}
+            {"page" in t && t.page && (
+              <Link href={t.page.href} className={s.real}>
+                {t.page.label} <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>

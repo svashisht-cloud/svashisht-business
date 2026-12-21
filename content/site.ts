@@ -39,6 +39,9 @@ export function linkProps(href: string) {
 
 export const site = {
   name: "Forte",
+  /** The name to use off-site too (directories, LinkedIn), so search and AI tools don't
+   *  confuse the studio with other "Forte"s or with Forte Resume. Matches the domain. */
+  legalName: "Forte Solutions",
   /** Shown on hover over a live site preview (Work, service pages). */
   previewCue: "Scroll inside to explore",
   /** Button over a site screenshot; clicking loads the live site. DRAFT */
@@ -50,12 +53,12 @@ export const site = {
 
   seo: {
     // DRAFT: page title and description match the hero.
-    title: "Forte · Custom websites for creators", // DRAFT
+    title: "Custom websites for creators, YouTubers & photographers · Forte", // DRAFT (keeps "websites": it's what people search for) (what people search first, brand last)
     // Shown under the link preview when the site is shared (keep it ~155 characters).
     description:
-      "Custom websites for YouTubers, photographers, podcasters and creators. Your own domain, great on every phone, built to turn your audience into clients.", // DRAFT
+      "Custom websites for YouTubers, photographers and creators, built to be found on Google and in AI answers by the brands and clients looking for you.", // DRAFT
     // The share card's title (bigger and friendlier than the tab title). DRAFT
-    shareTitle: "Forte: custom websites that grow your brand",
+    shareTitle: "Forte: get found by the brands and clients looking for you",
   },
 
   // Phones only: the bar fixed to the bottom of the screen (booking uses hero.cta). DRAFT
@@ -64,7 +67,7 @@ export const site = {
   },
 
   hero: {
-    eyebrow: "Websites for creators", // DRAFT
+    eyebrow: "Get found · for creators", // DRAFT
     // One headline (the site is for creators; AI software has its own page,
     // /solutions/ai). Kept as a list for HeroRotator, which rotates only when
     // there's more than one slide.
@@ -72,9 +75,9 @@ export const site = {
       {
         // "{creators}" becomes a chip that cycles through `creatorKinds`.
         // It sits last, so shorter kinds leave space at the end of the line, not mid-sentence.
-        headline: "Custom websites that grow your *brand*, made for {creators}",
+        headline: "Get *found* by the brands and clients looking for {creators}", // DRAFT (option B, chosen by the owner)
         subline:
-          "Fast, good-looking websites that show off your work and turn your audience into clients, for a fixed price.",
+          "Your own site, set up to show up on Google and in AI answers, with every inquiry sent straight to your inbox. Fixed price, yours to keep.",
       },
     ],
     // DRAFT: kinds of creator shown in the rotating chip,
@@ -97,7 +100,7 @@ export const site = {
     showcase: {
       label: "What we build for you",
       steps: [
-        { text: "Your own site, on your own domain" },
+        { text: "Found when brands search" },
         { text: "Looks right on every phone" },
         { text: "Built to turn viewers into inquiries" },
       ],
@@ -141,6 +144,7 @@ export const site = {
     types: [
       {
         id: "photographer",
+        page: { label: "Websites for photographers", href: "/websites/photographers" },
         label: "Photographer",
         icon: "camera",
         features: [
@@ -152,6 +156,7 @@ export const site = {
       },
       {
         id: "youtuber",
+        page: { label: "Websites for YouTubers", href: "/websites/youtubers" },
         label: "YouTuber",
         icon: "youtube",
         features: [
@@ -162,6 +167,7 @@ export const site = {
       },
       {
         id: "podcaster",
+        page: { label: "Websites for podcasters", href: "/websites/podcasters" },
         label: "Podcaster",
         icon: "spotify",
         features: [
@@ -213,6 +219,7 @@ export const site = {
       },
       {
         id: "realtor",
+        page: { label: "Websites for realtors", href: "/websites/realtors" },
         label: "Realtor",
         icon: "home",
         features: [
@@ -239,15 +246,15 @@ export const site = {
   discover: {
     label: "Get discovered",
     heading: "Brands search. They find *you*.",
-    intro: "Sponsors look for creators before they reach out. Your own site gives them one place to see your work and get in touch.",
+    intro: "Sponsors search Google and ask AI assistants like ChatGPT before they reach out. We set your site up so both can find you, and send them your way.",
     steps: [
       {
         title: "A brand goes looking",
-        text: "They search for creators in your niche. A site on your own domain gives search engines something to find.",
+        text: "They search Google or ask an AI assistant for creators in your niche. Your site gives both something clear to find.",
       },
       {
         title: "They land on your site",
-        text: "Your best videos, your audience and your media kit, in one place that looks like you.",
+        text: "Your best videos, your audience and your media kit: the same facts AI assistants read when they recommend creators.",
       },
       {
         title: "They get in touch",
@@ -257,7 +264,16 @@ export const site = {
     scene: {
       brand: "Alpine Gear Co.",
       brandCity: "Berlin",
+      // The search card alternates each loop between a search engine and an AI
+      // assistant (generic labels; never a real product's logo or look).
+      modes: { search: "Search", ai: "Ask AI" },
       query: "outdoor hiking creator",
+      ai: {
+        query: "Hiking creators for brands?",
+        // {creator} is shown in bold.
+        answer: "{creator}: hiking and outdoor films, 214K subscribers, open to brand work.",
+        sourceLabel: "Source",
+      },
       results: [
         { title: "Kai Rivers · Hiking films", url: "kairivers.com" },
         { title: "Trail lists and gear guides", url: "" },
@@ -278,6 +294,54 @@ export const site = {
     },
   },
 
+  // "Get found": how we help brands, clients and AI assistants find a creator.
+  // Shown on /services/websites (#get-found), linked from Get discovered and the
+  // creator pages. Three layers: included, one-time add-on, optional monthly.
+  // Offers, not results: never promise a ranking or claim a client uses an add-on. DRAFT
+  getFound: {
+    label: "Get found",
+    title: "SEO and AI search: how we get you found",
+    link: "How we get you found",
+    intro:
+      "Brands and clients search on Google, and more of them now ask AI assistants like ChatGPT. We set your site up so both can find you, understand what you do and send people your way.",
+    tiers: [
+      {
+        name: "The basics",
+        when: "In every site",
+        items: [
+          "Clear page titles and descriptions for what you do, your niche and where you work.",
+          "Fast pages and a sitemap (a list of your pages for search engines), so every page gets read.",
+          "Structured data (labels search engines read) that ties your site to your YouTube, Instagram and other profiles, so Google and AI tools know they're all you.",
+          "A short facts block on your About page: who you are, what you make and who for. AI assistants quote clear passages like this.",
+          "Google Search Console in your name, so you can see what people search to find you.",
+        ],
+      },
+      {
+        name: "Get discovered setup",
+        when: "One-time add-on",
+        items: [
+          "Research into what brands and clients in your niche actually search for.",
+          "Pages built for those searches: a page per key video or episode, galleries by city or venue, area guides for realtors.",
+          "Your media kit as a web page, not only a PDF: your audience, past partners and what you offer.",
+          "A “Work with me” page that answers the questions brands ask before they reach out.",
+          "One name, bio and link across all your profiles, all pointing back to your site.",
+          "For photographers and realtors: a Google Business Profile, so you show up in local searches and on Maps.",
+        ],
+      },
+      {
+        name: "Discovery care",
+        when: "Optional, monthly",
+        items: [
+          "One or two new pages a month, for a new video, shoot, episode or listing.",
+          "A monthly check of whether ChatGPT, Perplexity and Google's AI answers mention you for the searches that matter to you.",
+          "A short report in plain English: what people searched, what brought them, and what we'll do next.",
+          "Cancel any time. Your site and everything on it stays yours.",
+        ],
+      },
+    ],
+    note: "Nobody can promise a ranking, or that an AI tool will mention you. We make sure they have the facts to work with. The setup and the monthly plan are priced in your proposal.",
+  },
+
   // Section 03: a custom site vs a website builder. DRAFT. Keep every claim
   // true for Squarespace, Wix and Pixieset; `tie` marks rows where both match.
   compare: {
@@ -291,12 +355,18 @@ export const site = {
       { label: "Design", us: "Designed around you and your work", them: "A template other people use too" },
       { label: "Running cost", us: "Your domain, about $15 a year", them: "A monthly plan to use your own domain" },
       { label: "Ownership", us: "Yours: the domain, your content and the site itself", them: "Lives on their platform and is hard to take with you" },
+      { label: "Being found", us: "Set up for Google and AI answers from day one", them: "Search settings you fill in yourself" },
       { label: "Bookings", us: "Inquiry and booking forms set up for how you work", them: "General form blocks you set up yourself" },
       { label: "Who builds it", us: "We do, with a demo every week", them: "You do, in your spare time" },
       { label: "Time to launch", us: "2–4 weeks", them: "An afternoon, if a template is enough" },
       { label: "Updates", us: "You can update it yourself", them: "You can update it yourself", tie: true },
     ],
     note: "Prices and features of other platforms change; this compares the usual setup.",
+    // Guides that go deeper (content/guides.ts slugs), linked under the table.
+    guides: [
+      { label: "Squarespace vs a custom site", slug: "squarespace-vs-custom-website" },
+      { label: "Pixieset vs your own site", slug: "pixieset-vs-own-website" },
+    ],
     // The exploded stack under the heading: what a site is made of, and who
     // owns each layer. Same claims as the rows above, kept general. DRAFT
     stack: {
@@ -328,11 +398,9 @@ export const site = {
   },
 
   // Section 04: customer reviews. Customers' own voice, so they keep "I".
-  // PENDING: these are FICTIONAL placeholders. Replace them with real reviews
-  // (with permission) before this goes live on fortesolutions.in.
   reviews: {
-    label: "Kind words", // DRAFT
-    heading: "In their *words*.", // DRAFT (*word* = warm serif accent)
+    label: "Kind words", 
+    heading: "In their *words*.", 
     items: [
       {
         quote: "We used to count stock in three spreadsheets every Monday. Now one dashboard shows it live, and reorders go out on their own.",
@@ -420,7 +488,7 @@ export const site = {
 
   services: {
     label: "Services",
-    heading: "One thing, done *properly*.", // DRAFT (the site offers creator websites; AI software lives on /solutions/ai)
+    heading: "Everything it takes to be *found*.", // DRAFT (the site offers creator websites; AI software lives on /solutions/ai)
     intro: "Every site is scoped on a call and quoted as a fixed proposal.", // DRAFT
     cta: "Book a 30-min call", // LOCKED
     deliverLabel: "What we deliver", // DRAFT
@@ -433,18 +501,20 @@ export const site = {
         label: "Websites for creators",
         slug: "websites",
         preview: "portfolio",
-        output: "A fast site that grows your brand and turns followers into clients",
-        highlights: ["Portfolios & galleries", "Booking & inquiry forms", "Found on Google", "AI inquiry assistant (add-on)"], // DRAFT (card chips)
+        output: "A site that gets you found and turns visitors into clients",
+        highlights: ["Portfolios & galleries", "Found on Google & AI answers", "Booking & inquiry forms", "AI inquiry assistant (add-on)"], // DRAFT (card chips)
         example: "e.g. a portfolio that turns visitors into booked calls", // DRAFT
         title: "Custom websites for creators",
-        desc: "Fast, good-looking websites for photographers, YouTubers, podcasters, artists and realtors, built to show your work at its best and turn visitors into inquiries and bookings. You can update it yourself.",
+        seoTitle: "Custom websites and SEO for creators · Forte", // DRAFT (browser tab and search result)
+        desc: "Fast, good-looking websites for photographers, YouTubers, podcasters, artists and realtors, set up to be found on Google and in AI answers, and to turn visitors into inquiries and bookings. You can update it yourself.",
         bullets: [
           "Full-bleed galleries and showreels that load fast and stay sharp.",
           "For realtors: listing pages with 3D building views and a “Book a viewing” form.", // DRAFT
           "A site designed around your brand, not a template everyone else uses.",
           "Inquiry and booking forms routed to your inbox or phone.",
           "A site you can update yourself: add projects, packages and prices without a developer.",
-          "Search-friendly pages and polished previews when your links are shared.",
+          "Set up to be found on Google and in AI answers, with polished previews when your links are shared.",
+          "Optional “Get discovered” setup and monthly plan (add-ons): pages for what brands and clients search for, and a monthly check of where you show up.", // DRAFT
           "Optional AI assistant (add-on) that answers pricing and availability questions, sorts inquiries and sends follow-ups.", // DRAFT
         ],
       },
@@ -595,6 +665,12 @@ export const site = {
       title: "Every *question*, answered.",
       intro: "Everything creators ask us before we start. Can't find yours? Ask us on a call.",
       back: "← Back to home",
+      // Browser tab and search result. DRAFT
+      seo: {
+        title: "Creator website FAQ: cost, timeline, ownership · Forte",
+        description:
+          "What a custom creator website costs to run, how long it takes, who owns the domain and content, and whether you can update it yourself.",
+      },
     },
     // Creator questions (DRAFT, added in the site review). Business questions
     // live on the AI page (content/ai.ts).
@@ -610,8 +686,13 @@ export const site = {
             a: "Yes. Your domain is registered in your name, your photos and words stay yours, and so does the site itself.",
           },
           {
+            // DRAFT (Get found). Never promise a ranking.
+            q: "Will brands and clients find me on Google or ChatGPT?",
+            a: "That's what SEO and AI search are about. We set your site up so search engines and AI assistants can read it and know who you are: clear pages for what you do and where you work, a media kit page, and your profiles linked together. Nobody can promise a ranking, or that an AI tool will mention you, but this gives them the facts to work with. Our optional monthly plan adds pages and checks where you show up each month.",
+          },
+          {
             q: "What does it cost to run each month?",
-            a: "Usually nothing. We host creator sites on Cloudflare's free plan, so you only pay for your domain, about $15 a year. No monthly fee like Squarespace or Pixieset. (The AI assistant add-on has a small running cost, set out in your proposal.)",
+            a: "Usually nothing. We host creator sites on Cloudflare's free plan, so you only pay for your domain, about $15 a year. No monthly fee like Squarespace or Pixieset. (The AI assistant add-on has a small running cost, and the monthly Get found plan is optional; both are set out in your proposal.)",
           },
           {
             q: "How long does it take?",
