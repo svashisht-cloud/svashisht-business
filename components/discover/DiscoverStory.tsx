@@ -76,9 +76,15 @@ function arcsAt(t: number, now: number): Arc[] {
   return fly > 0 ? [...ambient, main] : ambient;
 }
 
-export function DiscoverStory({ head }: { head: ReactNode }) {
+type Mode = "search" | "ai";
+
+export function DiscoverStory({ head, foot }: { head: ReactNode; foot?: ReactNode }) {
   const d = site.discover;
   const sc = d.scene;
+  /** The search card alternates each loop: a search engine, then an AI assistant. */
+  const [mode, setMode] = useState<Mode>("search");
+  const modeRef = useRef<Mode>("search");
+  const queryFor = (m: Mode) => (m === "ai" ? sc.ai.query : sc.query);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [scene, setScene] = useState<Scene>(() => sceneAt(0, sc.query.length));
@@ -102,6 +108,7 @@ export function DiscoverStory({ head }: { head: ReactNode }) {
     let last = 0;
     let hold: number | null = null;
     let shown = sceneAt(0, sc.query.length);
+    const queryLen = () => (modeRef.current === "ai" ? sc.ai.query.length : sc.query.length);
 
     const size = () => {
       const w = cv.offsetWidth;
@@ -111,7 +118,7 @@ export function DiscoverStory({ head }: { head: ReactNode }) {
 
     const draw = (now: number) => {
       globe?.update({ phi: phiFor(focusLon(t)), arcs: arcsAt(t, now) });
-      const next = sceneAt(t, sc.query.length);
+      const next = sceneAt(t, queryLen());
       if (!same(next, shown)) {
         shown = next;
         setScene(next);
@@ -127,6 +134,11 @@ export function DiscoverStory({ head }: { head: ReactNode }) {
         t = seek.current.to;
         hold = Number.isFinite(seek.current.hold) ? seek.current.hold : null;
         seek.current = null;
+      }
+      if (hold === null && t + dt >= LOOP) {
+        // A new loop: switch between search and AI.
+        modeRef.current = modeRef.current === "ai" ? "search" : "ai";
+        setMode(modeRef.current);
       }
       t = hold !== null ? Math.min(t + dt, hold) : (t + dt) % LOOP;
       draw(now);
@@ -178,8 +190,13 @@ export function DiscoverStory({ head }: { head: ReactNode }) {
       play();
     };
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once on mount
-    if (reduce) setStill(true);
+    if (reduce) {
+      // The still scene shows the AI answer; the tabs switch it.
+      modeRef.current = "ai";
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once on mount
+      setMode("ai");
+      setStill(true);
+    }
 
     const io = new IntersectionObserver(
       ([e]) => {
@@ -209,7 +226,7 @@ export function DiscoverStory({ head }: { head: ReactNode }) {
       document.removeEventListener("visibilitychange", wake);
       globe?.destroy();
     };
-  }, [sc.query.length]);
+  }, [sc.query.length, sc.ai.query.length]);
 
   const goTo = (i: number) => {
     const to = i === 0 ? 0 : STEP_START[i];
@@ -222,8 +239,20 @@ export function DiscoverStory({ head }: { head: ReactNode }) {
     setHeld(null);
   };
 
+  const pick = (m: Mode) => {
+    if (m === mode) return;
+    modeRef.current = m;
+    setMode(m);
+    if (!still) {
+      seek.current = { to: 0, hold: Infinity };
+      setHeld(null);
+    }
+  };
+
   const active = still ? -1 : scene.step;
-  const s3 = still ? { ...sceneAt(STILL_T, sc.query.length), out: false } : scene;
+  const query = queryFor(mode);
+  const s3 = still ? { ...sceneAt(STILL_T, query.length), out: false } : scene;
+  const [before, after] = sc.ai.answer.split("{creator}");
 
   return (
     <div className={s.layout}>
@@ -251,6 +280,7 @@ export function DiscoverStory({ head }: { head: ReactNode }) {
             </li>
           ))}
         </ol>
+        {foot}
       </div>
 
       <div
@@ -272,25 +302,62 @@ export function DiscoverStory({ head }: { head: ReactNode }) {
               <b>{sc.brand}</b>
               <small>{sc.brandCity}</small>
             </span>
-          </div>
-          <div className={s.searchBar}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <circle cx="11" cy="11" r="6.5" />
-              <path d="m16 16 4 4" />
-            </svg>
-            <span>
-              {sc.query.slice(0, s3.typed)}
-              {!still && s3.typed < sc.query.length && <i className={s.caret} />}
+            {/* Decorative like the rest of the stage (the steps are the accessible version),
+                so the tabs stay out of the keyboard order. */}
+            <span className={s.modes}>
+              {(["search", "ai"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  tabIndex={-1}
+                  className={s.modeTab}
+                  data-on={mode === m || undefined}
+                  onClick={() => pick(m)}
+                >
+                  {sc.modes[m]}
+                </button>
+              ))}
             </span>
           </div>
-          <ul className={s.results} data-on={s3.results || undefined}>
-            {sc.results.map((r, i) => (
-              <li key={r.title} data-picked={(i === 0 && s3.picked) || undefined}>
-                {r.url ? <small>{r.url}</small> : <small className={s.bar} />}
-                <b>{r.title}</b>
-              </li>
-            ))}
-          </ul>
+          <div className={s.searchBar} data-mode={mode}>
+            {mode === "ai" ? (
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.5 13.9 9 20.5 11 13.9 13 12 19.5 10.1 13 3.5 11 10.1 9Z" />
+                <path d="M19 15.5 19.8 18 22 18.8 19.8 19.6 19 22 18.2 19.6 16 18.8 18.2 18Z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+            )}
+            <span>
+              {query.slice(0, s3.typed)}
+              {!still && s3.typed < query.length && <i className={s.caret} />}
+            </span>
+          </div>
+          {mode === "ai" ? (
+            <div className={s.answer} data-on={s3.results || undefined}>
+              <p>
+                {before}
+                <b>{sc.creator}</b>
+                {after}
+              </p>
+              <span className={s.source} data-picked={s3.picked || undefined}>
+                <small>{sc.ai.sourceLabel}</small>
+                {sc.domain}
+              </span>
+            </div>
+          ) : (
+            <ul className={s.results} data-on={s3.results || undefined}>
+              {sc.results.map((r, i) => (
+                <li key={r.title} data-picked={(i === 0 && s3.picked) || undefined}>
+                  {r.url ? <small>{r.url}</small> : <small className={s.bar} />}
+                  <b>{r.title}</b>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* 2. The creator's site */}

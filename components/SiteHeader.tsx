@@ -129,7 +129,11 @@ export function SiteHeader() {
   }, [open, close, setLocked]);
 
   const isActive = (item: Item) =>
-    item.match === "/" ? pathname === "/" : item.match ? pathname.startsWith(item.match) : false;
+    item.match === "/"
+      ? pathname === "/"
+      : item.match
+        ? pathname.startsWith(item.match) || (item.match === "/services/websites" && pathname.startsWith("/websites/"))
+        : false;
 
   const socials = [
     { label: "LinkedIn", href: links.linkedin, path: linkedinPath },

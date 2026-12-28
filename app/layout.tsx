@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/siteUrl";
@@ -17,7 +18,16 @@ export const metadata: Metadata = {
   title: site.seo.title,
   description: site.seo.description,
   alternates: { canonical: "/" },
+  // Google Search Console's HTML-tag check; not needed if the domain is verified by DNS.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    // Bing Webmaster Tools (ChatGPT search and Copilot draw on Bing's index).
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   icons: [
+    // PNGs for search results and phones, which may not use the SVGs.
+    { rel: "icon", url: "/brand/forte-icon-96.png", type: "image/png", sizes: "96x96" },
+    { rel: "apple-touch-icon", url: "/brand/forte-apple-icon-180.png", sizes: "180x180" },
     { rel: "icon", url: "/brand/forte-icon-sora-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
     { rel: "icon", url: "/brand/forte-icon-sora-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
   ],
@@ -65,6 +75,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         {children}
         <MobileCta />
+        {/* Vercel Web Analytics: cookieless page views and referrers (e.g. chatgpt.com). */}
+        <Analytics />
       </body>
     </html>
   );

@@ -121,6 +121,10 @@
 .steps p {
   font-size: 16px;
 }
+/* Doubled class: beats the global section[id] scroll margin, so #get-found clears the navbar. */
+.anchor.anchor {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
 @media (max-width: 1000px) {
   .mockGrid {
     grid-template-columns: 1fr;

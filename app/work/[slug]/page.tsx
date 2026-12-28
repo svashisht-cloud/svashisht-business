@@ -3,11 +3,14 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
+import { creatorPages, creatorPath } from "@/content/creatorPages";
 import { site } from "@/content/site";
 import { Footer } from "@/components/Footer";
+import { JsonLd, breadcrumbLd } from "@/components/JsonLd";
 import { Label } from "@/components/Label";
 import { Placeholder } from "@/components/Placeholder";
 import { diagrams, type DiagramKey } from "@/components/work/diagrams";
+import sv from "../../services/[slug]/page.module.css";
 import s from "./page.module.css";
 
 export const dynamicParams = false;
@@ -45,10 +48,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const index = caseStudies.findIndex((c) => c.slug === slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
   const nextItem = workItem(next.slug)!;
+  // The landing page for this kind of creator, if this project is its example.
+  const madeFor = creatorPages.find((p) => p.work?.slug === slug);
   const Diagram = diagrams[item.diagram as DiagramKey];
 
   return (
     <div className="frame">
+      <JsonLd data={breadcrumbLd([{ name: item.short, path: `/work/${slug}` }])} />
       <main>
         <header className={`${s.panel} ${s.head} spec`}>
           <nav aria-label="Breadcrumb" className={s.barLinks}>
@@ -149,6 +155,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </ul>
             ) : (
               <Placeholder prompt={cs.prompts.outcome} />
+            )}
+            {madeFor && (
+              <Link href={creatorPath(madeFor.slug)} className={sv.caseLink}>
+                {madeFor.label} <span aria-hidden="true">→</span>
+              </Link>
             )}
           </Row>
         </article>

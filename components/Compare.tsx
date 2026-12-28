@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { guidePath } from "@/content/guides";
 import { site } from "@/content/site";
 import { accent } from "./Accent";
 import { InViewFlag } from "./InViewFlag";
@@ -62,7 +64,18 @@ export function Compare() {
             ))}
           </tbody>
         </table>
-        <p className={s.note}>{c.note}</p>
+        <div className={s.foot}>
+          <p className={s.note}>{c.note}</p>
+          <ul className={s.guides} aria-label="Guides">
+            {c.guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={guidePath(g.slug)} className={s.guide}>
+                  {g.label} <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

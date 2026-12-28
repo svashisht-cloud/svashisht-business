@@ -1,0 +1,116 @@
+/* The creator's mockup site on a warm dark stage: desktop with a phone over its corner. */
+.stage {
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  padding: clamp(16px, 4vw, 56px);
+  background:
+    radial-gradient(60% 70% at 15% 100%, rgba(255, 95, 162, 0.32), transparent 70%),
+    radial-gradient(50% 60% at 100% 0%, rgba(255, 138, 92, 0.22), transparent 70%),
+    var(--darker);
+}
+.mocks {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-right: 12%;
+}
+.phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 23%;
+}
+.note {
+  max-width: 1040px;
+  margin: var(--space-5) auto 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-dark-4);
+}
+.include {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-light);
+}
+.include li {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line-light);
+}
+.include h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: var(--space-1);
+}
+.include p {
+  font-size: 16px;
+}
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  text-align: left;
+}
+.compare th,
+.compare td {
+  padding: 14px var(--space-4) 14px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-light);
+}
+.compare thead th {
+  color: var(--ink);
+  font-weight: 600;
+}
+.compare tbody th {
+  width: 24%;
+  font-weight: 500;
+  color: var(--muted-2);
+}
+.compare tbody td:nth-child(2) {
+  color: var(--ink);
+}
+.links {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 720px) {
+  .phone {
+    width: 30%;
+  }
+  /* Each row becomes its label, then the two answers with who they're about. */
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .compare tbody,
+  .compare tr,
+  .compare tbody th,
+  .compare td {
+    display: block;
+    width: auto;
+  }
+  .compare tr {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .compare tbody th,
+  .compare td {
+    padding: 0;
+    border: 0;
+  }
+  .compare tbody td {
+    margin-top: var(--space-2);
+  }
+  .compare tbody td::before {
+    content: attr(data-col);
+    display: block;
+    font-size: 13px;
+    color: var(--muted-2);
+  }
+}

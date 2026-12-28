@@ -51,6 +51,35 @@
   max-width: 460px;
 }
 
+/* "How we get you found →", under the steps */
+.more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--light);
+  text-decoration: none;
+}
+.more:hover {
+  text-decoration: underline;
+}
+.more span {
+  transition: transform 0.2s ease;
+}
+.more:hover span {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .more span {
+    transition: none;
+  }
+}
+
 /* ---------- Steps: the accessible version of the story ---------- */
 .steps {
   list-style: none;
@@ -205,7 +234,7 @@
 .search {
   top: 3%;
   right: 0;
-  width: 46%;
+  width: 52%;
   display: flex;
   flex-direction: column;
   gap: 1.8cqi;
@@ -214,6 +243,10 @@
   display: flex;
   align-items: center;
   gap: 1.8cqi;
+}
+.searchWho > span:nth-child(2) {
+  min-width: 0;
+  white-space: nowrap;
 }
 .brandMark {
   display: grid;
@@ -290,6 +323,82 @@
 }
 .results li small {
   color: #86efac;
+}
+/* Search / Ask AI tabs, top right of the search card */
+.modes {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4cqi;
+  padding: 0.4cqi;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.modeTab {
+  padding: 0.6cqi 1.4cqi;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--muted-dark-1);
+  font: inherit;
+  font-size: 0.78em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.modeTab[data-on] {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-on-dark);
+}
+.searchBar[data-mode="ai"] {
+  border-radius: 2cqi;
+}
+.searchBar[data-mode="ai"] svg {
+  color: var(--warm-text);
+}
+/* The AI assistant's answer, citing the creator's site */
+.answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2cqi;
+  padding: 1.6cqi 1.8cqi;
+  border-radius: 1.8cqi;
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  transform: translateY(1cqi);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+.answer[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.answer p {
+  margin: 0;
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 1cqi;
+  padding: 0.6cqi 1.4cqi;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #86efac;
+  font-size: 0.86em;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+.card .source small {
+  display: inline;
+  font-size: 0.9em;
+}
+.source[data-picked] {
+  background: rgba(255, 95, 162, 0.12);
+  border-color: rgba(255, 95, 162, 0.45);
 }
 .bar {
   width: 40%;
@@ -494,6 +603,9 @@
     max-width: none;
     margin-top: var(--space-3);
   }
+  .more {
+    order: 4;
+  }
 }
 @media (max-width: 720px) {
   .section::before {
@@ -505,7 +617,7 @@
     width: calc(100% + 16px);
   }
   .search {
-    width: 58%;
+    width: 64%;
   }
   .site {
     width: 56%;
@@ -527,6 +639,9 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .results,
+  .answer,
+  .source,
+  .modeTab,
   .globe,
   .sphere,
   .step {

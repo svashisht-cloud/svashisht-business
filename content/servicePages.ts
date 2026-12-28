@@ -22,6 +22,7 @@ export const servicePages: ServicePage[] = [
       "Your work lives on Instagram or paid platforms you don't own.",
       "Your site is slow, out of date or hard to update.",
       "Inquiries arrive as DMs that get lost.",
+      "Brands and clients can't find you when they search for someone like you.",
     ],
     experience: [
       {
